@@ -25,6 +25,14 @@
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     .hidden { display: none !important; }
+    input, textarea, select {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      pointer-events: auto !important;
+      touch-action: manipulation;
+      position: relative;
+      z-index: 20;
+    }
     html, body {
       background-color: #090612;
       color: #f8fafc;
@@ -1444,9 +1452,12 @@
       async fetchUsersFromCloud() {
         const cfg = this.getConfig();
         if (!this.isConnected()) return this.getLocalUsers();
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 6000);
         try {
           const url = cfg.gasWebhookUrl + (cfg.gasWebhookUrl.includes('?') ? '&' : '?') + 'action=getUsers&t=' + Date.now();
-          const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+          const res = await fetch(url, { method: 'GET', redirect: 'follow', signal: controller.signal });
+          clearTimeout(timeoutId);
           const data = await res.json();
           if (data && data.ok && Array.isArray(data.users)) {
             const normalized = data.users.map(u => ({
@@ -1473,6 +1484,7 @@
             return normalized.length > 0 ? normalized : this.getLocalUsers();
           }
         } catch (err) {
+          clearTimeout(timeoutId);
           console.warn('Respaldo local activo:', err);
         }
         return this.getLocalUsers();
@@ -1480,13 +1492,17 @@
       async postToCloud(payload) {
         const cfg = this.getConfig();
         if (!this.isConnected()) return { ok: false, offline: true };
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 6000);
         try {
           const res = await fetch(cfg.gasWebhookUrl, {
             method: 'POST',
             redirect: 'follow',
+            signal: controller.signal,
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
           });
+          clearTimeout(timeoutId);
           const data = await res.json();
           if (data && data.ok) {
             this.saveConfig({
@@ -1496,6 +1512,7 @@
           }
           return data || { ok: true };
         } catch (err) {
+          clearTimeout(timeoutId);
           return { ok: false, error: err.message };
         }
       },
@@ -3383,6 +3400,17 @@ function doPost(e) {
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
+      // Garantizar enfoque inmediato en inputs dentro de iframes (Google Sites / móviles)
+      document.addEventListener('pointerdown', (e) => {
+        const field = e.target.closest('input, textarea, select');
+        if (field && !field.disabled && !field.readOnly) {
+          try { window.focus(); } catch (err) {}
+          requestAnimationFrame(() => {
+            if (document.activeElement !== field) field.focus();
+          });
+        }
+      });
+
       // Restaurar sesión si existe
       try {
         const savedSess = JSON.parse(SafeStorage.get(STORAGE_KEYS.SESSION) || 'null');
