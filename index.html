@@ -3788,5 +3788,72 @@ function doPost(e) {
       document.getElementById('btn-confirm-cancel').addEventListener('click', () => document.getElementById('modal-confirm').classList.add('hidden'));
     });
   </script>
+  <script>
+(function() {
+  // 1. Pega aquí tu enlace /exec de Google Apps Script entre las comillas:
+  const URL_SCRIPT_BORAXO = "https://script.google.com/macros/s/AKfycbz7bEksKpRj8IWBZ7e0eJyc2DC0KglMnJh1EjJqa8Se4PoVrwve9tkHVKpqafMdHfzd/exec";
+
+  if (URL_SCRIPT_BORAXO.startsWith("https://script.google.com/")) {
+    try {
+      ["boraxo_gas_url", "juerga_gas_url", "gasUrl", "gas_url", "scriptUrl"].forEach(function(k) {
+        localStorage.setItem(k, URL_SCRIPT_BORAXO);
+      });
+    } catch (e) {}
+  }
+
+  window.addEventListener("DOMContentLoaded", function() {
+    if (!URL_SCRIPT_BORAXO.startsWith("https://script.google.com/")) return;
+    document.querySelectorAll("input").forEach(function(inp) {
+      const hint = (inp.id + " " + inp.name + " " + inp.placeholder).toLowerCase();
+      if ((hint.includes("gas") || hint.includes("script") || hint.includes("exec")) && !inp.value) {
+        inp.value = URL_SCRIPT_BORAXO;
+      }
+    });
+  });
+
+  // Intercepta las peticiones hacia Google Apps Script para evitar el bloqueo CORS
+  // y enviar el código de 5 dígitos automáticamente al crear un usuario nuevo
+  const originalFetch = window.fetch;
+  window.fetch = function(resource, options) {
+    let url = typeof resource === "string" ? resource : (resource && resource.url) || "";
+
+    if (url.includes("script.google.com/macros/s/")) {
+      if (URL_SCRIPT_BORAXO.startsWith("https://script.google.com/")) {
+        url = URL_SCRIPT_BORAXO;
+      }
+
+      options = Object.assign({}, options);
+      options.headers = { "Content-Type": "text/plain;charset=utf-8" };
+      options.redirect = "follow";
+
+      if (options.body && typeof options.body === "string") {
+        try {
+          const payload = JSON.parse(options.body);
+          if (payload.action === "saveUser" && payload.user && !payload.user.verified && !payload.user.verificationCode) {
+            payload.action = "createUser";
+            payload.user.verificationCode = Math.floor(10000 + Math.random() * 90000).toString();
+            payload.user.codeExpiresAt = Date.now() + 24 * 60 * 60 * 1000;
+            options.body = JSON.stringify(payload);
+          }
+        } catch (e) {}
+      }
+
+      return originalFetch.call(this, url, options).then(function(response) {
+        const cloned = response.clone();
+        cloned.json().then(function(data) {
+          if (data && data.codeSent && data.email) {
+            alert("✅ Cuenta creada y código de 5 dígitos enviado a: " + data.email);
+          } else if (data && data.ok === false && data.error) {
+            alert("⚠️ Error en Google Apps Script: " + data.error);
+          }
+        }).catch(function() {});
+        return response;
+      });
+    }
+
+    return originalFetch.apply(this, arguments);
+  };
+})();
+</script>
 </body>
 </html>
