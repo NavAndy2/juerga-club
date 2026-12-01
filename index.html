@@ -38,7 +38,6 @@
       overflow-x: hidden;
     }
 
-    /* Garantiza que los inputs siempre reciban foco y escritura dentro de Google Sites / iframes */
     input, select, textarea, button {
       pointer-events: auto !important;
       font-family: inherit;
@@ -52,7 +51,6 @@
 
     .hidden { display: none !important; }
 
-    /* CABECERA MARCA BORAXO */
     .topbar {
       display: flex;
       align-items: center;
@@ -106,7 +104,6 @@
       flex-wrap: wrap;
     }
 
-    /* BOTONES */
     .btn {
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.06);
@@ -154,7 +151,6 @@
       color: #fca5a5;
     }
 
-    /* CONTENEDORES Y TARJETAS */
     .center-wrap {
       min-height: 100vh;
       display: flex;
@@ -230,7 +226,6 @@
       z-index: 10;
     }
 
-    /* INPUTS DE CÓDIGO DE 5 DÍGITOS */
     .otp-row {
       display: flex;
       justify-content: center;
@@ -256,7 +251,6 @@
       box-shadow: 0 0 14px rgba(236, 72, 153, 0.35);
     }
 
-    /* PANTALLA BIENVENIDA SUPERUSUARIO 3 SEGUNDOS */
     .welcome-box {
       max-width: 540px;
       text-align: center;
@@ -313,7 +307,6 @@
       transition: width 0.1s linear;
     }
 
-    /* PANEL SUPERUSUARIO */
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -410,7 +403,6 @@
       color: #fca5a5;
     }
 
-    /* HUB DE JUEGOS */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -467,7 +459,6 @@
       border: 1px solid rgba(239, 68, 68, 0.35);
     }
 
-    /* PARTICIPANTES */
     .players-bar {
       display: flex;
       flex-wrap: wrap;
@@ -497,7 +488,6 @@
       padding: 0;
     }
 
-    /* PANTALLA DE JUEGO ACTIVO */
     .play-stage {
       max-width: 620px;
       margin: 18px auto;
@@ -545,7 +535,6 @@
       font-weight: 700;
     }
 
-    /* TOAST NOTIFICACIÓN */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -564,7 +553,6 @@
       text-align: center;
     }
 
-    /* MODAL EDICIÓN */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -588,7 +576,7 @@
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR GLOBAL (Visible tras iniciar sesión) -->
+  <!-- BARRA SUPERIOR GLOBAL -->
   <header id="global-topbar" class="topbar hidden">
     <div class="brand" onclick="goHomeOrAdmin()">
       <div class="brand-emblem">BR</div>
@@ -659,7 +647,7 @@
         <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-idx="4" />
       </div>
 
-      <button class="btn btn-primary" style="width:100%;padding:13px;font-size:15px;margin-bottom:10px;" onclick="confirmVerificationCode()">
+      <button id="btn-confirm-otp" class="btn btn-primary" style="width:100%;padding:13px;font-size:15px;margin-bottom:10px;" onclick="confirmVerificationCode()">
         Verificar y Vincular Navegador ✓
       </button>
 
@@ -786,7 +774,6 @@
       </p>
     </div>
 
-    <!-- LISTA COMPARTIDA DE PARTICIPANTES -->
     <div class="panel-card">
       <div class="panel-title">
         <span>🍻 Participantes en la Mesa (<span id="players-count">0</span>)</span>
@@ -799,7 +786,6 @@
       <div id="players-list" class="players-bar"></div>
     </div>
 
-    <!-- TARJETAS DE LOS 4 JUEGOS -->
     <div id="hub-games-grid" class="games-grid"></div>
   </section>
 
@@ -814,7 +800,6 @@
       <h2 id="active-game-title" style="margin:10px 0 4px;font-size:24px;"></h2>
       <p id="active-game-subtitle" style="margin:0;font-size:13px;color:var(--muted);"></p>
 
-      <!-- Marcador de salvavidas solo para Verdad o Reto -->
       <div id="lifesaver-bar" class="hidden" style="margin-top:12px;">
         <span style="font-size:13px;color:var(--gold);font-weight:800;">
           🛡️ Salvavidas disponibles en mesa: <span id="lifesaver-count">3</span>
@@ -880,7 +865,6 @@
     // =========================================================================
     const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbz7bEksKpRj8IWBZ7e0eJyc2DC0KglMnJh1EjJqa8Se4PoVrwve9tkHVKpqafMdHfzd/exec";
 
-    // Superusuarios registrados (listo para los 3 socios)
     const SUPERUSERS = {
       "VISION-CORP": {
         password: "LAFABA",
@@ -889,7 +873,6 @@
       }
     };
 
-    // Catálogo de juegos (agregar aquí nuevos juegos en el futuro)
     const GAMES_CATALOG = [
       {
         id: "juerga_hot",
@@ -918,21 +901,64 @@
     ];
 
     // =========================================================================
-    // 2. UTILIDADES SEGURAS (Almacenamiento y Audio sintetizado)
+    // 2. ALMACENAMIENTO PERSISTENTE (Soporta Google Sites iframes y móvil)
     // =========================================================================
     const SafeStorage = (() => {
       const mem = {};
+      function readWindowName() {
+        try {
+          if (window.name && window.name.startsWith("BORAXO_STORE:")) {
+            return JSON.parse(window.name.slice("BORAXO_STORE:".length));
+          }
+        } catch (e) {}
+        return {};
+      }
+      function writeWindowName(obj) {
+        try {
+          window.name = "BORAXO_STORE:" + JSON.stringify(obj);
+        } catch (e) {}
+      }
+      function getCookie(name) {
+        try {
+          const m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+          return m ? decodeURIComponent(m[1]) : null;
+        } catch (e) { return null; }
+      }
+      function setCookie(name, val) {
+        try {
+          document.cookie = name + "=" + encodeURIComponent(val) + "; max-age=31536000; path=/; SameSite=None; Secure";
+        } catch (e) {}
+      }
+
       return {
         get(key) {
-          try { return window.localStorage.getItem(key); } catch (e) { return mem[key] || null; }
+          try {
+            const v = window.localStorage.getItem(key);
+            if (v !== null) return v;
+          } catch (e) {}
+          const wn = readWindowName();
+          if (wn[key] !== undefined) return wn[key];
+          const ck = getCookie(key);
+          if (ck !== null) return ck;
+          return mem[key] || null;
         },
         set(key, val) {
-          mem[key] = String(val);
-          try { window.localStorage.setItem(key, String(val)); } catch (e) {}
+          const str = String(val);
+          mem[key] = str;
+          try { window.localStorage.setItem(key, str); } catch (e) {}
+          const wn = readWindowName();
+          wn[key] = str;
+          writeWindowName(wn);
+          if (key === "boraxo_device_token" || key === "boraxo_gas_url") {
+            setCookie(key, str);
+          }
         },
         remove(key) {
           delete mem[key];
           try { window.localStorage.removeItem(key); } catch (e) {}
+          const wn = readWindowName();
+          delete wn[key];
+          writeWindowName(wn);
         }
       };
     })();
@@ -979,6 +1005,9 @@
       if (!token) {
         token = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
         SafeStorage.set("boraxo_device_token", token);
+      } else {
+        // Reforzar persistencia en todas las capas
+        SafeStorage.set("boraxo_device_token", token);
       }
       return token;
     }
@@ -991,7 +1020,7 @@
     }
 
     // =========================================================================
-    // 3. COMUNICACIÓN CON GOOGLE APPS SCRIPT (Sin bloqueo CORS)
+    // 3. COMUNICACIÓN CON GOOGLE APPS SCRIPT
     // =========================================================================
     async function callCloudAPI(payload) {
       const url = getGasUrl();
@@ -1015,7 +1044,7 @@
         try {
           return JSON.parse(text);
         } catch (e) {
-          return { ok: false, error: "Respuesta inválida del servidor. Verifica que la implementación esté en 'Cualquier usuario'." };
+          return { ok: false, error: "Respuesta inválida del servidor. Verifica 'Cualquier usuario'." };
         }
       } catch (err) {
         clearTimeout(timeout);
@@ -1077,10 +1106,22 @@
         return false;
       }
       if (indicator) indicator.textContent = "⏳ Sincronizando...";
+      const localSnapshot = [...state.users];
       const res = await callCloudAPI({ action: "getUsers" });
+
       if (res.ok && Array.isArray(res.users)) {
         if (res.users.length > 0) {
-          state.users = res.users;
+          const currentDev = getBrowserToken();
+          state.users = res.users.map(cloudU => {
+            const localU = localSnapshot.find(x => x.username.toLowerCase() === cloudU.username.toLowerCase());
+            // Si este navegador ya verificó la cuenta localmente y la nube aún no reflejaba el token (y no fue revocado)
+            if (localU && localU.verified && localU.deviceToken === currentDev && !cloudU.verified && !cloudU.deviceToken) {
+              cloudU.verified = true;
+              cloudU.deviceToken = currentDev;
+              callCloudAPI({ action: "verifyDevice", username: cloudU.username, deviceToken: currentDev });
+            }
+            return cloudU;
+          });
           saveLocalUsers();
         }
         if (indicator) indicator.textContent = "✅ Conectado a Google Sheets y Gmail";
@@ -1134,7 +1175,7 @@
 
       if (!rawUser || !rawPass) return;
 
-      // 1. Verificar si es Superusuario
+      // 1. Superusuario
       const upperUser = rawUser.toUpperCase();
       if (SUPERUSERS[upperUser] && SUPERUSERS[upperUser].password === rawPass) {
         state.isSuperuser = true;
@@ -1151,9 +1192,10 @@
         return;
       }
 
-      // 2. Sincronizar usuarios desde la nube antes de validar credenciales
+      // 2. Sincronizar usuarios desde la nube
       btn.disabled = true;
-      status.textContent = "🔍 Verificando credenciales en la nube...";
+      status.style.color = "var(--cyan)";
+      status.textContent = "🔍 Verificando credenciales...";
       await syncFromCloud(false);
       btn.disabled = false;
       status.textContent = "";
@@ -1173,13 +1215,13 @@
 
       const currentDevice = getBrowserToken();
 
-      // 3. Si ya verificó este mismo navegador previamente, ingresa directo
+      // 3. Si este navegador ya está vinculado y verificado -> entra directo SIN pedir código
       if (found.verified && found.deviceToken === currentDevice) {
         completeUserLogin(found);
         return;
       }
 
-      // 4. Primer ingreso o navegador diferente -> exige código aleatorio de 5 dígitos al correo vinculado
+      // 4. Si es la primera vez en este navegador -> pide código de 5 dígitos
       state.pendingVerifyUser = found;
       const now = Date.now();
       const hasValidWelcomeCode = !found.verified && found.verificationCode && found.codeExpiresAt > now;
@@ -1219,7 +1261,6 @@
       setTimeout(() => document.querySelector('.otp-digit[data-idx="0"]').focus(), 100);
     }
 
-    // Lógica de auto-avance y pegado en las 5 casillas
     document.querySelectorAll(".otp-digit").forEach((inp, idx, all) => {
       inp.addEventListener("input", () => {
         inp.value = inp.value.replace(/\D/g, "").slice(0, 1);
@@ -1242,6 +1283,7 @@
       if (!user) return;
       const entered = Array.from(document.querySelectorAll(".otp-digit")).map(i => i.value).join("");
       const st = document.getElementById("verify-status");
+      const btn = document.getElementById("btn-confirm-otp");
 
       if (entered.length < 5) {
         st.textContent = "⚠️ Ingresa los 5 dígitos enviados a tu correo.";
@@ -1258,7 +1300,6 @@
         return;
       }
 
-      // Código correcto: vincular navegador exclusivo
       const token = getBrowserToken();
       user.verified = true;
       user.verificationCode = "";
@@ -1266,8 +1307,9 @@
       user.deviceToken = token;
       saveLocalUsers();
 
+      btn.disabled = true;
       st.style.color = "#6ee7b7";
-      st.textContent = "✅ Navegador vinculado correctamente...";
+      st.textContent = "🔒 Guardando vinculación permanente de este navegador...";
 
       await callCloudAPI({
         action: "verifyDevice",
@@ -1275,6 +1317,7 @@
         deviceToken: token
       });
 
+      btn.disabled = false;
       completeUserLogin(user);
     }
 
@@ -1334,7 +1377,7 @@
     }
 
     // =========================================================================
-    // 7. PANTALLA DE BIENVENIDA 3 SEGUNDOS Y PANEL DE SUPERUSUARIO
+    // 7. BIENVENIDA 3 SEGUNDOS Y PANEL DE SUPERUSUARIO
     // =========================================================================
     let welcomeTimer = null;
 
@@ -2132,13 +2175,13 @@
     // 10. INICIALIZACIÓN AL CARGAR LA PÁGINA
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
+      getBrowserToken();
       loadLocalUsers();
       try {
         const p = SafeStorage.get("boraxo_players");
         if (p) state.players = JSON.parse(p);
       } catch (e) {}
 
-      // Restaurar sesión si estaba guardada y vinculada a este navegador
       try {
         const rawSess = SafeStorage.get("boraxo_session");
         if (rawSess) {
