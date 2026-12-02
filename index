@@ -1,1 +1,2718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BORAXO // Club de Juegos</title>
+  <style>
+    :root {
+      --bg-dark: #090612;
+      --bg-card: #130f22;
+      --bg-input: #0d0a18;
+      --border: rgba(255, 255, 255, 0.1);
+      --pink: #ec4899;
+      --purple: #8b5cf6;
+      --cyan: #22d3ee;
+      --gold: #fbbf24;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: radial-gradient(circle at 15% 15%, rgba(236, 72, 153, 0.14), transparent 40%),
+                  radial-gradient(circle at 85% 85%, rgba(34, 211, 238, 0.12), transparent 40%),
+                  var(--bg-dark);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    input, select, textarea, button {
+      pointer-events: auto !important;
+      font-family: inherit;
+    }
+    input, textarea {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      position: relative;
+      z-index: 5;
+    }
+
+    .hidden { display: none !important; }
+
+    /* CABECERA SUPERIOR GLOBAL */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: rgba(13, 10, 24, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #090612;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
+      letter-spacing: 1px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #fff, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: nowrap;
+      min-width: 0;
+    }
+
+    .session-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-label {
+      display: inline;
+    }
+
+    /* AJUSTES EXCLUSIVOS PARA CELULAR (<= 640px) */
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 10px 12px;
+        gap: 6px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-emblem {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+        border-radius: 10px;
+      }
+      .brand-title {
+        font-size: 16px;
+        letter-spacing: 2px;
+      }
+      .topbar-actions {
+        gap: 6px;
+      }
+      .session-label {
+        font-size: 11px;
+        max-width: 96px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .btn-mobile-icon {
+        padding: 8px 10px !important;
+        min-width: 36px;
+        height: 36px;
+      }
+      .btn-mobile-icon .btn-label {
+        display: none !important;
+      }
+      #btn-back-admin {
+        padding: 7px 10px !important;
+        font-size: 11px !important;
+      }
+    }
+
+    /* BOTONES */
+    .btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 18px rgba(236, 72, 153, 0.35);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border: none;
+      color: #090612;
+      font-weight: 800;
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #06b6d4, #22d3ee);
+      border: none;
+      color: #090612;
+      font-weight: 800;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .center-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(236, 72, 153, 0.14);
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      color: #f9a8d4;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .input-box {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-box:focus { border-color: var(--pink); }
+
+    .pwd-wrap { position: relative; }
+    .pwd-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 15px;
+      z-index: 10;
+    }
+
+    .otp-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .otp-digit {
+      width: 50px;
+      height: 58px;
+      border-radius: 14px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: var(--bg-input);
+      color: var(--cyan);
+      font-size: 26px;
+      font-weight: 900;
+      text-align: center;
+      outline: none;
+    }
+
+    .otp-digit:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.35);
+    }
+
+    .welcome-box {
+      max-width: 540px;
+      text-align: center;
+      padding: 40px 28px;
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.1), rgba(19, 15, 34, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 26px;
+      box-shadow: 0 0 60px rgba(251, 191, 36, 0.18);
+    }
+
+    .welcome-crown {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #090612;
+      font-size: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(251, 191, 36, 0.5);
+    }
+
+    .welcome-title {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin: 0 0 12px;
+    }
+
+    .welcome-quote {
+      font-size: 16px;
+      font-style: italic;
+      color: #e2e8f0;
+      line-height: 1.5;
+      margin: 0 0 24px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--pink));
+      transition: width 0.1s linear;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel-title {
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .game-checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .user-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .user-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .perm-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .perm-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .perm-on {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .perm-off {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pink);
+      box-shadow: 0 14px 34px rgba(236, 72, 153, 0.22);
+    }
+
+    .game-card.locked {
+      opacity: 0.72;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .game-icon { font-size: 38px; margin-bottom: 10px; }
+    .game-name { font-size: 19px; font-weight: 800; margin: 0 0 6px; }
+    .game-desc { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 0 0 16px; }
+
+    .game-footer {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .footer-open {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .footer-locked {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .players-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .player-chip {
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #ddd6fe;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .player-chip button {
+      background: none;
+      border: none;
+      color: #fca5a5;
+      cursor: pointer;
+      font-weight: 900;
+      padding: 0;
+    }
+
+    /* PANTALLA DE JUEGO ACTIVO */
+    .play-stage {
+      max-width: 640px;
+      margin: 14px auto;
+      text-align: center;
+    }
+
+    .card-display {
+      min-height: 270px;
+      background: linear-gradient(155deg, #191330, #0e0a1d);
+      border: 2px solid rgba(236, 72, 153, 0.45);
+      border-radius: 24px;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+      margin: 16px 0;
+      position: relative;
+    }
+
+    .card-cat {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.15);
+      color: var(--cyan);
+      margin-bottom: 16px;
+    }
+
+    .card-text {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #fff;
+      margin: 0;
+    }
+
+    .card-sub {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ESTILOS ESPECÍFICOS VERDAD O RETO */
+    .vr-turn-banner {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.16));
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin: 12px auto 10px;
+      max-width: 520px;
+    }
+
+    .vr-scoreboard {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin: 10px auto 16px;
+      max-width: 560px;
+    }
+
+    .vr-player-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vr-player-pill.active {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.16);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+    }
+
+    .vr-player-pill.zero-lives {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    /* 2 TARJETAS DE ELECCIÓN (VERDAD / RETO): Lado a lado en PC, apiladas en celular, compactas */
+    .vr-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      max-width: 500px;
+      margin: 16px auto;
+    }
+
+    @media (max-width: 640px) {
+      .vr-choice-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        gap: 12px;
+      }
+      .card-text {
+        font-size: 19px;
+      }
+    }
+
+    .vr-choice-card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 18px 16px;
+      min-height: 126px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.22s;
+      border: 2px solid transparent;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      user-select: none;
+    }
+
+    .vr-choice-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .vr-card-truth {
+      border-color: rgba(34, 211, 238, 0.55);
+      background: linear-gradient(155deg, rgba(6, 182, 212, 0.16), #130f22);
+    }
+
+    .vr-card-truth:hover {
+      box-shadow: 0 12px 28px rgba(34, 211, 238, 0.28);
+    }
+
+    .vr-card-dare {
+      border-color: rgba(236, 72, 153, 0.6);
+      background: linear-gradient(155deg, rgba(236, 72, 153, 0.18), #130f22);
+    }
+
+    .vr-card-dare:hover {
+      box-shadow: 0 12px 28px rgba(236, 72, 153, 0.28);
+    }
+
+    .vr-card-locked {
+      border-color: rgba(239, 68, 68, 0.4) !important;
+      background: rgba(239, 68, 68, 0.08) !important;
+      opacity: 0.62;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .vr-choice-icon {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .vr-choice-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      margin: 0 0 4px;
+    }
+
+    .vr-choice-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* STEPPER DE VIDAS EN MODAL */
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 12px 0 18px;
+    }
+
+    .stepper-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .stepper-val {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--gold);
+      min-width: 48px;
+      text-align: center;
+    }
+
+    /* TOAST NOTIFICACIÓN */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e1836;
+      border: 1px solid var(--pink);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 999;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    /* MODALES */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR GLOBAL (BR + BORAXO a la izquierda | Usuario + Sonido + Salir a la derecha) -->
+  <header id="global-topbar" class="topbar hidden">
+    <div class="brand" onclick="goHomeOrAdmin()">
+      <div class="brand-emblem">BR</div>
+      <div class="brand-title">BORAXO</div>
+    </div>
+    <div class="topbar-actions">
+      <span id="session-badge" class="session-label"></span>
+      <button id="btn-back-admin" class="btn btn-gold hidden" onclick="openAdminPanel()">👑 Admin</button>
+      <button id="btn-sound" class="btn btn-mobile-icon" onclick="toggleSound()" title="Sonido" aria-label="Sonido">
+        <span id="sound-icon">🔊</span><span class="btn-label"> Sonido</span>
+      </button>
+      <button class="btn btn-danger btn-mobile-icon" onclick="logout()" title="Cerrar sesión" aria-label="Salir">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span class="btn-label"> Salir</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. PANTALLA DE LOGIN -->
+  <section id="screen-login" class="center-wrap">
+    <div class="auth-card">
+      <div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:12px;">
+        <div class="brand-emblem">BR</div>
+        <span class="brand-title" style="font-size:24px;">BORAXO</span>
+      </div>
+      <div class="pill-badge">🔥 CLUB PRIVADO // ACCESO EXCLUSIVO</div>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 22px;">
+        Ingresa tus credenciales personales para desbloquear la mesa de juegos
+      </p>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="field">
+          <label>Usuario</label>
+          <input id="login-user" class="input-box" type="text" placeholder="Ingresa tu usuario" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label>Contraseña</label>
+          <div class="pwd-wrap">
+            <input id="login-pass" class="input-box" type="password" placeholder="••••••••" autocomplete="current-password" required />
+            <button type="button" class="pwd-toggle" onclick="togglePwd('login-pass')">👁️</button>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:18px;cursor:pointer;">
+          <input id="login-remember" type="checkbox" checked />
+          Vincular sesión únicamente a este navegador
+        </label>
+        <button id="btn-login-submit" type="submit" class="btn btn-primary" style="width:100%;padding:13px;font-size:15px;">
+          Ingresar →
+        </button>
+      </form>
+      <p id="login-status" style="font-size:12px;color:var(--cyan);margin-top:14px;min-height:18px;"></p>
+    </div>
+  </section>
+
+  <!-- 2. PANTALLA VERIFICACIÓN 5 DÍGITOS POR CORREO VINCULADO -->
+  <section id="screen-verify" class="center-wrap hidden">
+    <div class="auth-card">
+      <div class="pill-badge">🔐 VERIFICACIÓN DE SEGURIDAD</div>
+      <h2 style="margin:0 0 8px;font-size:21px;">Confirma tu identidad</h2>
+      <p style="font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 8px;">
+        Hemos enviado un código aleatorio de <strong>5 dígitos</strong> a tu correo personal vinculado:
+      </p>
+      <div id="verify-email-mask" style="font-size:14px;font-weight:800;color:var(--cyan);margin-bottom:8px;"></div>
+      <p style="font-size:12px;color:#cbd5e1;margin:0;">
+        Asegúrate de tener ese correo abierto en este navegador. Este dispositivo quedará vinculado como tu único acceso autorizado.
+      </p>
+
+      <div class="otp-row">
+        <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-idx="0" />
+        <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-idx="1" />
+        <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-idx="2" />
+        <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-idx="3" />
+        <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-idx="4" />
+      </div>
+
+      <button id="btn-confirm-otp" class="btn btn-primary" style="width:100%;padding:13px;font-size:15px;margin-bottom:10px;" onclick="confirmVerificationCode()">
+        Verificar y Vincular Navegador ✓
+      </button>
+
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+        <a href="https://mail.google.com" target="_blank" rel="noopener" class="btn btn-cyan" style="text-decoration:none;">
+          📬 Abrir Gmail
+        </a>
+        <button id="btn-resend-code" class="btn" onclick="resendVerificationCode()">
+          🔄 Reenviar código
+        </button>
+        <button class="btn btn-danger" onclick="cancelVerification()">
+          Cancelar
+        </button>
+      </div>
+      <p id="verify-status" style="font-size:12px;color:var(--gold);margin-top:12px;min-height:18px;"></p>
+    </div>
+  </section>
+
+  <!-- 3. PANTALLA BIENVENIDA SUPERUSUARIO (3 SEGUNDOS) -->
+  <section id="screen-welcome" class="center-wrap hidden">
+    <div class="welcome-box">
+      <div class="welcome-crown">👑</div>
+      <h1 id="welcome-heading" class="welcome-title">BIENVENIDO "ANDY"</h1>
+      <p id="welcome-quote" class="welcome-quote">
+        "Los grandes imperios no esperan oportunidades: diseñan las reglas del juego."
+      </p>
+      <div class="progress-track">
+        <div id="welcome-bar" class="progress-fill"></div>
+      </div>
+      <button class="btn btn-gold" onclick="skipWelcomeToAdmin()">Entrar ahora →</button>
+    </div>
+  </section>
+
+  <!-- 4. PANEL DE SUPERUSUARIO -->
+  <section id="screen-admin" class="container hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+      <div>
+        <h1 style="margin:0;font-size:24px;color:var(--gold);">👑 Panel de Control Superusuario</h1>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">
+          Gestiona cuentas, correos vinculados, envío automático de códigos y permisos por juego.
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-cyan" onclick="enterHubFromAdmin()">🎮 Probar Juegos</button>
+        <button class="btn" onclick="syncFromCloud(true)">☁️ Sincronizar Nube</button>
+        <button class="btn" onclick="exportUsersCSV()">📥 Respaldo CSV</button>
+      </div>
+    </div>
+
+    <div class="panel-card" style="border-color:rgba(34,211,238,0.35);">
+      <div class="panel-title">
+        <span>📧 Conexión Gmail Emisor (andynavarro59@gmail.com) & Base de Datos</span>
+        <span id="cloud-indicator" style="font-size:12px;color:var(--cyan);"></span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <input id="admin-gas-url" class="input-box" style="flex:1;min-width:240px;" type="url"
+               placeholder="Pega aquí tu URL /exec de Google Apps Script" />
+        <button class="btn btn-primary" onclick="saveGasUrlFromUI()">Guardar URL</button>
+        <button class="btn btn-cyan" onclick="sendTestEmail()">🧪 Correo de Prueba</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:10px 0 0;">
+        Al crear una cuenta nueva abajo, se enviará automáticamente el código de 5 dígitos desde <strong>andynavarro59@gmail.com</strong> al correo ingresado y se registrará en Google Sheets.
+      </p>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">
+        <span>➕ Crear Nueva Cuenta de Usuario</span>
+      </div>
+      <form onsubmit="createNewUser(event)">
+        <div class="grid-2">
+          <div class="field">
+            <label>Usuario *</label>
+            <input id="new-username" class="input-box" type="text" placeholder="Ej. carlos26" required />
+          </div>
+          <div class="field">
+            <label>Contraseña *</label>
+            <input id="new-password" class="input-box" type="text" placeholder="Ej. fiesta2026" required />
+          </div>
+          <div class="field">
+            <label>Correo Personal Vinculado * (Recibe código de 5 dígitos)</label>
+            <input id="new-email" class="input-box" type="email" placeholder="cliente@gmail.com" required />
+          </div>
+          <div class="field">
+            <label>Etiqueta / Nota (Opcional)</label>
+            <input id="new-label" class="input-box" type="text" placeholder="Ej. Pack Completo - Pagado" />
+          </div>
+        </div>
+
+        <label style="display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;margin-top:6px;">
+          PERMISOS DE JUEGOS HABILITADOS:
+        </label>
+        <div id="new-user-games" class="game-checks"></div>
+
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gold);margin:10px 0 16px;cursor:pointer;">
+          <input id="new-auto-future" type="checkbox" checked />
+          🚀 Habilitar futuros juegos automáticamente para esta cuenta
+        </label>
+
+        <button id="btn-create-user" type="submit" class="btn btn-gold" style="padding:12px 20px;font-size:14px;">
+          ✨ Crear Usuario y Enviar Código por Correo
+        </button>
+      </form>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">
+        <span>👥 Usuarios Registrados (<span id="users-count">0</span>)</span>
+      </div>
+      <div id="admin-users-list"></div>
+    </div>
+  </section>
+
+  <!-- 5. HUB PRINCIPAL DE JUEGOS -->
+  <section id="screen-hub" class="container hidden">
+    <div style="text-align:center;margin-bottom:18px;">
+      <div class="pill-badge">🔥 BORAXO CLUB // 330 CARTAS EXCLUSIVAS</div>
+      <h1 style="margin:0 0 6px;font-size:26px;">Elige tu modo de juego</h1>
+      <p style="margin:0;font-size:13px;color:var(--muted);">
+        Agrega a los participantes de la mesa y prepárate para la noche.
+      </p>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">
+        <span>🍻 Participantes en la Mesa (<span id="players-count">0</span>)</span>
+      </div>
+      <form onsubmit="addPlayer(event)" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input id="player-input" class="input-box" style="flex:1;min-width:190px;" type="text"
+               placeholder="Escribe el nombre de un jugador..." />
+        <button type="submit" class="btn btn-primary">+ Agregar</button>
+      </form>
+      <div id="players-list" class="players-bar"></div>
+    </div>
+
+    <div id="hub-games-grid" class="games-grid"></div>
+  </section>
+
+  <!-- 6. PANTALLA DE JUEGO ACTIVO -->
+  <section id="screen-game" class="container hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <button class="btn" onclick="backToHub()">← Volver</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button id="btn-vr-reconfig" class="btn btn-gold hidden" onclick="openVRSetupModal()">⚙️ Vidas</button>
+        <span id="game-counter" style="font-size:12.5px;font-weight:800;color:var(--cyan);">Carta 1 / 70</span>
+      </div>
+    </div>
+
+    <div class="play-stage">
+      <h2 id="active-game-title" style="margin:10px 0 4px;font-size:23px;"></h2>
+      <p id="active-game-subtitle" style="margin:0;font-size:12.5px;color:var(--muted);"></p>
+
+      <!-- MODO ESTÁNDAR (JUERGA HOT, YO NUNCA NUNCA, TODOS PARA UNO) -->
+      <div id="standard-game-stage">
+        <div class="card-display" onclick="nextCard()">
+          <div id="card-category" class="card-cat">🔥 JUERGA</div>
+          <p id="card-main-text" class="card-text">Toca "Siguiente Carta" para comenzar</p>
+          <div id="card-extra-info" class="card-sub"></div>
+        </div>
+
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" style="padding:14px 24px;font-size:15px;" onclick="nextCard()">
+            Siguiente Carta 🔥
+          </button>
+          <button class="btn" onclick="shuffleCurrentDeck()">🔀 Mezclar Mazo</button>
+        </div>
+      </div>
+
+      <!-- MODO ESPECIAL: VERDAD O RETO CON VIDAS POR PARTICIPANTE -->
+      <div id="vr-game-stage" class="hidden">
+        <!-- Banner de turno activo -->
+        <div class="vr-turn-banner">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;">
+            🎯 Turno Actual
+          </div>
+          <div id="vr-active-player-name" style="font-size:22px;font-weight:900;color:#fff;margin:2px 0;">
+            Jugador 1
+          </div>
+          <div id="vr-active-player-lives-text" style="font-size:12.5px;color:var(--cyan);font-weight:700;">
+            🛡️ Salvavidas disponibles: 3
+          </div>
+        </div>
+
+        <!-- Marcador de vidas de todos los participantes -->
+        <div id="vr-scoreboard" class="vr-scoreboard"></div>
+
+        <!-- PASO 1: 2 TARJETAS DE ELECCIÓN (VERDAD O RETO) -->
+        <div id="vr-choice-stage">
+          <p style="font-size:12.5px;color:var(--muted);margin:6px 0 2px;">
+            Elige tu destino para esta ronda:
+          </p>
+          <div class="vr-choice-grid">
+            <div id="vr-btn-truth" class="vr-choice-card vr-card-truth" onclick="chooseVR('truth')">
+              <div id="vr-truth-icon" class="vr-choice-icon">💬</div>
+              <div class="vr-choice-title" style="color:var(--cyan);">VERDAD</div>
+              <div id="vr-truth-hint" class="vr-choice-hint">Usa 1 salvavidas • Te quedan 3</div>
+            </div>
+
+            <div id="vr-btn-dare" class="vr-choice-card vr-card-dare" onclick="chooseVR('dare')">
+              <div class="vr-choice-icon">⚡</div>
+              <div class="vr-choice-title" style="color:#f472b6;">RETO</div>
+              <div class="vr-choice-hint">No consume salvavidas • ¡Cumple o toma!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 2: CARTA REVELADA TRAS ELEGIR VERDAD O RETO -->
+        <div id="vr-result-stage" class="hidden">
+          <div class="card-display" style="min-height:230px;">
+            <div id="vr-card-category" class="card-cat">💬 VERDAD</div>
+            <p id="vr-card-text" class="card-text"></p>
+            <div id="vr-card-footer" class="card-sub"></div>
+          </div>
+          <button class="btn btn-primary" style="padding:14px 28px;font-size:15px;" onclick="nextVRTurn()">
+            Siguiente Turno →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL CONFIGURACIÓN INICIAL VERDAD O RETO (CANTIDAD DE VIDAS POR PARTICIPANTE) -->
+  <div id="modal-vr-setup" class="modal-backdrop hidden">
+    <div class="modal-box" style="text-align:center;">
+      <div class="pill-badge">⚡ CONFIGURAR PARTIDA</div>
+      <h3 style="margin:0 0 8px;font-size:21px;color:#fff;">Verdad o Reto</h3>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.45;">
+        Define cuántos <strong>salvavidas (vidas)</strong> tendrá cada participante. Cada vez que alguien pida <strong>VERDAD</strong> gastará 1 salvavidas; al quedarse en <strong>0</strong>, solo podrá pedir <strong>RETO</strong>.
+      </p>
+
+      <label style="display:block;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--gold);text-transform:uppercase;">
+        Cantidad de vidas por participante:
+      </label>
+      <div class="stepper-row">
+        <button type="button" class="stepper-btn" onclick="adjustVRLives(-1)">−</button>
+        <div id="vr-setup-lives-val" class="stepper-val">3</div>
+        <button type="button" class="stepper-btn" onclick="adjustVRLives(1)">+</button>
+      </div>
+
+      <!-- Lista / agregar participantes antes de entrar -->
+      <div style="text-align:left;background:var(--bg-input);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:18px;">
+        <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px;text-transform:uppercase;">
+          Participantes que jugarán (<span id="vr-setup-players-count">0</span>):
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <input id="vr-setup-player-input" class="input-box" style="padding:9px 12px;font-size:13px;" type="text"
+                 placeholder="Agregar participante..." onkeydown="if(event.key==='Enter'){event.preventDefault();addPlayerFromVRModal();}" />
+          <button type="button" class="btn btn-primary" onclick="addPlayerFromVRModal()">+</button>
+        </div>
+        <div id="vr-setup-players-list" class="players-bar" style="margin-top:6px;"></div>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button type="button" class="btn" onclick="closeVRSetupModal()">Cancelar</button>
+        <button type="button" class="btn btn-gold" style="padding:12px 20px;font-size:14px;" onclick="startVRGame()">
+          Ingresar al Juego 🔥
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR USUARIO -->
+  <div id="modal-edit" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="margin:0 0 14px;color:var(--gold);">✏️ Editar Usuario</h3>
+      <input id="edit-orig-username" type="hidden" />
+      <div class="field">
+        <label>Usuario</label>
+        <input id="edit-username" class="input-box" type="text" required />
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <input id="edit-password" class="input-box" type="text" required />
+      </div>
+      <div class="field">
+        <label>Correo Personal Vinculado</label>
+        <input id="edit-email" class="input-box" type="email" required />
+      </div>
+      <div class="field">
+        <label>Etiqueta</label>
+        <input id="edit-label" class="input-box" type="text" />
+      </div>
+      <div id="edit-user-games" class="game-checks"></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gold);margin:10px 0 16px;">
+        <input id="edit-auto-future" type="checkbox" />
+        🚀 Habilitar futuros juegos automáticamente
+      </label>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn" onclick="closeEditModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveEditedUser()">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN PRINCIPAL (Pega aquí tu URL /exec de Google Apps Script)
+    // =========================================================================
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbz7bEksKpRj8IWBZ7e0eJyc2DC0KglMnJh1EjJqa8Se4PoVrwve9tkHVKpqafMdHfzd/exec";
+
+    const SUPERUSERS = {
+      "VISION-CORP": {
+        password: "LAFABA",
+        displayName: "ANDY",
+        quote: "Los grandes imperios no esperan oportunidades: diseñan las reglas del juego."
+      }
+    };
+
+    const GAMES_CATALOG = [
+      {
+        id: "juerga_hot",
+        icon: "🔥",
+        name: "JUERGA: Edición Hot",
+        desc: "70 cartas intensas entre retos picantes, confesiones, votaciones y reglas de mesa."
+      },
+      {
+        id: "yo_nunca",
+        icon: "🍻",
+        name: "YO NUNCA NUNCA",
+        desc: "80 situaciones sin filtro para descubrir los secretos más ocultos del grupo."
+      },
+      {
+        id: "verdad_reto",
+        icon: "⚡",
+        name: "VERDAD O RETO",
+        desc: "100 cartas con sistema de salvavidas por participante: si los agotas, ¡solo te quedan retos!"
+      },
+      {
+        id: "todos_uno",
+        icon: "🎲",
+        name: "Todos para uno, Uno para todos",
+        desc: "80 dinámicas grupales asignadas por números al azar entre los jugadores."
+      }
+    ];
+
+    // =========================================================================
+    // 2. ALMACENAMIENTO PERSISTENTE (Soporta Google Sites iframes y móvil)
+    // =========================================================================
+    const SafeStorage = (() => {
+      const mem = {};
+      function readWindowName() {
+        try {
+          if (window.name && window.name.startsWith("BORAXO_STORE:")) {
+            return JSON.parse(window.name.slice("BORAXO_STORE:".length));
+          }
+        } catch (e) {}
+        return {};
+      }
+      function writeWindowName(obj) {
+        try {
+          window.name = "BORAXO_STORE:" + JSON.stringify(obj);
+        } catch (e) {}
+      }
+      function getCookie(name) {
+        try {
+          const m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+          return m ? decodeURIComponent(m[1]) : null;
+        } catch (e) { return null; }
+      }
+      function setCookie(name, val) {
+        try {
+          document.cookie = name + "=" + encodeURIComponent(val) + "; max-age=31536000; path=/; SameSite=None; Secure";
+        } catch (e) {}
+      }
+
+      return {
+        get(key) {
+          try {
+            const v = window.localStorage.getItem(key);
+            if (v !== null) return v;
+          } catch (e) {}
+          const wn = readWindowName();
+          if (wn[key] !== undefined) return wn[key];
+          const ck = getCookie(key);
+          if (ck !== null) return ck;
+          return mem[key] || null;
+        },
+        set(key, val) {
+          const str = String(val);
+          mem[key] = str;
+          try { window.localStorage.setItem(key, str); } catch (e) {}
+          const wn = readWindowName();
+          wn[key] = str;
+          writeWindowName(wn);
+          if (key === "boraxo_device_token" || key === "boraxo_gas_url") {
+            setCookie(key, str);
+          }
+        },
+        remove(key) {
+          delete mem[key];
+          try { window.localStorage.removeItem(key); } catch (e) {}
+          const wn = readWindowName();
+          delete wn[key];
+          writeWindowName(wn);
+        }
+      };
+    })();
+
+    const Sound = (() => {
+      let enabled = true;
+      let ctx = null;
+      function beep(freq, dur, type = "sine", vol = 0.08) {
+        if (!enabled) return;
+        try {
+          if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(vol, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + dur);
+        } catch (e) {}
+      }
+      return {
+        isEnabled: () => enabled,
+        toggle: () => { enabled = !enabled; return enabled; },
+        tap: () => beep(520, 0.07, "triangle", 0.07),
+        flip: () => beep(680, 0.11, "sine", 0.09),
+        chime: () => { beep(523, 0.12); setTimeout(() => beep(659, 0.16), 90); },
+        shot: () => beep(220, 0.22, "sawtooth", 0.08)
+      };
+    })();
+
+    function showToast(msg, ms = 3600) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), ms);
+    }
+
+    function getBrowserToken() {
+      let token = SafeStorage.get("boraxo_device_token");
+      if (!token) {
+        token = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
+        SafeStorage.set("boraxo_device_token", token);
+      } else {
+        SafeStorage.set("boraxo_device_token", token);
+      }
+      return token;
+    }
+
+    function getGasUrl() {
+      const saved = (SafeStorage.get("boraxo_gas_url") || "").trim();
+      if (saved.startsWith("https://script.google.com/")) return saved;
+      if (DEFAULT_GAS_URL.startsWith("https://script.google.com/")) return DEFAULT_GAS_URL.trim();
+      return "";
+    }
+
+    // =========================================================================
+    // 3. COMUNICACIÓN CON GOOGLE APPS SCRIPT
+    // =========================================================================
+    async function callCloudAPI(payload) {
+      const url = getGasUrl();
+      if (!url) {
+        return { ok: false, error: "Falta configurar la URL /exec de Google Apps Script." };
+      }
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 14000);
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timeout);
+        const text = await response.text();
+        try {
+          return JSON.parse(text);
+        } catch (e) {
+          return { ok: false, error: "Respuesta inválida del servidor. Verifica 'Cualquier usuario'." };
+        }
+      } catch (err) {
+        clearTimeout(timeout);
+        return { ok: false, error: err.name === "AbortError" ? "Tiempo de espera agotado con Google." : err.message };
+      }
+    }
+
+    // =========================================================================
+    // 4. ESTADO GLOBAL Y GESTIÓN DE USUARIOS
+    // =========================================================================
+    let state = {
+      currentUser: null,
+      isSuperuser: false,
+      superuserKey: null,
+      pendingVerifyUser: null,
+      users: [],
+      players: [],
+      activeGameId: null,
+      activeDeck: [],
+      cardIndex: 0,
+      // Estado dedicado de Verdad o Reto
+      vrInitialLives: 3,
+      vrPlayers: [],
+      vrTurnIndex: 0,
+      vrTruthDeck: [],
+      vrDareDeck: [],
+      vrTruthIdx: 0,
+      vrDareIdx: 0
+    };
+
+    function loadLocalUsers() {
+      try {
+        const raw = SafeStorage.get("boraxo_users_db");
+        if (raw) {
+          state.users = JSON.parse(raw);
+          return;
+        }
+      } catch (e) {}
+      state.users = [
+        {
+          username: "gambito",
+          password: "123",
+          email: "andynavarro59@gmail.com",
+          label: "Cuenta Demo",
+          games: { juerga_hot: true, yo_nunca: true, verdad_reto: false, todos_uno: false },
+          autoFuture: false,
+          suspended: false,
+          verificationCode: "",
+          codeExpiresAt: 0,
+          verified: false,
+          deviceToken: ""
+        }
+      ];
+      saveLocalUsers();
+    }
+
+    function saveLocalUsers() {
+      SafeStorage.set("boraxo_users_db", JSON.stringify(state.users));
+    }
+
+    async function syncFromCloud(showAlert = false) {
+      const url = getGasUrl();
+      const indicator = document.getElementById("cloud-indicator");
+      if (!url) {
+        if (indicator) indicator.textContent = "⚠️ URL /exec pendiente";
+        return false;
+      }
+      if (indicator) indicator.textContent = "⏳ Sincronizando...";
+      const localSnapshot = [...state.users];
+      const res = await callCloudAPI({ action: "getUsers" });
+
+      if (res.ok && Array.isArray(res.users)) {
+        if (res.users.length > 0) {
+          const currentDev = getBrowserToken();
+          state.users = res.users.map(cloudU => {
+            const localU = localSnapshot.find(x => x.username.toLowerCase() === cloudU.username.toLowerCase());
+            if (localU && localU.verified && localU.deviceToken === currentDev && !cloudU.verified && !cloudU.deviceToken) {
+              cloudU.verified = true;
+              cloudU.deviceToken = currentDev;
+              callCloudAPI({ action: "verifyDevice", username: cloudU.username, deviceToken: currentDev });
+            }
+            return cloudU;
+          });
+          saveLocalUsers();
+        }
+        if (indicator) indicator.textContent = "✅ Conectado a Google Sheets y Gmail";
+        if (state.isSuperuser) renderAdminUsers();
+        if (showAlert) showToast("☁️ Base de datos sincronizada (" + state.users.length + " usuarios)");
+        return true;
+      } else {
+        if (indicator) indicator.textContent = "⚠️ Modo local (" + (res.error || "sin conexión") + ")";
+        if (showAlert) showToast("⚠️ " + (res.error || "No se pudo conectar a Google Sheets"));
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVEGACIÓN ENTRE PANTALLAS
+    // =========================================================================
+    function showOnlyScreen(id) {
+      ["screen-login", "screen-verify", "screen-welcome", "screen-admin", "screen-hub", "screen-game"].forEach(s => {
+        document.getElementById(s).classList.add("hidden");
+      });
+      document.getElementById(id).classList.remove("hidden");
+
+      const topbar = document.getElementById("global-topbar");
+      if (id === "screen-login" || id === "screen-verify" || id === "screen-welcome") {
+        topbar.classList.add("hidden");
+      } else {
+        topbar.classList.remove("hidden");
+      }
+    }
+
+    function togglePwd(inputId) {
+      const inp = document.getElementById(inputId);
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function toggleSound() {
+      const on = Sound.toggle();
+      document.getElementById("sound-icon").textContent = on ? "🔊" : "🔇";
+      const lbl = document.querySelector("#btn-sound .btn-label");
+      if (lbl) lbl.textContent = on ? " Sonido" : " Mudo";
+    }
+
+    // =========================================================================
+    // 6. FLUJO DE LOGIN, VERIFICACIÓN 5 DÍGITOS Y BLOQUEO DE NAVEGADOR
+    // =========================================================================
+    async function handleLogin(e) {
+      e.preventDefault();
+      Sound.tap();
+      const rawUser = document.getElementById("login-user").value.trim();
+      const rawPass = document.getElementById("login-pass").value.trim();
+      const status = document.getElementById("login-status");
+      const btn = document.getElementById("btn-login-submit");
+
+      if (!rawUser || !rawPass) return;
+
+      const upperUser = rawUser.toUpperCase();
+      if (SUPERUSERS[upperUser] && SUPERUSERS[upperUser].password === rawPass) {
+        state.isSuperuser = true;
+        state.superuserKey = upperUser;
+        state.currentUser = {
+          username: upperUser,
+          email: "andynavarro59@gmail.com",
+          games: { juerga_hot: true, yo_nunca: true, verdad_reto: true, todos_uno: true },
+          autoFuture: true
+        };
+        SafeStorage.set("boraxo_session", JSON.stringify({ type: "super", username: upperUser }));
+        Sound.chime();
+        startWelcomeScreen(SUPERUSERS[upperUser]);
+        return;
+      }
+
+      btn.disabled = true;
+      status.style.color = "var(--cyan)";
+      status.textContent = "🔍 Verificando credenciales...";
+      await syncFromCloud(false);
+      btn.disabled = false;
+      status.textContent = "";
+
+      const found = state.users.find(u => u.username.toLowerCase() === rawUser.toLowerCase());
+      if (!found || found.password !== rawPass) {
+        status.style.color = "#fca5a5";
+        status.textContent = "❌ Usuario o contraseña incorrectos.";
+        return;
+      }
+
+      if (found.suspended) {
+        status.style.color = "#fca5a5";
+        status.textContent = "⛔ Esta cuenta ha sido suspendida por el administrador.";
+        return;
+      }
+
+      const currentDevice = getBrowserToken();
+
+      if (found.verified && found.deviceToken === currentDevice) {
+        completeUserLogin(found);
+        return;
+      }
+
+      state.pendingVerifyUser = found;
+      const now = Date.now();
+      const hasValidWelcomeCode = !found.verified && found.verificationCode && found.codeExpiresAt > now;
+
+      if (!hasValidWelcomeCode) {
+        const newCode = Math.floor(10000 + Math.random() * 90000).toString();
+        found.verificationCode = newCode;
+        found.codeExpiresAt = now + 10 * 60 * 1000;
+        found.verified = false;
+        saveLocalUsers();
+
+        status.style.color = "var(--cyan)";
+        status.textContent = "📧 Enviando código de 5 dígitos a tu correo vinculado...";
+        const sendRes = await callCloudAPI({
+          action: "sendCode",
+          username: found.username,
+          email: found.email,
+          code: newCode,
+          codeExpiresAt: found.codeExpiresAt
+        });
+        status.textContent = "";
+        if (!sendRes.ok) {
+          showToast("⚠️ No se pudo enviar el correo: " + (sendRes.error || "revisa conexión"));
+        }
+      }
+
+      openVerificationScreen(found);
+    }
+
+    function openVerificationScreen(user) {
+      const parts = user.email.split("@");
+      const masked = parts[0].slice(0, 3) + "***@" + (parts[1] || "");
+      document.getElementById("verify-email-mask").textContent = masked + " (" + user.email + ")";
+      document.getElementById("verify-status").textContent = "";
+      document.querySelectorAll(".otp-digit").forEach(inp => inp.value = "");
+      showOnlyScreen("screen-verify");
+      setTimeout(() => document.querySelector('.otp-digit[data-idx="0"]').focus(), 100);
+    }
+
+    document.querySelectorAll(".otp-digit").forEach((inp, idx, all) => {
+      inp.addEventListener("input", () => {
+        inp.value = inp.value.replace(/\D/g, "").slice(0, 1);
+        if (inp.value && idx < all.length - 1) all[idx + 1].focus();
+      });
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !inp.value && idx > 0) all[idx - 1].focus();
+        if (e.key === "Enter") confirmVerificationCode();
+      });
+      inp.addEventListener("paste", (e) => {
+        e.preventDefault();
+        const pasted = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 5);
+        pasted.split("").forEach((ch, i) => { if (all[i]) all[i].value = ch; });
+        if (pasted.length === 5) confirmVerificationCode();
+      });
+    });
+
+    async function confirmVerificationCode() {
+      const user = state.pendingVerifyUser;
+      if (!user) return;
+      const entered = Array.from(document.querySelectorAll(".otp-digit")).map(i => i.value).join("");
+      const st = document.getElementById("verify-status");
+      const btn = document.getElementById("btn-confirm-otp");
+
+      if (entered.length < 5) {
+        st.textContent = "⚠️ Ingresa los 5 dígitos enviados a tu correo.";
+        return;
+      }
+
+      if (user.codeExpiresAt && Date.now() > user.codeExpiresAt) {
+        st.textContent = "⏰ El código expiró. Pulsa 'Reenviar código'.";
+        return;
+      }
+
+      if (entered !== String(user.verificationCode)) {
+        st.textContent = "❌ Código incorrecto. Revisa tu bandeja de entrada o spam.";
+        return;
+      }
+
+      const token = getBrowserToken();
+      user.verified = true;
+      user.verificationCode = "";
+      user.codeExpiresAt = 0;
+      user.deviceToken = token;
+      saveLocalUsers();
+
+      btn.disabled = true;
+      st.style.color = "#6ee7b7";
+      st.textContent = "🔒 Guardando vinculación permanente de este navegador...";
+
+      await callCloudAPI({
+        action: "verifyDevice",
+        username: user.username,
+        deviceToken: token
+      });
+
+      btn.disabled = false;
+      completeUserLogin(user);
+    }
+
+    async function resendVerificationCode() {
+      const user = state.pendingVerifyUser;
+      if (!user) return;
+      const st = document.getElementById("verify-status");
+      const newCode = Math.floor(10000 + Math.random() * 90000).toString();
+      user.verificationCode = newCode;
+      user.codeExpiresAt = Date.now() + 10 * 60 * 1000;
+      saveLocalUsers();
+
+      st.style.color = "var(--cyan)";
+      st.textContent = "📧 Enviando nuevo código de 5 dígitos...";
+      const res = await callCloudAPI({
+        action: "sendCode",
+        username: user.username,
+        email: user.email,
+        code: newCode,
+        codeExpiresAt: user.codeExpiresAt
+      });
+      if (res.ok) {
+        st.style.color = "#6ee7b7";
+        st.textContent = "✅ Nuevo código enviado a " + user.email;
+      } else {
+        st.style.color = "#fca5a5";
+        st.textContent = "⚠️ Error al enviar: " + (res.error || "intenta de nuevo");
+      }
+    }
+
+    function cancelVerification() {
+      state.pendingVerifyUser = null;
+      showOnlyScreen("screen-login");
+    }
+
+    function completeUserLogin(user) {
+      state.isSuperuser = false;
+      state.currentUser = user;
+      if (document.getElementById("login-remember").checked) {
+        SafeStorage.set("boraxo_session", JSON.stringify({
+          type: "user",
+          username: user.username,
+          deviceToken: getBrowserToken()
+        }));
+      }
+      Sound.chime();
+      openHubScreen();
+    }
+
+    function logout() {
+      SafeStorage.remove("boraxo_session");
+      state.currentUser = null;
+      state.isSuperuser = false;
+      state.superuserKey = null;
+      document.getElementById("login-pass").value = "";
+      showOnlyScreen("screen-login");
+    }
+
+    // =========================================================================
+    // 7. BIENVENIDA 3 SEGUNDOS Y PANEL DE SUPERUSUARIO
+    // =========================================================================
+    let welcomeTimer = null;
+
+    function startWelcomeScreen(superInfo) {
+      document.getElementById("welcome-heading").textContent = 'BIENVENIDO "' + superInfo.displayName + '"';
+      document.getElementById("welcome-quote").textContent = '"' + superInfo.quote + '"';
+      const bar = document.getElementById("welcome-bar");
+      bar.style.width = "0%";
+      showOnlyScreen("screen-welcome");
+
+      let elapsed = 0;
+      clearInterval(welcomeTimer);
+      welcomeTimer = setInterval(() => {
+        elapsed += 100;
+        bar.style.width = Math.min(100, (elapsed / 3000) * 100) + "%";
+        if (elapsed >= 3000) {
+          clearInterval(welcomeTimer);
+          openAdminPanel();
+        }
+      }, 100);
+    }
+
+    function skipWelcomeToAdmin() {
+      clearInterval(welcomeTimer);
+      openAdminPanel();
+    }
+
+    function openAdminPanel() {
+      document.getElementById("session-badge").textContent = "👑 " + (state.superuserKey || "ADMIN");
+      document.getElementById("btn-back-admin").classList.add("hidden");
+      document.getElementById("admin-gas-url").value = getGasUrl();
+      renderGameCheckboxes("new-user-games", { juerga_hot: true, yo_nunca: true, verdad_reto: true, todos_uno: true });
+      renderAdminUsers();
+      showOnlyScreen("screen-admin");
+      syncFromCloud(false);
+    }
+
+    function saveGasUrlFromUI() {
+      const val = document.getElementById("admin-gas-url").value.trim();
+      if (!val.startsWith("https://script.google.com/")) {
+        showToast("⚠️ Ingresa una URL válida que empiece con https://script.google.com/");
+        return;
+      }
+      SafeStorage.set("boraxo_gas_url", val);
+      showToast("✅ Enlace de Google Apps Script guardado");
+      syncFromCloud(true);
+    }
+
+    async function sendTestEmail() {
+      showToast("📧 Enviando correo de prueba desde andynavarro59@gmail.com...");
+      const res = await callCloudAPI({ action: "testEmail", email: "andynavarro59@gmail.com" });
+      if (res.ok) {
+        showToast("✅ ¡Correo de prueba enviado! Revisa tu bandeja de Gmail.");
+      } else {
+        showToast("❌ Falló el envío: " + (res.error || "revisa tu URL /exec"));
+      }
+    }
+
+    function renderGameCheckboxes(containerId, selectedMap) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = GAMES_CATALOG.map(g => `
+        <label class="check-pill">
+          <input type="checkbox" value="${g.id}" ${selectedMap && selectedMap[g.id] ? "checked" : ""} />
+          <span>${g.icon} ${g.name}</span>
+        </label>
+      `).join("");
+    }
+
+    async function createNewUser(e) {
+      e.preventDefault();
+      const username = document.getElementById("new-username").value.trim();
+      const password = document.getElementById("new-password").value.trim();
+      const email = document.getElementById("new-email").value.trim();
+      const label = document.getElementById("new-label").value.trim();
+      const autoFuture = document.getElementById("new-auto-future").checked;
+
+      if (!username || !password || !email) return;
+
+      if (state.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        showToast("⚠️ Ese nombre de usuario ya existe.");
+        return;
+      }
+
+      const games = {};
+      document.querySelectorAll("#new-user-games input[type='checkbox']").forEach(cb => {
+        games[cb.value] = cb.checked;
+      });
+
+      const code5 = Math.floor(10000 + Math.random() * 90000).toString();
+      const newUser = {
+        username,
+        password,
+        email,
+        label,
+        games,
+        autoFuture,
+        suspended: false,
+        verificationCode: code5,
+        codeExpiresAt: Date.now() + 24 * 60 * 60 * 1000,
+        verified: false,
+        deviceToken: ""
+      };
+
+      const btn = document.getElementById("btn-create-user");
+      btn.disabled = true;
+      btn.textContent = "⏳ Creando cuenta y enviando correo...";
+
+      state.users.unshift(newUser);
+      saveLocalUsers();
+      renderAdminUsers();
+
+      const res = await callCloudAPI({ action: "createUser", user: newUser });
+
+      btn.disabled = false;
+      btn.textContent = "✨ Crear Usuario y Enviar Código por Correo";
+
+      if (res.ok && res.codeSent) {
+        showToast("✅ Cuenta creada y código de 5 dígitos enviado a " + email, 5000);
+      } else {
+        showToast("⚠️ Cuenta guardada localmente, pero falló el correo: " + (res.error || "configura la URL /exec"), 5500);
+      }
+
+      e.target.reset();
+      document.getElementById("new-auto-future").checked = true;
+      renderGameCheckboxes("new-user-games", { juerga_hot: true, yo_nunca: true, verdad_reto: true, todos_uno: true });
+    }
+
+    function renderAdminUsers() {
+      document.getElementById("users-count").textContent = state.users.length;
+      const list = document.getElementById("admin-users-list");
+
+      if (state.users.length === 0) {
+        list.innerHTML = `<p style="color:var(--muted);font-size:13px;">Aún no hay cuentas registradas.</p>`;
+        return;
+      }
+
+      list.innerHTML = state.users.map((u, idx) => {
+        const deviceBadge = u.verified
+          ? `<span style="color:#6ee7b7;font-size:11px;font-weight:700;">🔒 Navegador vinculado</span>`
+          : `<span style="color:var(--gold);font-size:11px;font-weight:700;">⏳ Pendiente código 5 dígitos</span>`;
+
+        const gamePills = GAMES_CATALOG.map(g => {
+          const active = !!(u.games && u.games[g.id]);
+          return `<button class="perm-btn ${active ? "perm-on" : "perm-off"}"
+                          onclick="toggleUserGame(${idx}, '${g.id}')">
+                    ${active ? "✓" : "✕"} ${g.icon} ${g.name}
+                  </button>`;
+        }).join("");
+
+        return `
+          <div class="user-row" style="${u.suspended ? "opacity:0.55;" : ""}">
+            <div class="user-row-top">
+              <div>
+                <strong style="font-size:15px;color:#fff;">👤 ${u.username}</strong>
+                <span style="font-size:12px;color:var(--muted);margin-left:8px;">🔑 ${u.password}</span>
+                ${u.label ? `<span class="pill-badge" style="margin:0 0 0 8px;padding:3px 8px;">${u.label}</span>` : ""}
+                <div style="font-size:12px;color:var(--cyan);margin-top:4px;">
+                  📧 ${u.email} &nbsp;•&nbsp; ${deviceBadge}
+                  ${u.autoFuture ? " • 🚀 Futuros juegos ON" : ""}
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn" onclick="openEditModal(${idx})">✏️ Editar</button>
+                <button class="btn" onclick="resendUserCodeFromAdmin(${idx})">📧 Reenviar Código</button>
+                <button class="btn" onclick="revokeUserDevice(${idx})">🔓 Liberar Navegador</button>
+                <button class="btn" onclick="toggleSuspendUser(${idx})">${u.suspended ? "✅ Reactivar" : "⏸️ Suspender"}</button>
+                <button class="btn btn-danger" onclick="deleteUser(${idx})">🗑️</button>
+              </div>
+            </div>
+            <div class="perm-pills">${gamePills}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function toggleUserGame(idx, gameId) {
+      const u = state.users[idx];
+      if (!u.games) u.games = {};
+      u.games[gameId] = !u.games[gameId];
+      saveLocalUsers();
+      renderAdminUsers();
+      await callCloudAPI({ action: "saveUser", user: u });
+    }
+
+    async function resendUserCodeFromAdmin(idx) {
+      const u = state.users[idx];
+      const code5 = Math.floor(10000 + Math.random() * 90000).toString();
+      u.verificationCode = code5;
+      u.codeExpiresAt = Date.now() + 24 * 60 * 60 * 1000;
+      u.verified = false;
+      saveLocalUsers();
+      renderAdminUsers();
+      showToast("📧 Enviando código a " + u.email + "...");
+      const res = await callCloudAPI({
+        action: "sendCode",
+        username: u.username,
+        email: u.email,
+        code: code5,
+        codeExpiresAt: u.codeExpiresAt
+      });
+      if (res.ok) showToast("✅ Código enviado a " + u.email);
+      else showToast("❌ Error: " + (res.error || "no enviado"));
+    }
+
+    async function revokeUserDevice(idx) {
+      const u = state.users[idx];
+      u.verified = false;
+      u.deviceToken = "";
+      saveLocalUsers();
+      renderAdminUsers();
+      await callCloudAPI({ action: "saveUser", user: u });
+      showToast("🔓 Navegador liberado. Pedirá nuevo código al ingresar.");
+    }
+
+    async function toggleSuspendUser(idx) {
+      const u = state.users[idx];
+      u.suspended = !u.suspended;
+      saveLocalUsers();
+      renderAdminUsers();
+      await callCloudAPI({ action: "saveUser", user: u });
+    }
+
+    async function deleteUser(idx) {
+      const u = state.users[idx];
+      if (!confirm("¿Eliminar permanentemente la cuenta de " + u.username + "?")) return;
+      state.users.splice(idx, 1);
+      saveLocalUsers();
+      renderAdminUsers();
+      await callCloudAPI({ action: "deleteUser", username: u.username });
+      showToast("🗑️ Usuario eliminado");
+    }
+
+    function openEditModal(idx) {
+      const u = state.users[idx];
+      document.getElementById("edit-orig-username").value = u.username;
+      document.getElementById("edit-username").value = u.username;
+      document.getElementById("edit-password").value = u.password;
+      document.getElementById("edit-email").value = u.email;
+      document.getElementById("edit-label").value = u.label || "";
+      document.getElementById("edit-auto-future").checked = !!u.autoFuture;
+      renderGameCheckboxes("edit-user-games", u.games || {});
+      document.getElementById("modal-edit").classList.remove("hidden");
+    }
+
+    function closeEditModal() {
+      document.getElementById("modal-edit").classList.add("hidden");
+    }
+
+    async function saveEditedUser() {
+      const orig = document.getElementById("edit-orig-username").value;
+      const u = state.users.find(x => x.username === orig);
+      if (!u) return;
+
+      u.username = document.getElementById("edit-username").value.trim();
+      u.password = document.getElementById("edit-password").value.trim();
+      u.email = document.getElementById("edit-email").value.trim();
+      u.label = document.getElementById("edit-label").value.trim();
+      u.autoFuture = document.getElementById("edit-auto-future").checked;
+
+      const games = {};
+      document.querySelectorAll("#edit-user-games input[type='checkbox']").forEach(cb => {
+        games[cb.value] = cb.checked;
+      });
+      u.games = games;
+
+      saveLocalUsers();
+      renderAdminUsers();
+      closeEditModal();
+      await callCloudAPI({ action: "saveUser", user: u });
+      showToast("✅ Cambios guardados en la base de datos");
+    }
+
+    function exportUsersCSV() {
+      const rows = [["Usuario", "Password", "Correo", "Etiqueta", "Verificado", "Suspendido"]];
+      state.users.forEach(u => {
+        rows.push([u.username, u.password, u.email, u.label || "", u.verified ? "SI" : "NO", u.suspended ? "SI" : "NO"]);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Respaldo_Usuarios_BORAXO.csv";
+      a.click();
+    }
+
+    // =========================================================================
+    // 8. HUB DE JUEGOS Y PARTICIPANTES
+    // =========================================================================
+    function enterHubFromAdmin() {
+      openHubScreen();
+    }
+
+    function goHomeOrAdmin() {
+      if (state.isSuperuser) openAdminPanel();
+      else openHubScreen();
+    }
+
+    function openHubScreen() {
+      document.getElementById("session-badge").textContent = state.isSuperuser
+        ? "👑 " + state.superuserKey
+        : "👤 " + state.currentUser.username;
+
+      if (state.isSuperuser) {
+        document.getElementById("btn-back-admin").classList.remove("hidden");
+      } else {
+        document.getElementById("btn-back-admin").classList.add("hidden");
+      }
+
+      renderPlayers();
+      renderHubCards();
+      showOnlyScreen("screen-hub");
+    }
+
+    function addPlayer(e) {
+      e.preventDefault();
+      const inp = document.getElementById("player-input");
+      const name = inp.value.trim();
+      if (!name) return;
+      state.players.push(name);
+      inp.value = "";
+      SafeStorage.set("boraxo_players", JSON.stringify(state.players));
+      Sound.tap();
+      renderPlayers();
+    }
+
+    function removePlayer(idx) {
+      state.players.splice(idx, 1);
+      SafeStorage.set("boraxo_players", JSON.stringify(state.players));
+      renderPlayers();
+    }
+
+    function renderPlayers() {
+      document.getElementById("players-count").textContent = state.players.length;
+      const box = document.getElementById("players-list");
+      box.innerHTML = state.players.map((p, i) => `
+        <span class="player-chip">
+          #${i + 1} ${p}
+          <button type="button" onclick="removePlayer(${i})">✕</button>
+        </span>
+      `).join("");
+    }
+
+    function hasGameAccess(gameId) {
+      if (state.isSuperuser) return true;
+      const u = state.currentUser;
+      if (!u) return false;
+      if (u.games && typeof u.games[gameId] === "boolean") return u.games[gameId];
+      return !!u.autoFuture;
+    }
+
+    function renderHubCards() {
+      const grid = document.getElementById("hub-games-grid");
+      grid.innerHTML = GAMES_CATALOG.map(g => {
+        const unlocked = hasGameAccess(g.id);
+        return `
+          <div class="game-card ${unlocked ? "" : "locked"}" onclick="launchGame('${g.id}')">
+            <div>
+              <div class="game-icon">${g.icon}</div>
+              <h3 class="game-name">${g.name}</h3>
+              <p class="game-desc">${g.desc}</p>
+            </div>
+            <div class="game-footer ${unlocked ? "footer-open" : "footer-locked"}">
+              ${unlocked ? "▶ JUGAR AHORA" : "🔒 ¡No tienes acceso!, adquiérelo por..."}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 9. LOS 4 MAZOS COMPLETOS (330 CARTAS ÚNICAS)
+    // =========================================================================
+    const DECKS = {
+      juerga_hot: [
+        { c: "🔥 RETO HOT", t: "Besa el cuello de la persona a tu izquierda durante 5 segundos o toma 2 tragos." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Cuál es el lugar más arriesgado donde has tenido intimidad? Si no respondes, fondo." },
+        { c: "🍻 TODOS TOMAN", t: "Toman todos los que hayan vuelto con su ex al menos una vez." },
+        { c: "👉 VOTACIÓN", t: "Señalen al más infiel del grupo. El más votado toma 3 tragos." },
+        { c: "👑 REGLA", t: "Durante 3 rondas nadie puede decir 'sí' ni 'no'. Quien se equivoque toma." },
+        { c: "🔥 RETO HOT", t: "Quítate una prenda de vestir o tómate un shot puro." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Con quién de esta mesa tendrías una noche sin compromiso?" },
+        { c: "🍻 TODOS TOMAN", t: "Toman los que tengan fotos o videos comprometedores en su galería." },
+        { c: "🔥 RETO HOT", t: "Siéntate en las piernas de alguien del grupo hasta tu próximo turno." },
+        { c: "👉 VOTACIÓN", t: "¿Quién tiene más probabilidad de terminar escribiéndole a su ex hoy? Toma 2 tragos." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Cuál fue tu peor experiencia en una cita?" },
+        { c: "🔥 RETO HOT", t: "Deja que la persona de enfrente revise tus últimos 3 chats de WhatsApp o toma 3 tragos." },
+        { c: "🍻 TODOS TOMAN", t: "Toman todos los que estén solteros esta noche." },
+        { c: "👑 REGLA", t: "Antes de tomar, todos deben brindar mirando a los ojos o repiten el trago." },
+        { c: "🔥 RETO HOT", t: "Dale un beso en la mejilla bien cerca de los labios a quien elija el grupo." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Alguna vez te gustó la pareja de un amigo o amiga?" },
+        { c: "👉 VOTACIÓN", t: "¿Quién es el más coqueto cuando toma alcohol? Toma 2 tragos." },
+        { c: "🔥 RETO HOT", t: "Baila de forma sensual durante 15 segundos sin música." },
+        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan mentido sobre su edad alguna vez." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Qué es lo más atrevido que has hecho por chat?" },
+        { c: "🔥 RETO HOT", t: "Intercambia una prenda con la persona a tu derecha." },
+        { c: "👉 VOTACIÓN", t: "¿Quién finge estar sobrio cuando ya está recontra tomado? Toma 2 tragos." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Cuál es tu fetiche o fantasía secreta más fuerte?" },
+        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan besado a alguien en una fiesta sin saber su nombre." },
+        { c: "🔥 RETO HOT", t: "Susúrrale al oído algo atrevido a la persona de tu izquierda." },
+        { c: "👑 REGLA", t: "Prohibido usar el celular en la mesa. Quien lo mire toma 2 tragos." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Has tenido algo con alguien de este grupo en secreto?" },
+        { c: "🔥 RETO HOT", t: "Haz 10 sentadillas mientras tomas de tu vaso." },
+        { c: "👉 VOTACIÓN", t: "¿Quién es el alma de la fiesta hoy? Elige a 2 personas para que tomen." },
+        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan borrado mensajes para que nadie los vea." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Cuál es la mentira más grande que le dijiste a una pareja?" },
+        { c: "🔥 RETO HOT", t: "Deja que alguien publique una historia en tu Instagram o toma un shot." },
+        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan stalkeado a su ex esta semana." },
+        { c: "👉 VOTACIÓN", t: "¿Quién tarda más en arreglarse para salir? Toma 2 tragos." },
+        { c: "🔥 RETO HOT", t: "Dale un masaje en los hombros durante 20 segundos a quien esté a tu derecha." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Qué parte del cuerpo te atrae más en otra persona?" },
+        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan tenido un 'casi algo' que dolió más que un ex." },
+        { c: "🔥 RETO HOT", t: "Muerde suavemente el lóbulo de la oreja de la persona que elijas o toma 3 tragos." },
+        { c: "👑 REGLA", t: "Cada vez que alguien diga una grosería, toma 1 trago." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Alguna vez te atraparon en pleno acto?" },
+        { c: "👉 VOTACIÓN", t: "¿Quién es más probable que desaparezca de la fiesta sin avisar? Toma 2 tragos." },
+        { c: "🔥 RETO HOT", t: "Muestra la última foto que te tomaste en el espejo." },
+        { c: "🍻 TODOS TOMAN", t: "Toman los que alguna vez dijeron 'ya no vuelvo a tomar'." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Con qué celebridad tendrías una cita sí o sí?" },
+        { c: "🔥 RETO HOT", t: "Toma un trago sin usar las manos (que alguien te sostenga el vaso)." },
+        { c: "👉 VOTACIÓN", t: "¿Quién tiene los gustos más raros en el amor? Toma 2 tragos." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Has fingido alguna vez que te gustaba un regalo o una cita?" },
+        { c: "🍻 TODOS TOMAN", t: "Toman todos los que hoy vinieron con ganas de descontrol." },
+        { c: "🔥 RETO HOT", t: "Mira fijamente a los ojos a la persona de enfrente por 20 segundos sin reír; quien ría toma." },
+        { c: "👑 REGLA", t: "El dueño de esta carta es el Rey/Reina: puede mandar a tomar a alguien una vez por ronda." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Cuál fue el mensaje más vergonzoso que enviaste borracho?" },
+        { c: "🔥 RETO HOT", t: "Haz una pose de modelo sexy y deja que te tomen una foto." },
+        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan tenido un romance de verano o viaje." },
+        { c: "👉 VOTACIÓN", t: "¿Quién besa mejor según su cara? Ese elegido reparte 3 tragos." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Qué es lo primero que miras cuando conoces a alguien atractivo?" },
+        { c: "🔥 RETO HOT", t: "Lame un poco de sal o limón del cuello de alguien o toma 2 shots." },
+        { c: "🍻 TODOS TOMAN", t: "Toman los que tienen más de 2 chats archivados." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Alguna vez fuiste el 'cuerno' sin saberlo o sabiéndolo?" },
+        { c: "🔥 RETO HOT", t: "Imita cómo coquetea la persona a tu izquierda." },
+        { c: "👉 VOTACIÓN", t: "¿Quién se enamora en menos de 48 horas? Toma 2 tragos." },
+        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan llorado por alguien que no valía la pena." },
+        { c: "🔥 RETO HOT", t: "Envía un emoji de fuego 🔥 al tercer contacto de tu Instagram." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Has usado alguna app de citas? Cuenta tu peor anécdota." },
+        { c: "👑 REGLA", t: "Todos hablan con acento extranjero hasta que vuelva tu turno." },
+        { c: "🔥 RETO HOT", t: "Abrázate con la persona a tu derecha durante 15 segundos." },
+        { c: "🍻 TODOS TOMAN", t: "Toman los que han tenido una noche que no recuerdan por completo." },
+        { c: "👉 VOTACIÓN", t: "¿Quién es el más celoso del grupo? Toma 2 tragos." },
+        { c: "🤫 VERDAD PICANTE", t: "¿Qué secreto tuyo jamás le contarías a tus padres?" },
+        { c: "🔥 RETO HOT", t: "Brinda con todos y tómate el fondo de tu vaso." },
+        { c: "🍻 TODOS TOMAN", t: "¡Fondo colectivo! Todos toman para cerrar la ronda hot." }
+      ],
+      yo_nunca: [
+        "Yo nunca nunca he revisado el celular de mi pareja sin permiso.",
+        "Yo nunca nunca he fingido estar enfermo para no ir a estudiar o trabajar.",
+        "Yo nunca nunca he besado a dos personas distintas en la misma noche.",
+        "Yo nunca nunca he vuelto con un ex después de jurar que jamás lo haría.",
+        "Yo nunca nunca me he quedado dormido en una fiesta por tomar demasiado.",
+        "Yo nunca nunca he enviado un mensaje comprometedor a la persona equivocada.",
+        "Yo nunca nunca he stalkeado a alguien usando una cuenta falsa.",
+        "Yo nunca nunca me he enamorado de un amigo o amiga cercana.",
+        "Yo nunca nunca he dicho 'te amo' sin sentirlo realmente.",
+        "Yo nunca nunca he entrado sin invitación a una fiesta.",
+        "Yo nunca nunca he robado un vaso o copa de un bar o discoteca.",
+        "Yo nunca nunca me he escapado de casa para salir de fiesta.",
+        "Yo nunca nunca he tenido un sueño subido de tono con alguien de este grupo.",
+        "Yo nunca nunca he fingido que me gustó una comida para no quedar mal.",
+        "Yo nunca nunca he llorado en el baño de una fiesta.",
+        "Yo nunca nunca he mentido sobre con quién estaba saliendo.",
+        "Yo nunca nunca me he besado con alguien en un cine.",
+        "Yo nunca nunca he bloqueado a alguien y luego lo desbloqueé a los pocos días.",
+        "Yo nunca nunca he hecho 'ghosting' después de una buena cita.",
+        "Yo nunca nunca he recibido 'ghosting' de alguien que me encantaba.",
+        "Yo nunca nunca he tomado alcohol antes del mediodía.",
+        "Yo nunca nunca me he caído en público por estar tomado.",
+        "Yo nunca nunca he cantado karaoke a todo pulmón sin saber la letra.",
+        "Yo nunca nunca he tenido una cita a ciegas.",
+        "Yo nunca nunca he guardado regalos o cartas de un ex.",
+        "Yo nunca nunca me he arrepentido al día siguiente de algo que hice en una fiesta.",
+        "Yo nunca nunca he fingido estar hablando por teléfono para evitar saludar a alguien.",
+        "Yo nunca nunca he tenido un crush con un profesor o jefe.",
+        "Yo nunca nunca he mentido en este juego.",
+        "Yo nunca nunca me he metido a una piscina con ropa.",
+        "Yo nunca nunca he perdido el celular o la billetera en una salida nocturna.",
+        "Yo nunca nunca he escrito un mensaje largo borracho y lo borré antes de enviarlo.",
+        "Yo nunca nunca he tenido una pelea por celos.",
+        "Yo nunca nunca he coqueteado para conseguir tragos gratis.",
+        "Yo nunca nunca he llegado directo de una fiesta a clases o al trabajo.",
+        "Yo nunca nunca he fingido que sabía de qué hablaban en una conversación.",
+        "Yo nunca nunca he tenido un amor platónico imposible.",
+        "Yo nunca nunca he besado a alguien bajo la lluvia.",
+        "Yo nunca nunca me he quedado sin dinero para regresar a casa después de salir.",
+        "Yo nunca nunca he probado una bebida que odié pero seguí tomando.",
+        "Yo nunca nunca he subido una indirecta en redes sociales para alguien específico.",
+        "Yo nunca nunca he revisado la última hora de conexión de alguien cada 5 minutos.",
+        "Yo nunca nunca he tenido una aventura de una sola noche.",
+        "Yo nunca nunca he mentido sobre mi pasado amoroso.",
+        "Yo nunca nunca me he reído en un momento muy serio.",
+        "Yo nunca nunca he hecho una promesa borracho que nunca cumplí.",
+        "Yo nunca nunca he tenido dos 'casi algos' al mismo tiempo.",
+        "Yo nunca nunca he bailado encima de una silla o mesa.",
+        "Yo nunca nunca he enviado una foto atrevida.",
+        "Yo nunca nunca he dicho 'estoy llegando' cuando recién me estaba bañando.",
+        "Yo nunca nunca he fingido que no vi un mensaje durante días.",
+        "Yo nunca nunca me he puesto celoso de un amigo de mi pareja.",
+        "Yo nunca nunca he probado algo prohibido por curiosidad.",
+        "Yo nunca nunca he tenido una cita que duró menos de 20 minutos.",
+        "Yo nunca nunca me he quedado encerrado fuera de mi casa.",
+        "Yo nunca nunca he llorado viendo una película romántica o animada.",
+        "Yo nunca nunca he hecho un brindis inventado solo para tomar.",
+        "Yo nunca nunca me he enamorado a primera vista.",
+        "Yo nunca nunca he tenido un secreto que nadie en esta sala sabe.",
+        "Yo nunca nunca he perdonado una infidelidad.",
+        "Yo nunca nunca he sido infiel.",
+        "Yo nunca nunca he usado la ropa de mi pareja o ex.",
+        "Yo nunca nunca me he tomado más de 5 shots seguidos.",
+        "Yo nunca nunca he perdido la voz de tanto gritar en un concierto o fiesta.",
+        "Yo nunca nunca he mentido diciendo que tenía pareja para rechazar a alguien.",
+        "Yo nunca nunca he aceptado salir con alguien solo por aburrimiento.",
+        "Yo nunca nunca me he despertado sin saber qué hora ni qué día era.",
+        "Yo nunca nunca he buscado mi propio nombre en Google.",
+        "Yo nunca nunca he hecho una compra impulsiva de madrugada.",
+        "Yo nunca nunca he tenido una discusión en plena fiesta.",
+        "Yo nunca nunca he besado al ex de un conocido.",
+        "Yo nunca nunca he guardado el contacto de alguien con un nombre falso.",
+        "Yo nunca nunca he sentido mariposas en el estómago por alguien de esta mesa.",
+        "Yo nunca nunca he fingido que me quedé sin batería.",
+        "Yo nunca nunca he ganado una apuesta importante.",
+        "Yo nunca nunca he hecho trampa en un juego de mesa o cartas.",
+        "Yo nunca nunca he tenido una resaca de dos días.",
+        "Yo nunca nunca me he tomado una selfie llorando.",
+        "Yo nunca nunca he querido volver el tiempo atrás por una decisión amorosa.",
+        "Yo nunca nunca he brindado por una noche épica como esta."
+      ].map(t => ({ c: "🍻 YO NUNCA NUNCA", t })),
+      verdad_reto: [
+        { c: "💬 VERDAD", t: "¿Quién de esta mesa te cae mejor y quién te dio mala primera impresión?" },
+        { c: "⚡ RETO", t: "Haz 15 lagartijas o tómate 2 tragos." },
+        { c: "💬 VERDAD", t: "¿Cuál es tu mayor inseguridad en una relación?" },
+        { c: "⚡ RETO", t: "Deja que el grupo elija tu foto de perfil durante 1 hora." },
+        { c: "💬 VERDAD", t: "¿Qué es lo más loco que has hecho por amor?" },
+        { c: "⚡ RETO", t: "Habla cantando todo lo que digas hasta tu siguiente turno." },
+        { c: "💬 VERDAD", t: "¿Alguna vez te gustó alguien que está presente hoy?" },
+        { c: "⚡ RETO", t: "Envía un audio diciendo 'Te extraño mucho' a quien elija el grupo." },
+        { c: "💬 VERDAD", t: "¿Cuál fue el rumor más falso que inventaron sobre ti?" },
+        { c: "⚡ RETO", t: "Baila como robot durante 20 segundos en el centro." },
+        { c: "💬 VERDAD", t: "¿A quién llamarías primero si te metes en un problema grave?" },
+        { c: "⚡ RETO", t: "Toma un trago con la mano izquierda usando solo dos dedos." },
+        { c: "💬 VERDAD", t: "¿Cuál es tu peor defecto cuando te enojas?" },
+        { c: "⚡ RETO", t: "Imita a un miembro de la mesa hasta que alguien adivine quién es." },
+        { c: "💬 VERDAD", t: "¿Qué es lo más caro que has roto o perdido?" },
+        { c: "⚡ RETO", t: "Muestra tu historial de búsquedas recientes en Instagram o TikTok." },
+        { c: "💬 VERDAD", t: "¿Has mentido hoy antes de venir aquí?" },
+        { c: "⚡ RETO", t: "Haz una declaración de amor dramática a tu vaso y bébelo." },
+        { c: "💬 VERDAD", t: "¿Cuál fue tu mayor vergüenza frente a alguien que te gustaba?" },
+        { c: "⚡ RETO", t: "Permite que alguien te peine como quiera." },
+        { c: "💬 VERDAD", t: "¿Qué harías si ganaras la lotería mañana?" },
+        { c: "⚡ RETO", t: "Di el abecedario al revés; si fallas, tomas 2 tragos." },
+        { c: "💬 VERDAD", t: "¿Cuál es la excusa más tonta que inventaste para cancelar un plan?" },
+        { c: "⚡ RETO", t: "Mantente en plancha (plank) durante 25 segundos." },
+        { c: "💬 VERDAD", t: "¿Qué cualidad valoras más en un amigo?" },
+        { c: "⚡ RETO", t: "Publica un estado que diga '¿Alguien despierto para hablar?' y déjalo 10 minutos." },
+        { c: "💬 VERDAD", t: "¿Cuál es tu mayor miedo respecto al futuro?" },
+        { c: "⚡ RETO", t: "Intercambia zapatos con la persona a tu izquierda por 2 rondas." },
+        { c: "💬 VERDAD", t: "¿Alguna vez te arrepentiste de haber terminado con alguien?" },
+        { c: "⚡ RETO", t: "Cuenta un chiste malo; si nadie se ríe, tomas." },
+        { c: "💬 VERDAD", t: "¿Qué canción escuchas cuando estás triste?" },
+        { c: "⚡ RETO", t: "Haz 10 saltos de tijera gritando el nombre de tu bebida favorita." },
+        { c: "💬 VERDAD", t: "¿Cuál ha sido el mejor día de tu vida hasta ahora?" },
+        { c: "⚡ RETO", t: "Deja que el jugador de tu derecha escriba una palabra en tu mano." },
+        { c: "💬 VERDAD", t: "¿Qué es algo que todos aman pero tú detestas?" },
+        { c: "⚡ RETO", t: "Actúa como comentarista de fútbol narrando lo que pasa en la mesa." },
+        { c: "💬 VERDAD", t: "¿Cuál fue tu apodo más vergonzoso de niño?" },
+        { c: "⚡ RETO", t: "Toma un trago sin doblar los codos." },
+        { c: "💬 VERDAD", t: "¿Qué talento oculto tienes que casi nadie conoce?" },
+        { c: "⚡ RETO", t: "Haz tu mejor cara de foto de DNI y manténla 15 segundos." },
+        { c: "💬 VERDAD", t: "¿Cuál es tu placer culposo musical?" },
+        { c: "⚡ RETO", t: "Dale un cumplido exagerado a cada persona de la mesa." },
+        { c: "💬 VERDAD", t: "¿Qué cambiarías de tu personalidad si pudieras?" },
+        { c: "⚡ RETO", t: "No puedes reírte ni sonreír durante toda la siguiente ronda." },
+        { c: "💬 VERDAD", t: "¿Has tenido alguna experiencia paranormal o inexplicable?" },
+        { c: "⚡ RETO", t: "Camina en línea recta con los ojos cerrados de ida y vuelta." },
+        { c: "💬 VERDAD", t: "¿Cuál es la comida más rara que has probado?" },
+        { c: "⚡ RETO", t: "Canta el coro de tu canción favorita con voz de ópera." },
+        { c: "💬 VERDAD", t: "¿Quién de aquí sobreviviría menos en una isla desierta?" },
+        { c: "⚡ RETO", t: "Choca los cinco con todos mientras dices 'Soy leyenda'." },
+        { c: "💬 VERDAD", t: "¿Cuál fue tu primera impresión de la persona a tu derecha?" },
+        { c: "⚡ RETO", t: "Haz una pose de superhéroe cada vez que alguien diga tu nombre." },
+        { c: "💬 VERDAD", t: "¿Qué serie o película has visto más de 3 veces?" },
+        { c: "⚡ RETO", t: "Muestra la última foto de tu galería sin hacer trampa." },
+        { c: "💬 VERDAD", t: "¿Cuál es el hábito más raro que tienes cuando estás solo?" },
+        { c: "⚡ RETO", t: "Habla en tercera persona hasta que vuelva tu turno." },
+        { c: "💬 VERDAD", t: "¿A qué edad diste tu primer beso y cómo fue?" },
+        { c: "⚡ RETO", t: "Equilibra un objeto ligero en tu cabeza durante 20 segundos." },
+        { c: "💬 VERDAD", t: "¿Qué es lo más impulsivo que has hecho?" },
+        { c: "⚡ RETO", t: "Haz 5 giros sobre ti mismo y luego brinda con alguien." },
+        { c: "💬 VERDAD", t: "¿Cuál es tu bebida favorita para una noche de fiesta?" },
+        { c: "⚡ RETO", t: "Inventa un rap de 4 versos sobre la persona de enfrente." },
+        { c: "💬 VERDAD", t: "¿Qué consejo le darías a tu yo de hace 5 años?" },
+        { c: "⚡ RETO", t: "Toma 2 tragos con los ojos cerrados." },
+        { c: "💬 VERDAD", t: "¿Alguna vez ganaste un premio o competencia?" },
+        { c: "⚡ RETO", t: "Haz sonidos de animal cada vez que termines una frase." },
+        { c: "💬 VERDAD", t: "¿Qué es lo que más te hace reír sin control?" },
+        { c: "⚡ RETO", t: "Siéntate en el suelo hasta que termine la ronda." },
+        { c: "💬 VERDAD", t: "¿Cuál fue tu peor corte de cabello?" },
+        { c: "⚡ RETO", t: "Brinda con el vaso de la persona a tu izquierda." },
+        { c: "💬 VERDAD", t: "¿Qué país o ciudad sueñas con visitar?" },
+        { c: "⚡ RETO", t: "Di un trabalenguas rápido; si te trabas, tomas." },
+        { c: "💬 VERDAD", t: "¿Cuál es tu mayor logro este año?" },
+        { c: "⚡ RETO", t: "Haz una reverencia cada vez que alguien tome." },
+        { c: "💬 VERDAD", t: "¿Qué prefieres: fiesta en casa o discoteca?" },
+        { c: "⚡ RETO", t: "Sostén el vaso de otro jugador como su mesero personal por 1 ronda." },
+        { c: "💬 VERDAD", t: "¿Has tenido algún sueño premonitorio?" },
+        { c: "⚡ RETO", t: "Aplaude cada vez que alguien diga una palabra con 'A'." },
+        { c: "💬 VERDAD", t: "¿Cuál es tu recuerdo favorito con amigos?" },
+        { c: "⚡ RETO", t: "Haz 10 abdominales o toma 2 tragos." },
+        { c: "💬 VERDAD", t: "¿Qué superpoder elegirías y para qué lo usarías?" },
+        { c: "⚡ RETO", t: "Toma un trago cruzando los brazos con alguien." },
+        { c: "💬 VERDAD", t: "¿Cuál es tu mayor manía al dormir?" },
+        { c: "⚡ RETO", t: "Imita el emoji que elija el grupo." },
+        { c: "💬 VERDAD", t: "¿Qué es lo más valiente que has hecho?" },
+        { c: "⚡ RETO", t: "Di 5 marcas de autos en 5 segundos o toma." },
+        { c: "💬 VERDAD", t: "¿Quién de la mesa sería mejor presidente?" },
+        { c: "⚡ RETO", t: "Haz una mueca graciosa y déjate tomar una selfie grupal." },
+        { c: "💬 VERDAD", t: "¿Cuál fue tu materia favorita y la más odiada?" },
+        { c: "⚡ RETO", t: "Toma 1 trago por cada letra de tu primer nombre." },
+        { c: "💬 VERDAD", t: "¿Qué harías si fueras invisible por un día?" },
+        { c: "⚡ RETO", t: "Baila salsa solo durante 15 segundos." },
+        { c: "💬 VERDAD", t: "¿Cuál es tu mayor debilidad gastronómica?" },
+        { c: "⚡ RETO", t: "Pide perdón dramáticamente a la silla en la que estás sentado." },
+        { c: "💬 VERDAD", t: "¿Qué canción no puedes dejar de bailar cuando suena?" },
+        { c: "⚡ RETO", t: "Haz un brindis épico por el cumpleañero o anfitrión." },
+        { c: "💬 VERDAD", t: "¿Cuál es tu meta principal para los próximos 6 meses?" },
+        { c: "⚡ RETO", t: "Choca el puño con todos y toma 1 trago." },
+        { c: "💬 VERDAD", t: "¿Qué es lo mejor de esta noche?" },
+        { c: "⚡ RETO", t: "¡Carta 100! Todos brindan y toman juntos." }
+      ],
+      todos_uno: [
+        "El elegido toma 2 tragos y elige a alguien para que lo acompañe.",
+        "Todos toman 1 trago EXCEPTO el número elegido.",
+        "El elegido inventa una regla nueva que dura 3 rondas.",
+        "El elegido debe decir 3 virtudes de la persona a su derecha o tomar.",
+        "El elegido reparte 4 tragos como quiera entre los demás.",
+        "Todos aplauden al elegido; el último en aplaudir toma 2 tragos.",
+        "El elegido hace una pregunta; quien no sepa responder toma.",
+        "El elegido y la persona a su izquierda hacen piedra, papel o tijera; el que pierda toma.",
+        "El elegido toma un shot sin hacer gestos; si hace cara fea, repite.",
+        "Todos cuentan hasta 10 por turnos; el elegido empieza y quien se equivoque toma.",
+        "El elegido elige una categoría (ej. frutas); en ronda dicen una sin repetir. Quien falle toma.",
+        "El elegido queda inmóvil como estatua por 30 segundos; si se mueve toma.",
+        "Todos toman si tienen algo de color negro puesto; el elegido toma doble.",
+        "El elegido manda a hacer 10 sentadillas a otro jugador.",
+        "El elegido dice 'Yo nunca...' y quienes lo hayan hecho toman.",
+        "El elegido intercambia su vaso con el de otro jugador.",
+        "Todos hacen silencio; el elegido cuenta un dato curioso y luego todos brindan.",
+        "El elegido escoge a su 'gemelo de bebida': cuando uno tome, el otro también por 2 rondas.",
+        "El elegido toma 1 trago por cada letra de su apellido.",
+        "Todos señalan al cielo; el último en levantar la mano toma junto con el elegido.",
+        "El elegido dice una palabra; en ronda deben rimar con ella. Quien falle toma.",
+        "El elegido elige una canción y todos cantan el coro.",
+        "El elegido tiene inmunidad para salvarse del próximo castigo.",
+        "Todos los que usen lentes toman; si el elegido usa lentes, reparte 3 tragos.",
+        "El elegido hace un brindis en otro idioma (inventado o real).",
+        "El elegido reta a alguien a un duelo de miradas; el que parpadee primero toma.",
+        "Todos toman 1 trago con la mano no dominante.",
+        "El elegido nombra 5 países en 7 segundos; si no llega, toma 2 tragos.",
+        "El elegido elige quién será el DJ de las próximas 2 canciones.",
+        "Todos tocan la mesa; el último en tocarla toma con el elegido.",
+        "El elegido confiesa su mayor antojo de comida ahora mismo.",
+        "El elegido reparte 2 tragos a los que estén usando el celular.",
+        "Todos brindan por el elegido mientras él toma 2 tragos.",
+        "El elegido propone una votación rápida; la minoría toma.",
+        "El elegido imita el sonido de un motor y pasa el turno.",
+        "Todos los que tengan batería menor al 50% toman 1 trago.",
+        "El elegido escoge a alguien para que cuente un chiste.",
+        "El elegido toma 3 tragos si llegó tarde hoy.",
+        "Todos dicen '¡Salud BORAXO!' y toman 1 trago.",
+        "El elegido elige a 2 personas para que se den un abrazo.",
+        "El elegido dice un número del 1 al 5; los demás muestran dedos y quienes coincidan toman.",
+        "Todos toman si alguna vez viajaron en avión; el elegido reparte 2 tragos.",
+        "El elegido hace 5 flexiones o toma 2 tragos.",
+        "El elegido elige una palabra prohibida para la siguiente ronda.",
+        "Todos los que tengan hermanos toman 1 trago.",
+        "El elegido toma 1 trago si tiene más de 3 alarmas en su celular.",
+        "El elegido nombra 4 películas en 6 segundos o toma.",
+        "Todos toman 1 trago si tienen mascotas.",
+        "El elegido elige a alguien para intercambiar de asiento.",
+        "El elegido hace una mueca y todos deben imitarla.",
+        "Todos toman si hoy tomaron café.",
+        "El elegido reparte 3 tragos entre los que estén sentados a su izquierda.",
+        "El elegido toma 2 tragos si tiene fotos de comida en su celular.",
+        "Todos hacen un choque de vasos al centro.",
+        "El elegido dice una verdad y una mentira; el grupo adivina cuál es cuál.",
+        "Todos los que nacieron entre enero y junio toman 1 trago.",
+        "Todos los que nacieron entre julio y diciembre toman 1 trago.",
+        "El elegido escoge a alguien para que tome un shot.",
+        "El elegido toma 1 trago si alguna vez rompió la pantalla de su celular.",
+        "Todos dicen un cumplido al elegido y luego él toma 1 trago.",
+        "El elegido manda a tomar 2 tragos al jugador más callado.",
+        "El elegido toma 2 tragos si tiene más de 1000 fotos en su galería.",
+        "Todos los que usen zapatillas blancas toman 1 trago.",
+        "El elegido elige una pose y todos se quedan así 10 segundos.",
+        "El elegido nombra 5 colores en inglés en 5 segundos o toma.",
+        "Todos toman 1 trago si alguna vez se durmieron en clase.",
+        "El elegido reparte 5 tragos libremente.",
+        "El elegido toma 1 trago por cada año que lleva conociendo al anfitrión.",
+        "Todos los que estén solteros toman 2 tragos.",
+        "Todos los que tengan pareja toman 2 tragos.",
+        "El elegido hace una pregunta incómoda a quien quiera.",
+        "El elegido toma 2 tragos si alguna vez perdió sus llaves.",
+        "Todos levantan su vaso y dicen un deseo para este año.",
+        "El elegido escoge al próximo jugador que sacará carta.",
+        "El elegido toma 1 trago si tiene tatuajes o piercings.",
+        "Todos toman 2 tragos si alguna vez cantaron en la ducha hoy.",
+        "El elegido dirige una ola con los brazos alrededor de la mesa.",
+        "El elegido toma 3 tragos si no sabe cocinar arroz.",
+        "Todos chocan vasos con el elegido.",
+        "¡Ronda final! El elegido y toda la mesa hacen fondo."
+      ].map(t => ({ c: "🎲 TODOS PARA UNO, UNO PARA TODOS", t }))
+    };
+
+    // =========================================================================
+    // 10. LÓGICA DE JUEGOS Y NUEVO FLUJO DE VERDAD O RETO
+    // =========================================================================
+    function launchGame(gameId) {
+      if (!hasGameAccess(gameId)) {
+        Sound.shot();
+        showToast("🔒 ¡No tienes acceso!, adquiérelo por...");
+        return;
+      }
+
+      if (gameId === "verdad_reto") {
+        openVRSetupModal();
+        return;
+      }
+
+      const meta = GAMES_CATALOG.find(g => g.id === gameId);
+      state.activeGameId = gameId;
+      state.activeDeck = [...DECKS[gameId]].sort(() => Math.random() - 0.5);
+      state.cardIndex = 0;
+
+      document.getElementById("active-game-title").textContent = meta.icon + " " + meta.name;
+      document.getElementById("active-game-subtitle").textContent = meta.desc;
+      document.getElementById("btn-vr-reconfig").classList.add("hidden");
+      document.getElementById("standard-game-stage").classList.remove("hidden");
+      document.getElementById("vr-game-stage").classList.add("hidden");
+
+      Sound.chime();
+      renderCurrentCard();
+      showOnlyScreen("screen-game");
+    }
+
+    function renderCurrentCard() {
+      const total = state.activeDeck.length;
+      const card = state.activeDeck[state.cardIndex];
+      document.getElementById("game-counter").textContent = `Carta ${state.cardIndex + 1} / ${total}`;
+      document.getElementById("card-category").textContent = card.c;
+      document.getElementById("card-main-text").textContent = card.t;
+
+      const extra = document.getElementById("card-extra-info");
+      if (state.activeGameId === "todos_uno") {
+        if (state.players.length > 0) {
+          const randIdx = Math.floor(Math.random() * state.players.length);
+          extra.textContent = `🎯 Número al azar: #${randIdx + 1} → ${state.players[randIdx]}`;
+        } else {
+          const randNum = Math.floor(Math.random() * 10) + 1;
+          extra.textContent = `🎯 Número al azar: #${randNum} (Agrega jugadores en el menú para ver nombres)`;
+        }
+      } else if (state.players.length > 0) {
+        const turnPlayer = state.players[state.cardIndex % state.players.length];
+        extra.textContent = `👉 Turno sugerido: ${turnPlayer}`;
+      } else {
+        extra.textContent = "";
+      }
+    }
+
+    function nextCard() {
+      Sound.flip();
+      state.cardIndex = (state.cardIndex + 1) % state.activeDeck.length;
+      renderCurrentCard();
+    }
+
+    function shuffleCurrentDeck() {
+      Sound.tap();
+      state.activeDeck.sort(() => Math.random() - 0.5);
+      state.cardIndex = 0;
+      renderCurrentCard();
+      showToast("🔀 Mazo mezclado");
+    }
+
+    // --- FUNCIONES DEDICADAS VERDAD O RETO ---
+    function openVRSetupModal() {
+      Sound.tap();
+      document.getElementById("vr-setup-lives-val").textContent = state.vrInitialLives;
+      renderVRSetupPlayers();
+      document.getElementById("modal-vr-setup").classList.remove("hidden");
+    }
+
+    function closeVRSetupModal() {
+      document.getElementById("modal-vr-setup").classList.add("hidden");
+    }
+
+    function adjustVRLives(delta) {
+      Sound.tap();
+      state.vrInitialLives = Math.min(15, Math.max(1, state.vrInitialLives + delta));
+      document.getElementById("vr-setup-lives-val").textContent = state.vrInitialLives;
+    }
+
+    function addPlayerFromVRModal() {
+      const inp = document.getElementById("vr-setup-player-input");
+      const name = inp.value.trim();
+      if (!name) return;
+      state.players.push(name);
+      inp.value = "";
+      SafeStorage.set("boraxo_players", JSON.stringify(state.players));
+      Sound.tap();
+      renderPlayers();
+      renderVRSetupPlayers();
+    }
+
+    function removePlayerFromVRModal(idx) {
+      state.players.splice(idx, 1);
+      SafeStorage.set("boraxo_players", JSON.stringify(state.players));
+      renderPlayers();
+      renderVRSetupPlayers();
+    }
+
+    function renderVRSetupPlayers() {
+      document.getElementById("vr-setup-players-count").textContent = state.players.length;
+      const box = document.getElementById("vr-setup-players-list");
+      if (state.players.length === 0) {
+        box.innerHTML = `<span style="font-size:12px;color:var(--muted);">Si no agregas nombres, se crearán Jugador 1 y Jugador 2.</span>`;
+        return;
+      }
+      box.innerHTML = state.players.map((p, i) => `
+        <span class="player-chip">
+          #${i + 1} ${p}
+          <button type="button" onclick="removePlayerFromVRModal(${i})">✕</button>
+        </span>
+      `).join("");
+    }
+
+    function startVRGame() {
+      const names = state.players.length > 0 ? [...state.players] : ["Jugador 1", "Jugador 2"];
+      state.activeGameId = "verdad_reto";
+      state.vrPlayers = names.map(name => ({
+        name,
+        lives: state.vrInitialLives
+      }));
+      state.vrTurnIndex = 0;
+
+      // Separar mazo de 100 cartas en 50 Verdades y 50 Retos mezclados
+      state.vrTruthDeck = DECKS.verdad_reto.filter(x => x.c.includes("VERDAD")).sort(() => Math.random() - 0.5);
+      state.vrDareDeck = DECKS.verdad_reto.filter(x => x.c.includes("RETO")).sort(() => Math.random() - 0.5);
+      state.vrTruthIdx = 0;
+      state.vrDareIdx = 0;
+
+      const meta = GAMES_CATALOG.find(g => g.id === "verdad_reto");
+      document.getElementById("active-game-title").textContent = meta.icon + " " + meta.name;
+      document.getElementById("active-game-subtitle").textContent =
+        `Cada participante inicia con ${state.vrInitialLives} salvavidas. Pedir VERDAD descuenta 1.`;
+
+      document.getElementById("standard-game-stage").classList.add("hidden");
+      document.getElementById("vr-game-stage").classList.remove("hidden");
+      document.getElementById("btn-vr-reconfig").classList.remove("hidden");
+
+      closeVRSetupModal();
+      Sound.chime();
+      renderVRChoiceStage();
+      showOnlyScreen("screen-game");
+    }
+
+    function selectVRPlayerTurn(idx) {
+      state.vrTurnIndex = idx;
+      Sound.tap();
+      renderVRChoiceStage();
+    }
+
+    function renderVRChoiceStage() {
+      const p = state.vrPlayers[state.vrTurnIndex];
+      const hasLives = p.lives > 0;
+
+      document.getElementById("game-counter").textContent =
+        `Turno ${state.vrTurnIndex + 1} / ${state.vrPlayers.length}`;
+
+      document.getElementById("vr-active-player-name").textContent = p.name;
+      const livesTxt = document.getElementById("vr-active-player-lives-text");
+      if (hasLives) {
+        livesTxt.style.color = "var(--cyan)";
+        livesTxt.textContent = `🛡️ Salvavidas disponibles: ${p.lives} de ${state.vrInitialLives}`;
+      } else {
+        livesTxt.style.color = "#fca5a5";
+        livesTxt.textContent = `🚫 0 salvavidas restantes — ¡Bloqueado para Verdad! Solo puede pedir RETO`;
+      }
+
+      // Marcador visual de todos los participantes
+      document.getElementById("vr-scoreboard").innerHTML = state.vrPlayers.map((pl, i) => {
+        const isAct = i === state.vrTurnIndex;
+        const isZero = pl.lives <= 0;
+        return `
+          <div class="vr-player-pill ${isAct ? "active" : ""} ${isZero ? "zero-lives" : ""}"
+               onclick="selectVRPlayerTurn(${i})" title="Cambiar turno a ${pl.name}">
+            <span>${isAct ? "👉" : "👤"} ${pl.name}</span>
+            <span>${isZero ? "🚫 0" : "🛡️ " + pl.lives}</span>
+          </div>
+        `;
+      }).join("");
+
+      // Configurar tarjeta VERDAD según si este participante tiene salvavidas o no
+      const truthCard = document.getElementById("vr-btn-truth");
+      const truthIcon = document.getElementById("vr-truth-icon");
+      const truthHint = document.getElementById("vr-truth-hint");
+
+      if (hasLives) {
+        truthCard.classList.remove("vr-card-locked");
+        truthIcon.textContent = "💬";
+        truthHint.style.color = "var(--cyan)";
+        truthHint.textContent = `Descuenta 1 salvavidas (Te quedan ${p.lives})`;
+      } else {
+        truthCard.classList.add("vr-card-locked");
+        truthIcon.textContent = "🔒";
+        truthHint.style.color = "#fca5a5";
+        truthHint.textContent = "Sin salvavidas • Bloqueado para ti (Elige RETO)";
+      }
+
+      document.getElementById("vr-choice-stage").classList.remove("hidden");
+      document.getElementById("vr-result-stage").classList.add("hidden");
+    }
+
+    function chooseVR(type) {
+      const p = state.vrPlayers[state.vrTurnIndex];
+
+      if (type === "truth") {
+        if (p.lives <= 0) {
+          Sound.shot();
+          showToast(`🚫 ¡${p.name} agotó sus salvavidas! Solo puede pedir RETO.`);
+          return;
+        }
+
+        // Descontar 1 salvavidas a este participante
+        p.lives -= 1;
+        Sound.flip();
+
+        const card = state.vrTruthDeck[state.vrTruthIdx];
+        state.vrTruthIdx = (state.vrTruthIdx + 1) % state.vrTruthDeck.length;
+
+        document.getElementById("vr-card-category").textContent = `💬 VERDAD — ${p.name.toUpperCase()}`;
+        document.getElementById("vr-card-text").textContent = card.t;
+
+        if (p.lives === 0) {
+          document.getElementById("vr-card-footer").textContent =
+            `⚠️ ¡${p.name} gastó su último salvavidas! En sus próximos turnos solo podrá elegir RETO.`;
+          showToast(`⚠️ ¡${p.name} se quedó sin salvavidas! Desde ahora solo podrá pedir RETO.`, 4500);
+        } else {
+          document.getElementById("vr-card-footer").textContent =
+            `🛡️ Salvavidas restantes de ${p.name}: ${p.lives}`;
+        }
+      } else {
+        // Elección RETO (no descuenta salvavidas)
+        Sound.flip();
+        const card = state.vrDareDeck[state.vrDareIdx];
+        state.vrDareIdx = (state.vrDareIdx + 1) % state.vrDareDeck.length;
+
+        document.getElementById("vr-card-category").textContent = `⚡ RETO — ${p.name.toUpperCase()}`;
+        document.getElementById("vr-card-text").textContent = card.t;
+        document.getElementById("vr-card-footer").textContent =
+          p.lives > 0
+            ? `🛡️ ${p.name} conserva sus ${p.lives} salvavidas`
+            : `🚫 ${p.name} tiene 0 salvavidas (Modo Solo Retos)`;
+      }
+
+      // Actualizar marcador superior y mostrar tarjeta revelada
+      renderVRChoiceStage();
+      document.getElementById("vr-choice-stage").classList.add("hidden");
+      document.getElementById("vr-result-stage").classList.remove("hidden");
+    }
+
+    function nextVRTurn() {
+      Sound.tap();
+      state.vrTurnIndex = (state.vrTurnIndex + 1) % state.vrPlayers.length;
+      renderVRChoiceStage();
+    }
+
+    function backToHub() {
+      openHubScreen();
+    }
+
+    // =========================================================================
+    // 11. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      getBrowserToken();
+      loadLocalUsers();
+      try {
+        const p = SafeStorage.get("boraxo_players");
+        if (p) state.players = JSON.parse(p);
+      } catch (e) {}
+
+      try {
+        const rawSess = SafeStorage.get("boraxo_session");
+        if (rawSess) {
+          const sess = JSON.parse(rawSess);
+          if (sess.type === "super" && SUPERUSERS[sess.username]) {
+            state.isSuperuser = true;
+            state.superuserKey = sess.username;
+            state.currentUser = { username: sess.username };
+            openAdminPanel();
+            return;
+          }
+          if (sess.type === "user" && sess.deviceToken === getBrowserToken()) {
+            const u = state.users.find(x => x.username === sess.username);
+            if (u && u.verified && !u.suspended && u.deviceToken === getBrowserToken()) {
+              state.currentUser = u;
+              openHubScreen();
+              return;
+            }
+          }
+        }
+      } catch (e) {}
+
+      showOnlyScreen("screen-login");
+    });
+  </script>
+</body>
+</html>
