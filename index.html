@@ -16,7 +16,6 @@
       --gold: #fbbf24;
       --green: #10b981;
       --wsp: #25d366;
-      --wsp-dark: #128c7e;
       --red: #ef4444;
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -59,7 +58,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 20px;
-      background: rgba(13, 10, 24, 0.9);
+      background: rgba(13, 10, 24, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -117,50 +116,18 @@
       white-space: nowrap;
     }
 
-    .btn-label {
-      display: inline;
-    }
+    .btn-label { display: inline; }
 
-    /* AJUSTES EXCLUSIVOS PARA CELULAR (<= 640px) */
     @media (max-width: 640px) {
-      .topbar {
-        padding: 10px 12px;
-        gap: 6px;
-      }
-      .brand {
-        gap: 8px;
-      }
-      .brand-emblem {
-        width: 34px;
-        height: 34px;
-        font-size: 14px;
-        border-radius: 10px;
-      }
-      .brand-title {
-        font-size: 16px;
-        letter-spacing: 2px;
-      }
-      .topbar-actions {
-        gap: 6px;
-      }
-      .session-label {
-        font-size: 11px;
-        max-width: 96px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .btn-mobile-icon {
-        padding: 8px 10px !important;
-        min-width: 36px;
-        height: 36px;
-      }
-      .btn-mobile-icon .btn-label {
-        display: none !important;
-      }
-      #btn-back-admin {
-        padding: 7px 10px !important;
-        font-size: 11px !important;
-      }
+      .topbar { padding: 10px 12px; gap: 6px; }
+      .brand { gap: 8px; }
+      .brand-emblem { width: 34px; height: 34px; font-size: 14px; border-radius: 10px; }
+      .brand-title { font-size: 16px; letter-spacing: 2px; }
+      .topbar-actions { gap: 6px; }
+      .session-label { font-size: 11px; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+      .btn-mobile-icon { padding: 8px 10px !important; min-width: 36px; height: 36px; }
+      .btn-mobile-icon .btn-label { display: none !important; }
+      #btn-back-admin { padding: 7px 10px !important; font-size: 11px !important; }
     }
 
     /* BOTONES */
@@ -226,6 +193,132 @@
       color: #fca5a5;
     }
 
+    /* BOTÓN LATERAL FLOTANTE RULETA DE CASTIGO EXPRESS */
+    .roulette-fab {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 12px 13px;
+      border-radius: 18px;
+      border: 2px solid rgba(251, 191, 36, 0.75);
+      background: linear-gradient(160deg, #24133d, #130b24);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 20px rgba(236, 72, 153, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      animation: roulettePulse 2.8s infinite ease-in-out;
+    }
+
+    .roulette-fab:hover {
+      transform: translateY(-50%) scale(1.06);
+      border-color: var(--gold);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85), 0 0 26px rgba(251, 191, 36, 0.5);
+    }
+
+    .roulette-fab-icon {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .roulette-fab-text {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--gold);
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    @keyframes roulettePulse {
+      0%, 100% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 14px rgba(236, 72, 153, 0.3); }
+      50% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 26px rgba(251, 191, 36, 0.55); }
+    }
+
+    @media (max-width: 640px) {
+      .roulette-fab {
+        top: auto;
+        bottom: 16px;
+        right: 12px;
+        transform: none;
+        flex-direction: row;
+        padding: 10px 14px;
+        border-radius: 999px;
+        gap: 7px;
+      }
+      .roulette-fab:hover {
+        transform: scale(1.04);
+      }
+      .roulette-fab-icon { font-size: 20px; }
+      .roulette-fab-text { font-size: 11px; }
+    }
+
+    /* ESTILOS DE RULETA EXPRESS */
+    .roulette-stage {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 14px auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .roulette-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 24px solid var(--gold);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.85));
+      z-index: 15;
+    }
+
+    .roulette-wheel-wrap {
+      width: 268px;
+      height: 268px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #fbbf24, #ec4899, #22d3ee);
+      box-shadow: 0 0 32px rgba(236, 72, 153, 0.35), inset 0 0 12px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #roulette-svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      will-change: transform;
+    }
+
+    .roulette-result-card {
+      background: linear-gradient(155deg, rgba(251, 191, 36, 0.14), rgba(19, 15, 34, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 10px 0 14px;
+      animation: popIn 0.25s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
     .center-wrap {
       min-height: 100vh;
       display: flex;
@@ -258,10 +351,7 @@
       margin-bottom: 14px;
     }
 
-    .field {
-      text-align: left;
-      margin-bottom: 16px;
-    }
+    .field { text-align: left; margin-bottom: 16px; }
 
     .field label {
       display: block;
@@ -385,7 +475,7 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 16px 60px;
+      padding: 20px 16px 86px;
     }
 
     .panel-card {
@@ -451,11 +541,7 @@
       gap: 10px;
     }
 
-    .perm-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .perm-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .perm-btn {
       padding: 6px 11px;
@@ -476,6 +562,19 @@
       background: rgba(239, 68, 68, 0.12);
       border-color: rgba(239, 68, 68, 0.35);
       color: #fca5a5;
+    }
+
+    .admin-preview-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
     }
 
     .games-grid {
@@ -553,12 +652,13 @@
       gap: 8px;
       width: 100%;
       padding: 11px 14px;
+      border: none;
       border-radius: 11px;
       background: linear-gradient(135deg, #25d366, #128c7e);
       color: #fff;
       font-size: 12.5px;
       font-weight: 800;
-      text-decoration: none;
+      cursor: pointer;
       box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
       transition: all 0.2s;
     }
@@ -568,12 +668,7 @@
       transform: translateY(-1px);
     }
 
-    .players-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .players-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
     .player-chip {
       background: rgba(139, 92, 246, 0.18);
@@ -598,10 +693,7 @@
     }
 
     /* SUBMENÚ DE CATEGORÍAS */
-    .submenu-wrap {
-      max-width: 720px;
-      margin: 12px auto 0;
-    }
+    .submenu-wrap { max-width: 720px; margin: 12px auto 0; }
 
     .submenu-header-card {
       background: linear-gradient(160deg, rgba(139, 92, 246, 0.15), var(--bg-card));
@@ -629,10 +721,7 @@
     }
 
     @media (max-width: 640px) {
-      .cat-filter-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
+      .cat-filter-grid { grid-template-columns: 1fr; gap: 10px; }
     }
 
     .cat-filter-card {
@@ -660,10 +749,7 @@
       box-shadow: 0 8px 24px rgba(34, 211, 238, 0.16);
     }
 
-    .cat-filter-card.inactive {
-      opacity: 0.55;
-      background: var(--bg-input);
-    }
+    .cat-filter-card.inactive { opacity: 0.55; background: var(--bg-input); }
 
     .cat-check-box {
       width: 26px;
@@ -677,16 +763,8 @@
       flex-shrink: 0;
     }
 
-    .cat-check-on {
-      background: var(--cyan);
-      color: #090612;
-    }
-
-    .cat-check-off {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
+    .cat-check-on { background: var(--cyan); color: #090612; }
+    .cat-check-off { background: rgba(255, 255, 255, 0.08); color: var(--muted); border: 1px solid var(--border); }
 
     .btn-only-cat {
       font-size: 11px;
@@ -700,9 +778,7 @@
       white-space: nowrap;
     }
 
-    .btn-only-cat:hover {
-      background: rgba(251, 191, 36, 0.25);
-    }
+    .btn-only-cat:hover { background: rgba(251, 191, 36, 0.25); }
 
     .active-filters-strip {
       display: flex;
@@ -724,11 +800,7 @@
     }
 
     /* PANTALLA DE JUEGO ACTIVO */
-    .play-stage {
-      max-width: 640px;
-      margin: 14px auto;
-      text-align: center;
-    }
+    .play-stage { max-width: 640px; margin: 14px auto; text-align: center; }
 
     .card-display {
       min-height: 270px;
@@ -772,7 +844,7 @@
       font-weight: 700;
     }
 
-    /* ESTILOS ESPECÍFICOS VERDAD O RETO */
+    /* VERDAD O RETO */
     .vr-turn-banner {
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.16));
       border: 1px solid rgba(236, 72, 153, 0.4);
@@ -827,14 +899,8 @@
     }
 
     @media (max-width: 640px) {
-      .vr-choice-grid {
-        grid-template-columns: 1fr;
-        max-width: 340px;
-        gap: 12px;
-      }
-      .card-text {
-        font-size: 19px;
-      }
+      .vr-choice-grid { grid-template-columns: 1fr; max-width: 340px; gap: 12px; }
+      .card-text { font-size: 19px; }
     }
 
     .vr-choice-card {
@@ -853,26 +919,16 @@
       user-select: none;
     }
 
-    .vr-choice-card:hover {
-      transform: translateY(-3px);
-    }
+    .vr-choice-card:hover { transform: translateY(-3px); }
 
     .vr-card-truth {
       border-color: rgba(34, 211, 238, 0.55);
       background: linear-gradient(155deg, rgba(6, 182, 212, 0.16), #130f22);
     }
 
-    .vr-card-truth:hover {
-      box-shadow: 0 12px 28px rgba(34, 211, 238, 0.28);
-    }
-
     .vr-card-dare {
       border-color: rgba(236, 72, 153, 0.6);
       background: linear-gradient(155deg, rgba(236, 72, 153, 0.18), #130f22);
-    }
-
-    .vr-card-dare:hover {
-      box-shadow: 0 12px 28px rgba(236, 72, 153, 0.28);
     }
 
     .vr-card-locked {
@@ -884,23 +940,9 @@
       box-shadow: none !important;
     }
 
-    .vr-choice-icon {
-      font-size: 28px;
-      margin-bottom: 6px;
-    }
-
-    .vr-choice-title {
-      font-size: 19px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      margin: 0 0 4px;
-    }
-
-    .vr-choice-hint {
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
+    .vr-choice-icon { font-size: 28px; margin-bottom: 6px; }
+    .vr-choice-title { font-size: 19px; font-weight: 900; letter-spacing: 1.5px; margin: 0 0 4px; }
+    .vr-choice-hint { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
 
     .stepper-row {
       display: flex;
@@ -951,7 +993,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -966,7 +1008,7 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 24px 20px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
     }
   </style>
@@ -1097,13 +1139,13 @@
         </p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn btn-cyan" onclick="enterHubFromAdmin()">🎮 Probar Juegos</button>
+        <button class="btn btn-cyan" onclick="enterHubFromAdmin(false)">🎮 Probar Juegos</button>
+        <button class="btn btn-wsp" onclick="enterHubFromAdmin(true)">👁️ Vista Cliente (Bloqueos)</button>
         <button class="btn" onclick="syncFromCloud(true)">☁️ Sincronizar Nube</button>
         <button class="btn" onclick="exportUsersCSV()">📥 Respaldo CSV</button>
       </div>
     </div>
 
-    <!-- Conexión GAS y WhatsApp de Ventas -->
     <div class="panel-card" style="border-color:rgba(34,211,238,0.35);">
       <div class="panel-title">
         <span>📧 Conexión Gmail Emisor & 📱 WhatsApp de Ventas</span>
@@ -1120,7 +1162,7 @@
                placeholder="Ej. 51948084821 (Código país + número)" />
         <button class="btn btn-wsp" onclick="saveWspNumberFromUI()">💬 Guardar WhatsApp</button>
         <span style="font-size:12px;color:var(--muted);">
-          Número al que escribirán los usuarios desde los juegos bloqueados.
+          Número receptor para solicitudes de juegos bloqueados.
         </span>
       </div>
     </div>
@@ -1175,6 +1217,15 @@
 
   <!-- 5. HUB PRINCIPAL DE JUEGOS -->
   <section id="screen-hub" class="container hidden">
+    <div id="admin-preview-bar" class="admin-preview-banner hidden">
+      <span id="admin-preview-text" style="font-size:12.5px;color:var(--gold);font-weight:700;">
+        👑 Modo Admin: viendo todos los juegos desbloqueados.
+      </span>
+      <button id="btn-toggle-client-sim" type="button" class="btn btn-gold" style="padding:7px 12px;font-size:12px;" onclick="toggleClientSimulation()">
+        👁️ Simular Vista Cliente (Bloqueos + WSP)
+      </button>
+    </div>
+
     <div style="text-align:center;margin-bottom:18px;">
       <div class="pill-badge">🔥 BORAXO CLUB // 330 CARTAS EXCLUSIVAS</div>
       <h1 style="margin:0 0 6px;font-size:26px;">Elige tu modo de juego</h1>
@@ -1198,7 +1249,7 @@
     <div id="hub-games-grid" class="games-grid"></div>
   </section>
 
-  <!-- 5B. SUBMENÚ DE CATEGORÍAS (PARA JUERGA HOT, YO NUNCA NUNCA Y TODOS PARA UNO) -->
+  <!-- 5B. SUBMENÚ DE CATEGORÍAS -->
   <section id="screen-submenu" class="container hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
       <button class="btn" onclick="backToHub()">← Volver al Menú</button>
@@ -1316,11 +1367,59 @@
         </div>
       </div>
     </div>
+
+    <!-- BOTÓN LATERAL FLOTANTE: RULETA DE CASTIGO EXPRESS -->
+    <button id="btn-roulette-fab" type="button" class="roulette-fab" onclick="openPunishmentRoulette()"
+            title="¿Rechazó el reto o la verdad? Gira la Ruleta de Castigo Express">
+      <span class="roulette-fab-icon">🎡</span>
+      <span class="roulette-fab-text">Ruleta<br>Castigo</span>
+    </button>
   </section>
+
+  <!-- MODAL RULETA DE CASTIGO EXPRESS -->
+  <div id="modal-roulette" class="modal-backdrop hidden">
+    <div class="modal-box" style="text-align:center;border-color:rgba(251,191,36,0.55);">
+      <div class="pill-badge" style="background:rgba(251,191,36,0.16);border-color:rgba(251,191,36,0.45);color:var(--gold);">
+        🎡 RULETA DE CASTIGO EXPRESS
+      </div>
+      <h3 style="margin:0 0 4px;font-size:21px;color:#fff;">¿Se echó para atrás?</h3>
+      <p id="roulette-target-label" style="font-size:13px;color:var(--cyan);font-weight:700;margin:0 0 6px;">
+        Gira la ruleta para definir su castigo en la mesa
+      </p>
+
+      <div class="roulette-stage">
+        <div class="roulette-pointer"></div>
+        <div class="roulette-wheel-wrap">
+          <svg id="roulette-svg" viewBox="0 0 300 300"></svg>
+        </div>
+      </div>
+
+      <div id="roulette-result-box" class="roulette-result-card hidden">
+        <div id="roulette-res-emoji" style="font-size:34px;line-height:1.1;margin-bottom:4px;">🥃</div>
+        <div id="roulette-res-title" style="font-size:20px;font-weight:900;color:var(--gold);letter-spacing:0.5px;">
+          TOMA 1 SHOT
+        </div>
+        <div id="roulette-res-desc" style="font-size:12.5px;color:#e2e8f0;margin-top:4px;line-height:1.4;">
+          ¡Sin excusas! Sirve 1 shot puro y tómalo de golpe.
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button id="btn-spin-roulette" type="button" class="btn btn-gold"
+                style="flex:1;min-width:170px;padding:13px 18px;font-size:15px;"
+                onclick="spinPunishmentRoulette()">
+          🎰 ¡Girar Ruleta!
+        </button>
+        <button type="button" class="btn" style="padding:13px 16px;" onclick="closePunishmentRoulette()">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL SOLICITAR Y COMPRAR JUEGO BLOQUEADO POR WHATSAPP -->
   <div id="modal-unlock-game" class="modal-backdrop hidden">
-    <div class="modal-box" style="text-align:center;border-color:rgba(37,211,102,0.45);">
+    <div class="modal-box" style="text-align:center;border-color:rgba(37,211,102,0.5);">
       <div class="pill-badge" style="background:rgba(239,68,68,0.16);border-color:rgba(239,68,68,0.45);color:#fca5a5;">
         🔒 MODO BLOQUEADO
       </div>
@@ -1328,25 +1427,25 @@
       <h3 id="unlock-game-name" style="margin:0 0 8px;font-size:21px;color:#fff;">VERDAD O RETO</h3>
       <p id="unlock-game-desc" style="font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.45;"></p>
 
-      <div style="background:var(--bg-input);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:18px;font-size:12.5px;color:#cbd5e1;">
-        Tu solicitud se enviará con tu usuario <strong id="unlock-username-tag" style="color:var(--cyan);"></strong> para activar el acceso al instante.
+      <div style="background:var(--bg-input);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:16px;font-size:12.5px;color:#cbd5e1;">
+        Se enviará tu solicitud con el usuario <strong id="unlock-username-tag" style="color:var(--cyan);"></strong> al WhatsApp oficial (<strong id="unlock-phone-tag" style="color:#6ee7b7;"></strong>).
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
-        <a id="btn-modal-wsp-single" href="#" target="_blank" rel="noopener noreferrer"
-           class="btn btn-wsp" style="width:100%;padding:14px 16px;font-size:14.5px;"
-           onclick="closeUnlockModal()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-          </svg>
-          Solicitar y Comprar este Juego
-        </a>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
+        <button type="button" class="btn btn-wsp" style="width:100%;padding:14px 16px;font-size:14.5px;"
+                onclick="openWhatsAppBuy(state.modalGameName, false)">
+          💬 Solicitar y Comprar este Juego
+        </button>
 
-        <a id="btn-modal-wsp-pack" href="#" target="_blank" rel="noopener noreferrer"
-           class="btn btn-gold" style="width:100%;padding:12px 16px;font-size:13.5px;"
-           onclick="closeUnlockModal()">
+        <button type="button" class="btn btn-gold" style="width:100%;padding:12px 16px;font-size:13.5px;"
+                onclick="openWhatsAppBuy(state.modalGameName, true)">
           👑 Solicitar Pack Completo (Todos los Juegos)
-        </a>
+        </button>
+
+        <button type="button" class="btn btn-cyan" style="width:100%;padding:10px 14px;font-size:12.5px;"
+                onclick="copyWhatsAppRequest(state.modalGameName)">
+          📋 Copiar número y mensaje de solicitud
+        </button>
       </div>
 
       <button type="button" class="btn" style="width:100%;" onclick="closeUnlockModal()">Cerrar</button>
@@ -1470,7 +1569,7 @@
     ];
 
     // =========================================================================
-    // 2. ALMACENAMIENTO PERSISTENTE
+    // 2. ALMACENAMIENTO PERSISTENTE Y MOTOR DE SONIDO
     // =========================================================================
     const SafeStorage = (() => {
       const mem = {};
@@ -1483,9 +1582,7 @@
         return {};
       }
       function writeWindowName(obj) {
-        try {
-          window.name = "BORAXO_STORE:" + JSON.stringify(obj);
-        } catch (e) {}
+        try { window.name = "BORAXO_STORE:" + JSON.stringify(obj); } catch (e) {}
       }
       function getCookie(name) {
         try {
@@ -1555,13 +1652,14 @@
         isEnabled: () => enabled,
         toggle: () => { enabled = !enabled; return enabled; },
         tap: () => beep(520, 0.07, "triangle", 0.07),
+        tick: () => beep(780, 0.035, "triangle", 0.05),
         flip: () => beep(680, 0.11, "sine", 0.09),
-        chime: () => { beep(523, 0.12); setTimeout(() => beep(659, 0.16), 90); },
+        chime: () => { beep(523, 0.12); setTimeout(() => beep(659, 0.16), 90); setTimeout(() => beep(784, 0.2), 180); },
         shot: () => beep(220, 0.22, "sawtooth", 0.08)
       };
     })();
 
-    function showToast(msg, ms = 3600) {
+    function showToast(msg, ms = 3800) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.remove("hidden");
@@ -1592,13 +1690,35 @@
       return saved || DEFAULT_WSP_NUMBER.replace(/\D/g, "");
     }
 
-    function buildWhatsAppUrl(gameName, isFullPack = false) {
-      const phone = getWspNumber();
+    function buildWhatsAppMessage(gameName, isFullPack = false) {
       const uname = state.currentUser ? state.currentUser.username : "Invitado";
-      const text = isFullPack
+      return isFullPack
         ? `Hola! Soy el usuario *${uname}* en *BORAXO* 🔥 y quiero solicitar y comprar el *Pack Completo de Juegos* para desbloquear todos los modos.`
         : `Hola! Soy el usuario *${uname}* en *BORAXO* 🔥 y quiero solicitar y comprar acceso al juego *${gameName}*. ¿Me das información para activarlo?`;
-      return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    function openWhatsAppBuy(gameName, isFullPack = false) {
+      Sound.tap();
+      const phone = getWspNumber();
+      const text = buildWhatsAppMessage(gameName, isFullPack);
+      const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(text)}`;
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) {
+        try { window.top.location.href = url; } catch (e) { window.location.href = url; }
+      }
+    }
+
+    function copyWhatsAppRequest(gameName) {
+      const phone = getWspNumber();
+      const msg = buildWhatsAppMessage(gameName, false);
+      const fullCopy = `WhatsApp: +${phone}\nMensaje: ${msg}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullCopy)
+          .then(() => showToast("✅ Número y mensaje copiados al portapapeles"))
+          .catch(() => showToast("📱 WhatsApp: +" + phone));
+      } else {
+        showToast("📱 WhatsApp: +" + phone);
+      }
     }
 
     // =========================================================================
@@ -1641,6 +1761,8 @@
       currentUser: null,
       isSuperuser: false,
       superuserKey: null,
+      simulateClientView: false,
+      modalGameName: "",
       pendingVerifyUser: null,
       users: [],
       players: [],
@@ -1655,7 +1777,9 @@
       vrTruthDeck: [],
       vrDareDeck: [],
       vrTruthIdx: 0,
-      vrDareIdx: 0
+      vrDareIdx: 0,
+      rouletteRotation: 0,
+      rouletteSpinning: false
     };
 
     function loadLocalUsers() {
@@ -1770,6 +1894,7 @@
       if (SUPERUSERS[upperUser] && SUPERUSERS[upperUser].password === rawPass) {
         state.isSuperuser = true;
         state.superuserKey = upperUser;
+        state.simulateClientView = false;
         state.currentUser = {
           username: upperUser,
           email: "andynavarro59@gmail.com",
@@ -1942,6 +2067,7 @@
 
     function completeUserLogin(user) {
       state.isSuperuser = false;
+      state.simulateClientView = false;
       state.currentUser = user;
       if (document.getElementById("login-remember").checked) {
         SafeStorage.set("boraxo_session", JSON.stringify({
@@ -1958,6 +2084,7 @@
       SafeStorage.remove("boraxo_session");
       state.currentUser = null;
       state.isSuperuser = false;
+      state.simulateClientView = false;
       state.superuserKey = null;
       document.getElementById("login-pass").value = "";
       showOnlyScreen("screen-login");
@@ -2265,8 +2392,36 @@
     // =========================================================================
     // 8. HUB DE JUEGOS Y PARTICIPANTES
     // =========================================================================
-    function enterHubFromAdmin() {
+    function enterHubFromAdmin(simulateClient = false) {
+      state.simulateClientView = !!simulateClient;
       openHubScreen();
+    }
+
+    function toggleClientSimulation() {
+      Sound.tap();
+      state.simulateClientView = !state.simulateClientView;
+      updateAdminPreviewBar();
+      renderHubCards();
+    }
+
+    function updateAdminPreviewBar() {
+      const bar = document.getElementById("admin-preview-bar");
+      if (!state.isSuperuser) {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+      const txt = document.getElementById("admin-preview-text");
+      const btn = document.getElementById("btn-toggle-client-sim");
+      if (state.simulateClientView) {
+        txt.innerHTML = "👁️ <strong>Simulando Vista Cliente:</strong> Mostrando 3 juegos bloqueados con botón de WhatsApp.";
+        btn.textContent = "👑 Volver a Vista Admin (Todo Abierto)";
+        btn.className = "btn btn-cyan";
+      } else {
+        txt.innerHTML = "👑 <strong>Modo Admin:</strong> Viendo todos los juegos desbloqueados.";
+        btn.textContent = "👁️ Simular Vista Cliente (Bloqueos + WSP)";
+        btn.className = "btn btn-gold";
+      }
     }
 
     function goHomeOrAdmin() {
@@ -2285,6 +2440,7 @@
         document.getElementById("btn-back-admin").classList.add("hidden");
       }
 
+      updateAdminPreviewBar();
       renderPlayers();
       renderHubCards();
       showOnlyScreen("screen-hub");
@@ -2320,18 +2476,15 @@
     }
 
     function hasGameAccess(gameId) {
-      if (state.isSuperuser) return true;
+      if (state.isSuperuser) {
+        if (state.simulateClientView) return gameId === "juerga_hot";
+        return true;
+      }
       const u = state.currentUser;
       if (!u) return false;
       if (u.games && typeof u.games[gameId] === "boolean") return u.games[gameId];
       return !!u.autoFuture;
     }
-
-    const WSP_SVG_ICON = `
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;">
-        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-      </svg>
-    `;
 
     function renderHubCards() {
       const grid = document.getElementById("hub-games-grid");
@@ -2349,7 +2502,6 @@
             </div>
           `;
         } else {
-          const wspUrl = buildWhatsAppUrl(g.name, false);
           return `
             <div class="game-card locked" onclick="openUnlockModal('${g.id}')">
               <span class="lock-ribbon">🔒 Bloqueado</span>
@@ -2358,11 +2510,10 @@
                 <h3 class="game-name">${g.name}</h3>
                 <p class="game-desc">${g.desc}</p>
               </div>
-              <a href="${wspUrl}" target="_blank" rel="noopener noreferrer"
-                 class="footer-wsp-btn" onclick="event.stopPropagation();Sound.tap();">
-                ${WSP_SVG_ICON}
-                <span>Solicitar por WhatsApp</span>
-              </a>
+              <button type="button" class="footer-wsp-btn"
+                      onclick="event.stopPropagation();openWhatsAppBuy('${g.name.replace(/'/g, "\\'")}', false);">
+                💬 Solicitar por WhatsApp
+              </button>
             </div>
           `;
         }
@@ -2374,14 +2525,13 @@
       const meta = GAMES_CATALOG.find(g => g.id === gameId);
       if (!meta) return;
 
+      state.modalGameName = meta.name;
       document.getElementById("unlock-game-icon").textContent = meta.icon;
       document.getElementById("unlock-game-name").textContent = meta.name;
       document.getElementById("unlock-game-desc").textContent = meta.desc;
       document.getElementById("unlock-username-tag").textContent =
         state.currentUser ? state.currentUser.username : "Invitado";
-
-      document.getElementById("btn-modal-wsp-single").href = buildWhatsAppUrl(meta.name, false);
-      document.getElementById("btn-modal-wsp-pack").href = buildWhatsAppUrl(meta.name, true);
+      document.getElementById("unlock-phone-tag").textContent = "+" + getWspNumber();
 
       document.getElementById("modal-unlock-game").classList.remove("hidden");
     }
@@ -2391,7 +2541,207 @@
     }
 
     // =========================================================================
-    // 9. LOS 4 MAZOS COMPLETOS (330 CARTAS CON CATEGORÍAS FILTRABLES)
+    // 9. RULETA DE CASTIGO EXPRESS
+    // =========================================================================
+    const ROULETTE_SLICES = [
+      {
+        emoji: "🥃",
+        line1: "TOMA 1",
+        line2: "SHOT",
+        title: "TOMA 1 SHOT",
+        desc: "¡Sin excusas! Sirve 1 shot puro y tómalo de golpe.",
+        color: "#ec4899"
+      },
+      {
+        emoji: "🍻",
+        line1: "REPARTE",
+        line2: "3 TRAGOS",
+        title: "REPARTE 3 TRAGOS",
+        desc: "¡Suerte de campeón! Elige a quiénes repartir 3 tragos en la mesa.",
+        color: "#06b6d4"
+      },
+      {
+        emoji: "👉",
+        line1: "TOMA EL DE",
+        line2: "TU DERECHA",
+        title: "TOMA EL DE TU DERECHA",
+        desc: "¡Castigo cruzado! La persona sentada a tu derecha toma por ti.",
+        color: "#8b5cf6"
+      },
+      {
+        emoji: "🍺",
+        line1: "¡FONDO",
+        line2: "TOTAL!",
+        title: "¡FONDO!",
+        desc: "¡Castigo máximo! Te toca tomarte todo lo que queda en tu vaso.",
+        color: "#ef4444"
+      },
+      {
+        emoji: "😇",
+        line1: "¡TE",
+        line2: "SALVASTE!",
+        title: "¡TE SALVASTE!",
+        desc: "¡Milagro en la mesa! Te libras del castigo sin tomar ni una gota.",
+        color: "#10b981"
+      },
+      {
+        emoji: "🥃",
+        line1: "TOMA 2",
+        line2: "TRAGOS",
+        title: "TOMA 2 TRAGOS",
+        desc: "Por rechazar la carta, te toca tomar 2 tragos seguidos.",
+        color: "#f59e0b"
+      }
+    ];
+
+    function renderRouletteWheelSVG() {
+      const svg = document.getElementById("roulette-svg");
+      if (!svg || svg.dataset.built === "1") return;
+
+      const cx = 150, cy = 150, r = 148;
+      const sliceCount = ROULETTE_SLICES.length;
+      const step = 360 / sliceCount;
+      let markup = "";
+
+      ROULETTE_SLICES.forEach((sl, i) => {
+        const startDeg = i * step - 90;
+        const endDeg = (i + 1) * step - 90;
+        const midDeg = startDeg + step / 2;
+
+        const startRad = (startDeg * Math.PI) / 180;
+        const endRad = (endDeg * Math.PI) / 180;
+        const midRad = (midDeg * Math.PI) / 180;
+
+        const x1 = cx + r * Math.cos(startRad);
+        const y1 = cy + r * Math.sin(startRad);
+        const x2 = cx + r * Math.cos(endRad);
+        const y2 = cy + r * Math.sin(endRad);
+
+        const d = `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+
+        const ex = cx + 114 * Math.cos(midRad);
+        const ey = cy + 114 * Math.sin(midRad);
+        const tx = cx + 76 * Math.cos(midRad);
+        const ty = cy + 76 * Math.sin(midRad);
+        const rot = midDeg + 90;
+
+        markup += `
+          <path d="${d}" fill="${sl.color}" stroke="#090612" stroke-width="2.5" />
+          <text x="${ex.toFixed(1)}" y="${ey.toFixed(1)}" font-size="22" text-anchor="middle"
+                dominant-baseline="central" transform="rotate(${rot.toFixed(1)}, ${ex.toFixed(1)}, ${ey.toFixed(1)})">
+            ${sl.emoji}
+          </text>
+          <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#ffffff" font-size="10.2" font-weight="900"
+                font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle"
+                transform="rotate(${rot.toFixed(1)}, ${tx.toFixed(1)}, ${ty.toFixed(1)})">
+            <tspan x="${tx.toFixed(1)}" dy="-4">${sl.line1}</tspan>
+            <tspan x="${tx.toFixed(1)}" dy="12">${sl.line2}</tspan>
+          </text>
+        `;
+      });
+
+      markup += `
+        <circle cx="150" cy="150" r="26" fill="#090612" stroke="#fbbf24" stroke-width="3.5" />
+        <text x="150" y="151" fill="#fbbf24" font-size="13" font-weight="900"
+              font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle" dominant-baseline="central">
+          BR
+        </text>
+      `;
+
+      svg.innerHTML = markup;
+      svg.dataset.built = "1";
+    }
+
+    function getCurrentCastigoTargetName() {
+      if (state.activeGameId === "verdad_reto" && state.vrPlayers.length > 0) {
+        return state.vrPlayers[state.vrTurnIndex].name;
+      }
+      if (state.players.length > 0) {
+        return state.players[state.cardIndex % state.players.length];
+      }
+      return "";
+    }
+
+    function openPunishmentRoulette() {
+      if (state.rouletteSpinning) return;
+      Sound.tap();
+      renderRouletteWheelSVG();
+
+      const targetName = getCurrentCastigoTargetName();
+      const lbl = document.getElementById("roulette-target-label");
+      lbl.textContent = targetName
+        ? `🎯 Castigo para: ${targetName}`
+        : "Gira la ruleta para definir el castigo en la mesa";
+
+      document.getElementById("roulette-result-box").classList.add("hidden");
+      const spinBtn = document.getElementById("btn-spin-roulette");
+      spinBtn.disabled = false;
+      spinBtn.textContent = "🎰 ¡Girar Ruleta!";
+
+      document.getElementById("modal-roulette").classList.remove("hidden");
+    }
+
+    function closePunishmentRoulette() {
+      if (state.rouletteSpinning) return;
+      document.getElementById("modal-roulette").classList.add("hidden");
+    }
+
+    function spinPunishmentRoulette() {
+      if (state.rouletteSpinning) return;
+      state.rouletteSpinning = true;
+
+      const spinBtn = document.getElementById("btn-spin-roulette");
+      const resBox = document.getElementById("roulette-result-box");
+      const svg = document.getElementById("roulette-svg");
+
+      spinBtn.disabled = true;
+      spinBtn.textContent = "🌀 Girando...";
+      resBox.classList.add("hidden");
+
+      const sliceCount = ROULETTE_SLICES.length;
+      const step = 360 / sliceCount;
+      const chosenIdx = Math.floor(Math.random() * sliceCount);
+      const offsetInsideSlice = chosenIdx * step + 12 + Math.random() * (step - 24);
+      const desiredMod = (360 - offsetInsideSlice) % 360;
+
+      const currentMod = ((state.rouletteRotation % 360) + 360) % 360;
+      const deltaToDesired = (desiredMod - currentMod + 360) % 360;
+      const extraSpins = 5 * 360;
+      state.rouletteRotation += extraSpins + deltaToDesired;
+
+      svg.style.transition = "transform 2.6s cubic-bezier(0.12, 0.86, 0.22, 1)";
+      svg.style.transform = `rotate(${state.rouletteRotation}deg)`;
+
+      let ticks = 0;
+      const tickInterval = setInterval(() => {
+        ticks++;
+        Sound.tick();
+        if (ticks >= 16) clearInterval(tickInterval);
+      }, 145);
+
+      setTimeout(() => {
+        clearInterval(tickInterval);
+        const finalMod = ((state.rouletteRotation % 360) + 360) % 360;
+        const normalized = (360 - finalMod) % 360;
+        const winIdx = Math.floor(normalized / step) % sliceCount;
+        const prize = ROULETTE_SLICES[winIdx];
+
+        document.getElementById("roulette-res-emoji").textContent = prize.emoji;
+        document.getElementById("roulette-res-title").textContent = prize.title;
+        document.getElementById("roulette-res-desc").textContent = prize.desc;
+        resBox.classList.remove("hidden");
+
+        if (winIdx === 4) Sound.chime();
+        else Sound.shot();
+
+        state.rouletteSpinning = false;
+        spinBtn.disabled = false;
+        spinBtn.textContent = "🔄 Girar de nuevo";
+      }, 2650);
+    }
+
+    // =========================================================================
+    // 10. LOS 4 MAZOS COMPLETOS (330 CARTAS CON CATEGORÍAS FILTRABLES)
     // =========================================================================
     const DECKS = {
       juerga_hot: [
@@ -2735,7 +3085,7 @@
     };
 
     // =========================================================================
-    // 10. SUBMENÚ DE CATEGORÍAS (3 JUEGOS ESTÁNDAR) Y LÓGICA DE PARTIDA
+    // 11. SUBMENÚ DE CATEGORÍAS Y LÓGICA DE PARTIDA
     // =========================================================================
     function launchGame(gameId) {
       if (!hasGameAccess(gameId)) {
@@ -2938,7 +3288,7 @@
     }
 
     // =========================================================================
-    // 11. LÓGICA DEDICADA VERDAD O RETO
+    // 12. LÓGICA DEDICADA VERDAD O RETO
     // =========================================================================
     function openVRSetupModal() {
       Sound.tap();
@@ -3133,7 +3483,7 @@
     }
 
     // =========================================================================
-    // 12. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // 13. INICIALIZACIÓN AL CARGAR LA PÁGINA
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
       getBrowserToken();
