@@ -222,10 +222,7 @@
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85), 0 0 26px rgba(251, 191, 36, 0.5);
     }
 
-    .roulette-fab-icon {
-      font-size: 26px;
-      line-height: 1;
-    }
+    .roulette-fab-icon { font-size: 26px; line-height: 1; }
 
     .roulette-fab-text {
       font-size: 10.5px;
@@ -253,9 +250,7 @@
         border-radius: 999px;
         gap: 7px;
       }
-      .roulette-fab:hover {
-        transform: scale(1.04);
-      }
+      .roulette-fab:hover { transform: scale(1.04); }
       .roulette-fab-icon { font-size: 20px; }
       .roulette-fab-text { font-size: 11px; }
     }
@@ -692,8 +687,86 @@
       padding: 0;
     }
 
+    /* SELECTOR DE NIVEL DE INTENSIDAD */
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .level-grid { grid-template-columns: 1fr; gap: 12px; }
+    }
+
+    .level-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      cursor: pointer;
+      transition: all 0.22s;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .level-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .level-card-previas {
+      border-color: rgba(34, 211, 238, 0.45);
+      background: linear-gradient(155deg, rgba(6, 182, 212, 0.14), var(--bg-card));
+    }
+    .level-card-previas:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 12px 28px rgba(34, 211, 238, 0.22);
+    }
+
+    .level-card-picante {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.15), var(--bg-card));
+    }
+    .level-card-picante:hover {
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px rgba(251, 191, 36, 0.22);
+    }
+
+    .level-card-extremo {
+      border-color: rgba(236, 72, 153, 0.55);
+      background: linear-gradient(155deg, rgba(236, 72, 153, 0.2), var(--bg-card));
+    }
+    .level-card-extremo:hover {
+      border-color: var(--pink);
+      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.32);
+    }
+
+    .level-card-yoelijo {
+      border-color: rgba(139, 92, 246, 0.45);
+      background: linear-gradient(155deg, rgba(139, 92, 246, 0.15), var(--bg-card));
+    }
+    .level-card-yoelijo:hover {
+      border-color: var(--purple);
+      box-shadow: 0 12px 28px rgba(139, 92, 246, 0.25);
+    }
+
+    .level-badge-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
     /* SUBMENÚ DE CATEGORÍAS */
-    .submenu-wrap { max-width: 720px; margin: 12px auto 0; }
+    .submenu-wrap { max-width: 740px; margin: 12px auto 0; }
 
     .submenu-header-card {
       background: linear-gradient(160deg, rgba(139, 92, 246, 0.15), var(--bg-card));
@@ -1249,10 +1322,33 @@
     <div id="hub-games-grid" class="games-grid"></div>
   </section>
 
+  <!-- 5A. SELECTOR DE NIVEL DE INTENSIDAD (ANTES DEL SUBMENÚ DE CATEGORÍAS / JUEGO) -->
+  <section id="screen-level" class="container hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <button class="btn" onclick="backToHub()">← Volver al Menú</button>
+      <span class="pill-badge" style="margin:0;">🎚️ PASO 1: INTENSIDAD DE LA NOCHE</span>
+    </div>
+
+    <div class="submenu-wrap">
+      <div class="submenu-header-card">
+        <div id="level-game-icon" style="font-size:42px;margin-bottom:6px;">🔥</div>
+        <h2 id="level-game-title" style="margin:0 0 6px;font-size:24px;">JUERGA: Edición Hot</h2>
+        <p style="margin:0;font-size:13.5px;color:#e2e8f0;">
+          ¿Qué <strong>Nivel</strong> quieren jugar ahora? Puedes empezar suave e ir subiendo más tarde.
+        </p>
+      </div>
+
+      <div id="level-cards-grid" class="level-grid"></div>
+    </div>
+  </section>
+
   <!-- 5B. SUBMENÚ DE CATEGORÍAS -->
   <section id="screen-submenu" class="container hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-      <button class="btn" onclick="backToHub()">← Volver al Menú</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" onclick="openLevelSelector(state.submenuGameId)">← Cambiar Nivel</button>
+        <button class="btn" onclick="backToHub()">🏠 Menú Principal</button>
+      </div>
       <span id="submenu-total-badge" class="pill-badge" style="margin:0;">70 cartas activas</span>
     </div>
 
@@ -1260,7 +1356,11 @@
       <div class="submenu-header-card">
         <div id="submenu-game-icon" style="font-size:42px;margin-bottom:6px;">🔥</div>
         <h2 id="submenu-game-title" style="margin:0 0 6px;font-size:24px;">JUERGA: Edición Hot</h2>
-        <p id="submenu-game-desc" style="margin:0;font-size:13px;color:var(--muted);line-height:1.45;"></p>
+        <p id="submenu-game-desc" style="margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.45;"></p>
+        <button id="submenu-level-pill" type="button" class="btn btn-gold" style="padding:6px 14px;font-size:12px;"
+                onclick="openLevelSelector(state.submenuGameId)">
+          🎚️ Nivel: Picante
+        </button>
       </div>
 
       <div class="submenu-toolbar">
@@ -1281,7 +1381,7 @@
 
       <div style="text-align:center;">
         <button id="btn-start-filtered-game" class="btn btn-primary" style="width:100%;max-width:420px;padding:15px 22px;font-size:16px;" onclick="startFilteredStandardGame()">
-          ▶ Iniciar Partida (70 cartas)
+          ▶ Iniciar Partida
         </button>
       </div>
     </div>
@@ -1291,15 +1391,17 @@
   <section id="screen-game" class="container hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
       <button class="btn" onclick="backToHub()">← Volver</button>
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button id="btn-level-reconfig" class="btn btn-gold" onclick="openLevelSelector(state.activeGameId)">🎚️ Nivel</button>
         <button id="btn-submenu-reconfig" class="btn btn-cyan hidden" onclick="returnToSubmenu()">🎛️ Categorías</button>
-        <button id="btn-vr-reconfig" class="btn btn-gold hidden" onclick="openVRSetupModal()">⚙️ Vidas</button>
+        <button id="btn-vr-reconfig" class="btn btn-cyan hidden" onclick="openVRSetupModal()">⚙️ Vidas</button>
         <span id="game-counter" style="font-size:12.5px;font-weight:800;color:var(--cyan);">Carta 1 / 70</span>
       </div>
     </div>
 
     <div class="play-stage">
-      <h2 id="active-game-title" style="margin:10px 0 4px;font-size:23px;"></h2>
+      <div id="active-level-banner" class="pill-badge" style="margin:10px 0 4px;">🔥 NIVEL PICANTE</div>
+      <h2 id="active-game-title" style="margin:4px 0 4px;font-size:23px;"></h2>
       <p id="active-game-subtitle" style="margin:0;font-size:12.5px;color:var(--muted);"></p>
 
       <div id="active-filters-strip" class="active-filters-strip hidden"></div>
@@ -1379,7 +1481,7 @@
   <!-- MODAL RULETA DE CASTIGO EXPRESS -->
   <div id="modal-roulette" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;border-color:rgba(251,191,36,0.55);">
-      <div class="pill-badge" style="background:rgba(251,191,36,0.16);border-color:rgba(251,191,36,0.45);color:var(--gold);">
+      <div id="roulette-mode-badge" class="pill-badge" style="background:rgba(251,191,36,0.16);border-color:rgba(251,191,36,0.45);color:var(--gold);">
         🎡 RULETA DE CASTIGO EXPRESS
       </div>
       <h3 style="margin:0 0 4px;font-size:21px;color:#fff;">¿Se echó para atrás?</h3>
@@ -1455,7 +1557,7 @@
   <!-- MODAL CONFIGURACIÓN INICIAL VERDAD O RETO -->
   <div id="modal-vr-setup" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
-      <div class="pill-badge">⚡ CONFIGURAR PARTIDA</div>
+      <div id="vr-setup-level-badge" class="pill-badge">⚡ CONFIGURAR PARTIDA</div>
       <h3 style="margin:0 0 8px;font-size:21px;color:#fff;">Verdad o Reto</h3>
       <p style="font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.45;">
         Define cuántos <strong>salvavidas (vidas)</strong> tendrá cada participante. Cada vez que alguien pida <strong>VERDAD</strong> gastará 1 salvavidas; al quedarse en <strong>0</strong>, solo podrá pedir <strong>RETO</strong>.
@@ -1567,6 +1669,49 @@
         desc: "80 dinámicas grupales por categorías y números al azar entre los jugadores."
       }
     ];
+
+    const LEVELS_CATALOG = [
+      {
+        id: "previas",
+        icon: "🍻",
+        name: "Previas",
+        cardClass: "level-card-previas",
+        badgeText: "SUAVE • CASTIGOS +1 SHOT",
+        badgeStyle: "background:rgba(34,211,238,0.16);color:#22d3ee;border:1px solid rgba(34,211,238,0.4);",
+        desc: "Preguntas, retos y dinámicas tranquilas para romper el hielo, pero los castigos suben +1 shot (mínimo 2 shots en la ruleta)."
+      },
+      {
+        id: "picante",
+        icon: "🔥",
+        name: "Picante",
+        cardClass: "level-card-picante",
+        badgeText: "HOT • CASTIGOS NORMALES",
+        badgeStyle: "background:rgba(251,191,36,0.16);color:#fbbf24;border:1px solid rgba(251,191,36,0.4);",
+        desc: "Preguntas y retos mucho más atrevidos y coquetos para encender la mesa, con castigos en escala normal."
+      },
+      {
+        id: "extremo",
+        icon: "😈",
+        name: "Vamo' con todo",
+        cardClass: "level-card-extremo",
+        badgeText: "SIN FILTRO • CANDENTE + BESOS",
+        badgeStyle: "background:rgba(236,72,153,0.2);color:#f9a8d4;border:1px solid rgba(236,72,153,0.45);",
+        desc: "Cartas súper candentes sin censura. La ruleta incluye besos en el cuello con otro participante + shot, picos + shot y retos hot."
+      },
+      {
+        id: "yo_elijo",
+        icon: "🎛️",
+        name: "Yo elijo",
+        cardClass: "level-card-yoelijo",
+        badgeText: "ESTÁNDAR • SIN CAMBIOS",
+        badgeStyle: "background:rgba(139,92,246,0.18);color:#ddd6fe;border:1px solid rgba(139,92,246,0.45);",
+        desc: "Modo clásico completo: incluye todas las cartas de todos los niveles sin aumentar ni disminuir los castigos."
+      }
+    ];
+
+    function getLevelMeta(levelId) {
+      return LEVELS_CATALOG.find(l => l.id === levelId) || LEVELS_CATALOG[3];
+    }
 
     // =========================================================================
     // 2. ALMACENAMIENTO PERSISTENTE Y MOTOR DE SONIDO
@@ -1766,6 +1911,8 @@
       pendingVerifyUser: null,
       users: [],
       players: [],
+      pendingGameId: null,
+      selectedLevel: "yo_elijo",
       activeGameId: null,
       activeDeck: [],
       cardIndex: 0,
@@ -1852,7 +1999,7 @@
     // 5. NAVEGACIÓN ENTRE PANTALLAS
     // =========================================================================
     function showOnlyScreen(id) {
-      ["screen-login", "screen-verify", "screen-welcome", "screen-admin", "screen-hub", "screen-submenu", "screen-game"].forEach(s => {
+      ["screen-login", "screen-verify", "screen-welcome", "screen-admin", "screen-hub", "screen-level", "screen-submenu", "screen-game"].forEach(s => {
         document.getElementById(s).classList.add("hidden");
       });
       document.getElementById(id).classList.remove("hidden");
@@ -2541,69 +2688,228 @@
     }
 
     // =========================================================================
-    // 9. RULETA DE CASTIGO EXPRESS
+    // 9. RULETA DE CASTIGO EXPRESS (DINÁMICA SEGÚN NIVEL)
     // =========================================================================
-    const ROULETTE_SLICES = [
-      {
-        emoji: "🥃",
-        line1: "TOMA 1",
-        line2: "SHOT",
-        title: "TOMA 1 SHOT",
-        desc: "¡Sin excusas! Sirve 1 shot puro y tómalo de golpe.",
-        color: "#ec4899"
-      },
-      {
-        emoji: "🍻",
-        line1: "REPARTE",
-        line2: "3 TRAGOS",
-        title: "REPARTE 3 TRAGOS",
-        desc: "¡Suerte de campeón! Elige a quiénes repartir 3 tragos en la mesa.",
-        color: "#06b6d4"
-      },
-      {
-        emoji: "👉",
-        line1: "TOMA EL DE",
-        line2: "TU DERECHA",
-        title: "TOMA EL DE TU DERECHA",
-        desc: "¡Castigo cruzado! La persona sentada a tu derecha toma por ti.",
-        color: "#8b5cf6"
-      },
-      {
-        emoji: "🍺",
-        line1: "¡FONDO",
-        line2: "TOTAL!",
-        title: "¡FONDO!",
-        desc: "¡Castigo máximo! Te toca tomarte todo lo que queda en tu vaso.",
-        color: "#ef4444"
-      },
-      {
-        emoji: "😇",
-        line1: "¡TE",
-        line2: "SALVASTE!",
-        title: "¡TE SALVASTE!",
-        desc: "¡Milagro en la mesa! Te libras del castigo sin tomar ni una gota.",
-        color: "#10b981"
-      },
-      {
-        emoji: "🥃",
-        line1: "TOMA 2",
-        line2: "TRAGOS",
-        title: "TOMA 2 TRAGOS",
-        desc: "Por rechazar la carta, te toca tomar 2 tragos seguidos.",
-        color: "#f59e0b"
+    function pickRandomPartner(excludeName = "") {
+      if (!state.players || state.players.length === 0) {
+        return "quien elija la mesa";
       }
-    ];
+      const candidates = state.players.filter(p => p.toLowerCase() !== String(excludeName).toLowerCase());
+      if (candidates.length > 0) {
+        return candidates[Math.floor(Math.random() * candidates.length)];
+      }
+      return "quien elija la mesa";
+    }
+
+    function getCurrentRouletteSlices() {
+      const lvl = state.selectedLevel || "yo_elijo";
+
+      if (lvl === "previas") {
+        // En Previas los castigos suben +1 shot/trago (mínimo 2 shots)
+        return [
+          {
+            emoji: "🥃",
+            line1: "TOMA 2",
+            line2: "SHOTS",
+            title: "TOMA 2 SHOTS",
+            desc: "Modo Previas (+1 shot): ¡Sin excusas! Tómate 2 shots seguidos.",
+            color: "#ec4899"
+          },
+          {
+            emoji: "🍻",
+            line1: "REPARTE",
+            line2: "4 TRAGOS",
+            title: "REPARTE 4 TRAGOS",
+            desc: "Modo Previas (+1): Reparte 4 tragos entre los jugadores de la mesa.",
+            color: "#06b6d4"
+          },
+          {
+            emoji: "👉",
+            line1: "DERECHA +",
+            line2: "1 SHOT",
+            title: "DERECHA + 1 SHOT",
+            desc: "Modo Previas (+1 shot): Toma el de tu derecha y tú te tomas 1 shot extra.",
+            color: "#8b5cf6"
+          },
+          {
+            emoji: "🍺",
+            line1: "¡FONDO +",
+            line2: "1 SHOT!",
+            title: "¡FONDO + 1 SHOT!",
+            desc: "Modo Previas (+1 shot): ¡Fondo a tu vaso y 1 shot adicional!",
+            color: "#ef4444"
+          },
+          {
+            emoji: "😇",
+            line1: "¡TE",
+            line2: "SALVASTE!",
+            title: "¡TE SALVASTE!",
+            desc: "¡Milagro en la previa! Te libras del castigo esta vez.",
+            color: "#10b981"
+          },
+          {
+            emoji: "🥃",
+            line1: "TOMA 3",
+            line2: "TRAGOS",
+            title: "TOMA 3 TRAGOS",
+            desc: "Modo Previas (+1): Por rechazar la carta, te tomas 3 tragos seguidos.",
+            color: "#f59e0b"
+          }
+        ];
+      }
+
+      if (lvl === "extremo") {
+        // En Vamo' con todo: besos en el cuello con participante + shot, picos + shot y retos candentes
+        return [
+          {
+            emoji: "💋",
+            line1: "BESO CUELLO",
+            line2: "+ 1 SHOT",
+            color: "#ec4899",
+            resolve: (target) => {
+              const partner = pickRandomPartner(target);
+              return {
+                emoji: "💋",
+                title: `BESO EN EL CUELLO CON ${partner.toUpperCase()} + 1 SHOT`,
+                desc: `Beso de 5 segundos en el cuello con ${partner} y 1 shot para cada uno.`
+              };
+            }
+          },
+          {
+            emoji: "😘",
+            line1: "PICO +",
+            line2: "1 SHOT",
+            color: "#f43f5e",
+            resolve: (target) => {
+              const partner = pickRandomPartner(target);
+              return {
+                emoji: "😘",
+                title: `PICO CON ${partner.toUpperCase()} + 1 SHOT`,
+                desc: `Un pico directo con ${partner} + 1 shot para ambos.`
+              };
+            }
+          },
+          {
+            emoji: "🔥",
+            line1: "BAILE HOT",
+            line2: "+ 2 TRAGOS",
+            color: "#8b5cf6",
+            resolve: (target) => {
+              const partner = pickRandomPartner(target);
+              return {
+                emoji: "🔥",
+                title: `BAILE SENSUAL CON ${partner.toUpperCase()} + 2 TRAGOS`,
+                desc: `10 segundos de baile pegado en las piernas de ${partner} + 2 tragos.`
+              };
+            }
+          },
+          {
+            emoji: "🍺",
+            line1: "FONDO +",
+            line2: "BESO CERCA",
+            color: "#ef4444",
+            resolve: (target) => {
+              const partner = pickRandomPartner(target);
+              return {
+                emoji: "🍺",
+                title: `¡FONDO + BESO CERCA A ${partner.toUpperCase()}!`,
+                desc: `¡Fondo total de tu vaso y un beso bien cerca de los labios a ${partner}!`
+              };
+            }
+          },
+          {
+            emoji: "🌶️",
+            line1: "PRENDA O",
+            line2: "2 SHOTS",
+            color: "#f59e0b",
+            resolve: () => ({
+              emoji: "🌶️",
+              title: "QUÍTATE 1 PRENDA O 2 SHOTS",
+              desc: "Sin filtro: quítate una prenda de vestir ahora mismo o tómate 2 shots puros."
+            })
+          },
+          {
+            emoji: "😈",
+            line1: "RETO HOT",
+            line2: "+ 1 SHOT",
+            color: "#06b6d4",
+            resolve: (target) => {
+              const partner = pickRandomPartner(target);
+              return {
+                emoji: "😈",
+                title: `RETO CANDENTE DE ${partner.toUpperCase()} + 1 SHOT`,
+                desc: `Cumple el reto hot que te ponga ${partner} en este momento + 1 shot.`
+              };
+            }
+          }
+        ];
+      }
+
+      // Modo Normal (Picante o Yo elijo)
+      return [
+        {
+          emoji: "🥃",
+          line1: "TOMA 1",
+          line2: "SHOT",
+          title: "TOMA 1 SHOT",
+          desc: "¡Sin excusas! Sirve 1 shot puro y tómalo de golpe.",
+          color: "#ec4899"
+        },
+        {
+          emoji: "🍻",
+          line1: "REPARTE",
+          line2: "3 TRAGOS",
+          title: "REPARTE 3 TRAGOS",
+          desc: "¡Suerte de campeón! Elige a quiénes repartir 3 tragos en la mesa.",
+          color: "#06b6d4"
+        },
+        {
+          emoji: "👉",
+          line1: "TOMA EL DE",
+          line2: "TU DERECHA",
+          title: "TOMA EL DE TU DERECHA",
+          desc: "¡Castigo cruzado! La persona sentada a tu derecha toma por ti.",
+          color: "#8b5cf6"
+        },
+        {
+          emoji: "🍺",
+          line1: "¡FONDO",
+          line2: "TOTAL!",
+          title: "¡FONDO!",
+          desc: "¡Castigo máximo! Te toca tomarte todo lo que queda en tu vaso.",
+          color: "#ef4444"
+        },
+        {
+          emoji: "😇",
+          line1: "¡TE",
+          line2: "SALVASTE!",
+          title: "¡TE SALVASTE!",
+          desc: "¡Milagro en la mesa! Te libras del castigo sin tomar ni una gota.",
+          color: "#10b981"
+        },
+        {
+          emoji: "🥃",
+          line1: "TOMA 2",
+          line2: "TRAGOS",
+          title: "TOMA 2 TRAGOS",
+          desc: "Por rechazar la carta, te toca tomar 2 tragos seguidos.",
+          color: "#f59e0b"
+        }
+      ];
+    }
 
     function renderRouletteWheelSVG() {
       const svg = document.getElementById("roulette-svg");
-      if (!svg || svg.dataset.built === "1") return;
+      const currentLvl = state.selectedLevel || "yo_elijo";
+      if (!svg || svg.dataset.builtLevel === currentLvl) return;
 
+      const slices = getCurrentRouletteSlices();
       const cx = 150, cy = 150, r = 148;
-      const sliceCount = ROULETTE_SLICES.length;
+      const sliceCount = slices.length;
       const step = 360 / sliceCount;
       let markup = "";
 
-      ROULETTE_SLICES.forEach((sl, i) => {
+      slices.forEach((sl, i) => {
         const startDeg = i * step - 90;
         const endDeg = (i + 1) * step - 90;
         const midDeg = startDeg + step / 2;
@@ -2631,7 +2937,7 @@
                 dominant-baseline="central" transform="rotate(${rot.toFixed(1)}, ${ex.toFixed(1)}, ${ey.toFixed(1)})">
             ${sl.emoji}
           </text>
-          <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#ffffff" font-size="10.2" font-weight="900"
+          <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#ffffff" font-size="9.8" font-weight="900"
                 font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle"
                 transform="rotate(${rot.toFixed(1)}, ${tx.toFixed(1)}, ${ty.toFixed(1)})">
             <tspan x="${tx.toFixed(1)}" dy="-4">${sl.line1}</tspan>
@@ -2649,7 +2955,7 @@
       `;
 
       svg.innerHTML = markup;
-      svg.dataset.built = "1";
+      svg.dataset.builtLevel = currentLvl;
     }
 
     function getCurrentCastigoTargetName() {
@@ -2666,6 +2972,10 @@
       if (state.rouletteSpinning) return;
       Sound.tap();
       renderRouletteWheelSVG();
+
+      const lvlMeta = getLevelMeta(state.selectedLevel);
+      document.getElementById("roulette-mode-badge").textContent =
+        `🎡 RULETA // ${lvlMeta.icon} ${lvlMeta.name.toUpperCase()}`;
 
       const targetName = getCurrentCastigoTargetName();
       const lbl = document.getElementById("roulette-target-label");
@@ -2693,12 +3003,13 @@
       const spinBtn = document.getElementById("btn-spin-roulette");
       const resBox = document.getElementById("roulette-result-box");
       const svg = document.getElementById("roulette-svg");
+      const slices = getCurrentRouletteSlices();
 
       spinBtn.disabled = true;
       spinBtn.textContent = "🌀 Girando...";
       resBox.classList.add("hidden");
 
-      const sliceCount = ROULETTE_SLICES.length;
+      const sliceCount = slices.length;
       const step = 360 / sliceCount;
       const chosenIdx = Math.floor(Math.random() * sliceCount);
       const offsetInsideSlice = chosenIdx * step + 12 + Math.random() * (step - 24);
@@ -2724,14 +3035,19 @@
         const finalMod = ((state.rouletteRotation % 360) + 360) % 360;
         const normalized = (360 - finalMod) % 360;
         const winIdx = Math.floor(normalized / step) % sliceCount;
-        const prize = ROULETTE_SLICES[winIdx];
+        const sliceObj = slices[winIdx];
+        const targetName = getCurrentCastigoTargetName();
 
-        document.getElementById("roulette-res-emoji").textContent = prize.emoji;
-        document.getElementById("roulette-res-title").textContent = prize.title;
-        document.getElementById("roulette-res-desc").textContent = prize.desc;
+        const resolved = typeof sliceObj.resolve === "function"
+          ? sliceObj.resolve(targetName)
+          : { emoji: sliceObj.emoji, title: sliceObj.title, desc: sliceObj.desc };
+
+        document.getElementById("roulette-res-emoji").textContent = resolved.emoji;
+        document.getElementById("roulette-res-title").textContent = resolved.title;
+        document.getElementById("roulette-res-desc").textContent = resolved.desc;
         resBox.classList.remove("hidden");
 
-        if (winIdx === 4) Sound.chime();
+        if (resolved.emoji === "😇") Sound.chime();
         else Sound.shot();
 
         state.rouletteSpinning = false;
@@ -2741,370 +3057,426 @@
     }
 
     // =========================================================================
-    // 10. LOS 4 MAZOS COMPLETOS (330 CARTAS CON CATEGORÍAS FILTRABLES)
+    // 10. LOS 4 MAZOS COMPLETOS (330 CARTAS CLASIFICADAS POR INTENSIDAD: l)
+    //     l: "previas" (tranquilas) | "picante" (hot) | "extremo" (Vamo' con todo)
     // =========================================================================
     const DECKS = {
       juerga_hot: [
-        { c: "🔥 RETO HOT", t: "Besa el cuello de la persona a tu izquierda durante 5 segundos o toma 2 tragos." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Cuál es el lugar más arriesgado donde has tenido intimidad? Si no respondes, fondo." },
-        { c: "🍻 TODOS TOMAN", t: "Toman todos los que hayan vuelto con su ex al menos una vez." },
-        { c: "👉 VOTACIÓN", t: "Señalen al más infiel del grupo. El más votado toma 3 tragos." },
-        { c: "👑 REGLA", t: "Durante 3 rondas nadie puede decir 'sí' ni 'no'. Quien se equivoque toma." },
-        { c: "🔥 RETO HOT", t: "Quítate una prenda de vestir o tómate un shot puro." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Con quién de esta mesa tendrías una noche sin compromiso?" },
-        { c: "🍻 TODOS TOMAN", t: "Toman los que tengan fotos o videos comprometedores en su galería." },
-        { c: "🔥 RETO HOT", t: "Siéntate en las piernas de alguien del grupo hasta tu próximo turno." },
-        { c: "👉 VOTACIÓN", t: "¿Quién tiene más probabilidad de terminar escribiéndole a su ex hoy? Toma 2 tragos." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Cuál fue tu peor experiencia en una cita?" },
-        { c: "🔥 RETO HOT", t: "Deja que la persona de enfrente revise tus últimos 3 chats de WhatsApp o toma 3 tragos." },
-        { c: "🍻 TODOS TOMAN", t: "Toman todos los que estén solteros esta noche." },
-        { c: "👑 REGLA", t: "Antes de tomar, todos deben brindar mirando a los ojos o repiten el trago." },
-        { c: "🔥 RETO HOT", t: "Dale un beso en la mejilla bien cerca de los labios a quien elija el grupo." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Alguna vez te gustó la pareja de un amigo o amiga?" },
-        { c: "👉 VOTACIÓN", t: "¿Quién es el más coqueto cuando toma alcohol? Toma 2 tragos." },
-        { c: "🔥 RETO HOT", t: "Baila de forma sensual durante 15 segundos sin música." },
-        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan mentido sobre su edad alguna vez." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Qué es lo más atrevido que has hecho por chat?" },
-        { c: "🔥 RETO HOT", t: "Intercambia una prenda con la persona a tu derecha." },
-        { c: "👉 VOTACIÓN", t: "¿Quién finge estar sobrio cuando ya está recontra tomado? Toma 2 tragos." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Cuál es tu fetiche o fantasía secreta más fuerte?" },
-        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan besado a alguien en una fiesta sin saber su nombre." },
-        { c: "🔥 RETO HOT", t: "Susúrrale al oído algo atrevido a la persona de tu izquierda." },
-        { c: "👑 REGLA", t: "Prohibido usar el celular en la mesa. Quien lo mire toma 2 tragos." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Has tenido algo con alguien de este grupo en secreto?" },
-        { c: "🔥 RETO HOT", t: "Haz 10 sentadillas mientras tomas de tu vaso." },
-        { c: "👉 VOTACIÓN", t: "¿Quién es el alma de la fiesta hoy? Elige a 2 personas para que tomen." },
-        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan borrado mensajes para que nadie los vea." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Cuál es la mentira más grande que le dijiste a una pareja?" },
-        { c: "🔥 RETO HOT", t: "Deja que alguien publique una historia en tu Instagram o toma un shot." },
-        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan stalkeado a su ex esta semana." },
-        { c: "👉 VOTACIÓN", t: "¿Quién tarda más en arreglarse para salir? Toma 2 tragos." },
-        { c: "🔥 RETO HOT", t: "Dale un masaje en los hombros durante 20 segundos a quien esté a tu derecha." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Qué parte del cuerpo te atrae más en otra persona?" },
-        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan tenido un 'casi algo' que dolió más que un ex." },
-        { c: "🔥 RETO HOT", t: "Muerde suavemente el lóbulo de la oreja de la persona que elijas o toma 3 tragos." },
-        { c: "👑 REGLA", t: "Cada vez que alguien diga una grosería, toma 1 trago." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Alguna vez te atraparon en pleno acto?" },
-        { c: "👉 VOTACIÓN", t: "¿Quién es más probable que desaparezca de la fiesta sin avisar? Toma 2 tragos." },
-        { c: "🔥 RETO HOT", t: "Muestra la última foto que te tomaste en el espejo." },
-        { c: "🍻 TODOS TOMAN", t: "Toman los que alguna vez dijeron 'ya no vuelvo a tomar'." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Con qué celebridad tendrías una cita sí o sí?" },
-        { c: "🔥 RETO HOT", t: "Toma un trago sin usar las manos (que alguien te sostenga el vaso)." },
-        { c: "👉 VOTACIÓN", t: "¿Quién tiene los gustos más raros en el amor? Toma 2 tragos." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Has fingido alguna vez que te gustaba un regalo o una cita?" },
-        { c: "🍻 TODOS TOMAN", t: "Toman todos los que hoy vinieron con ganas de descontrol." },
-        { c: "🔥 RETO HOT", t: "Mira fijamente a los ojos a la persona de enfrente por 20 segundos sin reír; quien ría toma." },
-        { c: "👑 REGLA", t: "El dueño de esta carta es el Rey/Reina: puede mandar a tomar a alguien una vez por ronda." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Cuál fue el mensaje más vergonzoso que enviaste borracho?" },
-        { c: "🔥 RETO HOT", t: "Haz una pose de modelo sexy y deja que te tomen una foto." },
-        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan tenido un romance de verano o viaje." },
-        { c: "👉 VOTACIÓN", t: "¿Quién besa mejor según su cara? Ese elegido reparte 3 tragos." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Qué es lo primero que miras cuando conoces a alguien atractivo?" },
-        { c: "🔥 RETO HOT", t: "Lame un poco de sal o limón del cuello de alguien o toma 2 shots." },
-        { c: "🍻 TODOS TOMAN", t: "Toman los que tienen más de 2 chats archivados." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Alguna vez fuiste el 'cuerno' sin saberlo o sabiéndolo?" },
-        { c: "🔥 RETO HOT", t: "Imita cómo coquetea la persona a tu izquierda." },
-        { c: "👉 VOTACIÓN", t: "¿Quién se enamora en menos de 48 horas? Toma 2 tragos." },
-        { c: "🍻 TODOS TOMAN", t: "Toman los que hayan llorado por alguien que no valía la pena." },
-        { c: "🔥 RETO HOT", t: "Envía un emoji de fuego 🔥 al tercer contacto de tu Instagram." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Has usado alguna app de citas? Cuenta tu peor anécdota." },
-        { c: "👑 REGLA", t: "Todos hablan con acento extranjero hasta que vuelva tu turno." },
-        { c: "🔥 RETO HOT", t: "Abrázate con la persona a tu derecha durante 15 segundos." },
-        { c: "🍻 TODOS TOMAN", t: "Toman los que han tenido una noche que no recuerdan por completo." },
-        { c: "👉 VOTACIÓN", t: "¿Quién es el más celoso del grupo? Toma 2 tragos." },
-        { c: "🤫 VERDAD PICANTE", t: "¿Qué secreto tuyo jamás le contarías a tus padres?" },
-        { c: "🔥 RETO HOT", t: "Brinda con todos y tómate el fondo de tu vaso." },
-        { c: "🍻 TODOS TOMAN", t: "¡Fondo colectivo! Todos toman para cerrar la ronda hot." }
+        { l: "extremo", c: "🔥 RETO HOT", t: "Besa el cuello de la persona a tu izquierda durante 5 segundos o toma 2 tragos." },
+        { l: "extremo", c: "🤫 VERDAD PICANTE", t: "¿Cuál es el lugar más arriesgado donde has tenido intimidad? Si no respondes, fondo." },
+        { l: "previas", c: "🍻 TODOS TOMAN", t: "Toman todos los que hayan vuelto con su ex al menos una vez." },
+        { l: "picante", c: "👉 VOTACIÓN", t: "Señalen al más infiel del grupo. El más votado toma 3 tragos." },
+        { l: "previas", c: "👑 REGLA", t: "Durante 3 rondas nadie puede decir 'sí' ni 'no'. Quien se equivoque toma." },
+        { l: "extremo", c: "🔥 RETO HOT", t: "Quítate una prenda de vestir o tómate un shot puro." },
+        { l: "extremo", c: "🤫 VERDAD PICANTE", t: "¿Con quién de esta mesa tendrías una noche sin compromiso?" },
+        { l: "picante", c: "🍻 TODOS TOMAN", t: "Toman los que tengan fotos o videos comprometedores en su galería." },
+        { l: "extremo", c: "🔥 RETO HOT", t: "Siéntate en las piernas de alguien del grupo hasta tu próximo turno." },
+        { l: "picante", c: "👉 VOTACIÓN", t: "¿Quién tiene más probabilidad de terminar escribiéndole a su ex hoy? Toma 2 tragos." },
+        { l: "previas", c: "🤫 VERDAD PICANTE", t: "¿Cuál fue tu peor experiencia en una cita?" },
+        { l: "picante", c: "🔥 RETO HOT", t: "Deja que la persona de enfrente revise tus últimos 3 chats de WhatsApp o toma 3 tragos." },
+        { l: "previas", c: "🍻 TODOS TOMAN", t: "Toman todos los que estén solteros esta noche." },
+        { l: "previas", c: "👑 REGLA", t: "Antes de tomar, todos deben brindar mirando a los ojos o repiten el trago." },
+        { l: "extremo", c: "🔥 RETO HOT", t: "Dale un beso en la mejilla bien cerca de los labios a quien elija el grupo." },
+        { l: "picante", c: "🤫 VERDAD PICANTE", t: "¿Alguna vez te gustó la pareja de un amigo o amiga?" },
+        { l: "previas", c: "👉 VOTACIÓN", t: "¿Quién es el más coqueto cuando toma alcohol? Toma 2 tragos." },
+        { l: "picante", c: "🔥 RETO HOT", t: "Baila de forma sensual durante 15 segundos sin música." },
+        { l: "previas", c: "🍻 TODOS TOMAN", t: "Toman los que hayan mentido sobre su edad alguna vez." },
+        { l: "picante", c: "🤫 VERDAD PICANTE", t: "¿Qué es lo más atrevido que has hecho por chat?" },
+        { l: "picante", c: "🔥 RETO HOT", t: "Intercambia una prenda con la persona a tu derecha." },
+        { l: "previas", c: "👉 VOTACIÓN", t: "¿Quién finge estar sobrio cuando ya está recontra tomado? Toma 2 tragos." },
+        { l: "extremo", c: "🤫 VERDAD PICANTE", t: "¿Cuál es tu fetiche o fantasía secreta más fuerte?" },
+        { l: "picante", c: "🍻 TODOS TOMAN", t: "Toman los que hayan besado a alguien en una fiesta sin saber su nombre." },
+        { l: "extremo", c: "🔥 RETO HOT", t: "Susúrrale al oído algo bien atrevido a la persona de tu izquierda." },
+        { l: "previas", c: "👑 REGLA", t: "Prohibido usar el celular en la mesa. Quien lo mire toma 2 tragos." },
+        { l: "extremo", c: "🤫 VERDAD PICANTE", t: "¿Has tenido algo con alguien de este grupo en secreto?" },
+        { l: "previas", c: "🔥 RETO HOT", t: "Haz 10 sentadillas mientras tomas de tu vaso." },
+        { l: "previas", c: "👉 VOTACIÓN", t: "¿Quién es el alma de la fiesta hoy? Elige a 2 personas para que tomen." },
+        { l: "picante", c: "🍻 TODOS TOMAN", t: "Toman los que hayan borrado mensajes para que nadie los vea." },
+        { l: "picante", c: "🤫 VERDAD PICANTE", t: "¿Cuál es la mentira más grande que le dijiste a una pareja?" },
+        { l: "picante", c: "🔥 RETO HOT", t: "Deja que alguien publique una historia en tu Instagram o toma un shot." },
+        { l: "previas", c: "🍻 TODOS TOMAN", t: "Toman los que hayan stalkeado a su ex esta semana." },
+        { l: "previas", c: "👉 VOTACIÓN", t: "¿Quién tarda más en arreglarse para salir? Toma 2 tragos." },
+        { l: "picante", c: "🔥 RETO HOT", t: "Dale un masaje en los hombros durante 20 segundos a quien esté a tu derecha." },
+        { l: "picante", c: "🤫 VERDAD PICANTE", t: "¿Qué parte del cuerpo te atrae más en otra persona?" },
+        { l: "previas", c: "🍻 TODOS TOMAN", t: "Toman los que hayan tenido un 'casi algo' que dolió más que un ex." },
+        { l: "extremo", c: "🔥 RETO HOT", t: "Muerde suavemente el lóbulo de la oreja de la persona que elijas o toma 3 tragos." },
+        { l: "picante", c: "👑 REGLA", t: "Cada vez que alguien diga una grosería, toma 1 trago." },
+        { l: "extremo", c: "🤫 VERDAD PICANTE", t: "¿Alguna vez te atraparon en pleno acto?" },
+        { l: "previas", c: "👉 VOTACIÓN", t: "¿Quién es más probable que desaparezca de la fiesta sin avisar? Toma 2 tragos." },
+        { l: "picante", c: "🔥 RETO HOT", t: "Muestra la última foto que te tomaste en el espejo." },
+        { l: "previas", c: "🍻 TODOS TOMAN", t: "Toman los que alguna vez dijeron 'ya no vuelvo a tomar'." },
+        { l: "previas", c: "🤫 VERDAD PICANTE", t: "¿Con qué celebridad tendrías una cita sí o sí?" },
+        { l: "previas", c: "🔥 RETO HOT", t: "Toma un trago sin usar las manos (que alguien te sostenga el vaso)." },
+        { l: "previas", c: "👉 VOTACIÓN", t: "¿Quién tiene los gustos más raros en el amor? Toma 2 tragos." },
+        { l: "previas", c: "🤫 VERDAD PICANTE", t: "¿Has fingido alguna vez que te gustaba un regalo o una cita?" },
+        { l: "extremo", c: "🍻 TODOS TOMAN", t: "Toman todos los que hoy vinieron con ganas de descontrol total." },
+        { l: "picante", c: "🔥 RETO HOT", t: "Mira fijamente a los ojos a la persona de enfrente por 20 segundos sin reír; quien ría toma." },
+        { l: "extremo", c: "👑 REGLA", t: "El dueño de esta carta es el Rey/Reina: puede mandar a tomar o dar un pico a alguien una vez por ronda." },
+        { l: "picante", c: "🤫 VERDAD PICANTE", t: "¿Cuál fue el mensaje más vergonzoso que enviaste borracho?" },
+        { l: "picante", c: "🔥 RETO HOT", t: "Haz una pose de modelo sexy y deja que te tomen una foto." },
+        { l: "picante", c: "🍻 TODOS TOMAN", t: "Toman los que hayan tenido un romance de verano o viaje." },
+        { l: "extremo", c: "👉 VOTACIÓN", t: "¿Quién besa mejor según su cara? Ese elegido reparte 3 tragos o pide un pico." },
+        { l: "previas", c: "🤫 VERDAD PICANTE", t: "¿Qué es lo primero que miras cuando conoces a alguien atractivo?" },
+        { l: "extremo", c: "🔥 RETO HOT", t: "Lame un poco de sal o limón del cuello de alguien o toma 2 shots." },
+        { l: "extremo", c: "🍻 TODOS TOMAN", t: "Toman los que tienen más de 2 chats archivados ocultos." },
+        { l: "extremo", c: "🤫 VERDAD PICANTE", t: "¿Alguna vez fuiste el 'cuerno' sin saberlo o sabiéndolo?" },
+        { l: "previas", c: "🔥 RETO HOT", t: "Imita cómo coquetea la persona a tu izquierda." },
+        { l: "extremo", c: "👉 VOTACIÓN", t: "¿Quién es el más fogoso de la mesa? Toma 2 tragos." },
+        { l: "previas", c: "🍻 TODOS TOMAN", t: "Toman los que hayan llorado por alguien que no valía la pena." },
+        { l: "picante", c: "🔥 RETO HOT", t: "Envía un emoji de fuego 🔥 al tercer contacto de tu Instagram." },
+        { l: "picante", c: "🤫 VERDAD PICANTE", t: "¿Has usado alguna app de citas? Cuenta tu peor anécdota." },
+        { l: "extremo", c: "👑 REGLA", t: "Prohibido decir nombres propios hasta tu próximo turno; quien falle toma shot." },
+        { l: "previas", c: "🔥 RETO HOT", t: "Abrázate con la persona a tu derecha durante 15 segundos." },
+        { l: "extremo", c: "🍻 TODOS TOMAN", t: "Toman los que han tenido una noche que no recuerdan por completo." },
+        { l: "extremo", c: "👉 VOTACIÓN", t: "¿Quién terminaría en una situación comprometedora hoy? Toma 2 tragos." },
+        { l: "extremo", c: "🤫 VERDAD PICANTE", t: "¿Qué secreto tuyo jamás le contarías a tus padres?" },
+        { l: "extremo", c: "🔥 RETO HOT", t: "Brinda con todos, dale un beso en la mejilla a quien elijas y tómate el fondo." },
+        { l: "extremo", c: "🍻 TODOS TOMAN", t: "¡Fondo colectivo! Todos toman para cerrar la ronda candente." }
       ],
       yo_nunca: [
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he revisado el celular de mi pareja sin permiso." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he fingido estar enfermo para no ir a estudiar o trabajar." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he besado a dos personas distintas en la misma noche." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he vuelto con un ex después de jurar que jamás lo haría." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he quedado dormido en una fiesta por tomar demasiado." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he enviado un mensaje comprometedor a la persona equivocada." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he stalkeado a alguien usando una cuenta falsa." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca me he enamorado de un amigo o amiga cercana." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he dicho 'te amo' sin sentirlo realmente." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he entrado sin invitación a una fiesta." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he robado un vaso o copa de un bar o discoteca." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he escapado de casa para salir de fiesta." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he tenido un sueño subido de tono con alguien de este grupo." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he fingido que me gustó una comida para no quedar mal." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he llorado en el baño de una fiesta." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he mentido sobre con quién estaba saliendo." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca me he besado con alguien en un cine." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he bloqueado a alguien y luego lo desbloqueé a los pocos días." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he hecho 'ghosting' después de una buena cita." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he recibido 'ghosting' de alguien que me encantaba." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he tomado alcohol antes del mediodía." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he caído en público por estar tomado." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he cantado karaoke a todo pulmón sin saber la letra." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he tenido una cita a ciegas." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he guardado regalos o cartas de un ex." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he arrepentido al día siguiente de algo que hice en una fiesta." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he fingido estar hablando por teléfono para evitar saludar a alguien." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he tenido un crush con un profesor o jefe." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he mentido en este juego." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he metido a una piscina con ropa." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he perdido el celular o la billetera en una salida nocturna." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he escrito un mensaje largo borracho y lo borré antes de enviarlo." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he tenido una pelea por celos." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he coqueteado para conseguir tragos gratis." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he llegado directo de una fiesta a clases o al trabajo." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he fingido que sabía de qué hablaban en una conversación." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he tenido un amor platónico imposible." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he besado a alguien bajo la lluvia." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he quedado sin dinero para regresar a casa después de salir." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he probado una bebida que odié pero seguí tomando." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he subido una indirecta en redes sociales para alguien específico." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he revisado la última hora de conexión de alguien cada 5 minutos." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he tenido una aventura de una sola noche." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he mentido sobre mi pasado amoroso." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca me he reído en un momento muy serio." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he hecho una promesa borracho que nunca cumplí." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he tenido dos 'casi algos' al mismo tiempo." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he bailado encima de una silla o mesa." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he enviado una foto atrevida." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he dicho 'estoy llegando' cuando recién me estaba bañando." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he fingido que no vi un mensaje durante días." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca me he puesto celoso de un amigo de mi pareja." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he probado algo prohibido por curiosidad." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he tenido una cita que duró menos de 20 minutos." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca me he quedado encerrado fuera de mi casa." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he llorado viendo una película romántica o animada." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he hecho un brindis inventado solo para tomar." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca me he enamorado a primera vista." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he tenido un secreto que nadie en esta sala sabe." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he perdonado una infidelidad." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he sido infiel." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he usado la ropa de mi pareja o ex." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he tomado más de 5 shots seguidos." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he perdido la voz de tanto gritar en un concierto o fiesta." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he mentido diciendo que tenía pareja para rechazar a alguien." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he aceptado salir con alguien solo por aburrimiento." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he despertado sin saber qué hora ni qué día era." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he buscado mi propio nombre en Google." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he hecho una compra impulsiva de madrugada." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he tenido una discusión en plena fiesta." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he besado al ex de un conocido." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he guardado el contacto de alguien con un nombre falso." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he sentido mariposas en el estómago por alguien de esta mesa." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he fingido que me quedé sin batería." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he ganado una apuesta importante." },
-        { c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he hecho trampa en un juego de mesa o cartas." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he tenido una resaca de dos días." },
-        { c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca me he tomado una selfie llorando." },
-        { c: "💘 AMOR Y EXS", t: "Yo nunca nunca he querido volver el tiempo atrás por una decisión amorosa." },
-        { c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he brindado por una noche épica como esta." }
+        { l: "picante", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he revisado el celular de mi pareja sin permiso." },
+        { l: "previas", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he fingido estar enfermo para no ir a estudiar o trabajar." },
+        { l: "extremo", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he besado a dos personas distintas en la misma noche." },
+        { l: "previas", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he vuelto con un ex después de jurar que jamás lo haría." },
+        { l: "picante", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he quedado dormido en una fiesta por tomar demasiado." },
+        { l: "extremo", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he enviado un mensaje o foto comprometedora a la persona equivocada." },
+        { l: "previas", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he stalkeado a alguien usando una cuenta falsa." },
+        { l: "previas", c: "💘 AMOR Y EXS", t: "Yo nunca nunca me he enamorado de un amigo o amiga cercana." },
+        { l: "picante", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he dicho 'te amo' sin sentirlo realmente." },
+        { l: "previas", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he entrado sin invitación a una fiesta." },
+        { l: "picante", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he robado un vaso o copa de un bar o discoteca." },
+        { l: "picante", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he escapado de casa para salir de fiesta." },
+        { l: "extremo", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he tenido un sueño subido de tono con alguien de este grupo." },
+        { l: "previas", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he fingido que me gustó una comida para no quedar mal." },
+        { l: "picante", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he llorado en el baño de una fiesta." },
+        { l: "picante", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he mentido sobre con quién estaba saliendo." },
+        { l: "picante", c: "💘 AMOR Y EXS", t: "Yo nunca nunca me he besado con alguien en un cine." },
+        { l: "previas", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he bloqueado a alguien y luego lo desbloqueé a los pocos días." },
+        { l: "previas", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he hecho 'ghosting' después de una buena cita." },
+        { l: "previas", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he recibido 'ghosting' de alguien que me encantaba." },
+        { l: "picante", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he tomado alcohol antes del mediodía." },
+        { l: "picante", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he caído en público por estar tomado." },
+        { l: "previas", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he cantado karaoke a todo pulmón sin saber la letra." },
+        { l: "previas", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he tenido una cita a ciegas." },
+        { l: "previas", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he guardado regalos o cartas de un ex." },
+        { l: "picante", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he arrepentido al día siguiente de algo que hice en una fiesta." },
+        { l: "previas", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he fingido estar hablando por teléfono para evitar saludar a alguien." },
+        { l: "picante", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he tenido un crush con un profesor o jefe." },
+        { l: "extremo", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he mentido en este juego para salvarme de tomar." },
+        { l: "previas", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he metido a una piscina con ropa." },
+        { l: "picante", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he perdido el celular o la billetera en una salida nocturna." },
+        { l: "previas", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he escrito un mensaje largo borracho y lo borré antes de enviarlo." },
+        { l: "picante", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he tenido una pelea por celos." },
+        { l: "picante", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he coqueteado para conseguir tragos gratis." },
+        { l: "picante", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he llegado directo de una fiesta a clases o al trabajo." },
+        { l: "previas", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he fingido que sabía de qué hablaban en una conversación." },
+        { l: "previas", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he tenido un amor platónico imposible." },
+        { l: "previas", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he besado a alguien bajo la lluvia." },
+        { l: "previas", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he quedado sin dinero para regresar a casa después de salir." },
+        { l: "previas", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he probado una bebida que odié pero seguí tomando." },
+        { l: "previas", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he subido una indirecta en redes sociales para alguien específico." },
+        { l: "picante", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he revisado la última hora de conexión de alguien cada 5 minutos." },
+        { l: "extremo", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he tenido una aventura de una sola noche." },
+        { l: "extremo", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he mentido sobre mi pasado íntimo o amoroso." },
+        { l: "previas", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca me he reído en un momento muy serio." },
+        { l: "previas", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he hecho una promesa borracho que nunca cumplí." },
+        { l: "extremo", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he tenido dos 'casi algos' al mismo tiempo." },
+        { l: "picante", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he bailado encima de una silla o mesa." },
+        { l: "extremo", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he enviado una foto íntima o muy atrevida." },
+        { l: "previas", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he dicho 'estoy llegando' cuando recién me estaba bañando." },
+        { l: "previas", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he fingido que no vi un mensaje durante días." },
+        { l: "picante", c: "💘 AMOR Y EXS", t: "Yo nunca nunca me he puesto celoso de un amigo de mi pareja." },
+        { l: "extremo", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he probado algo prohibido por curiosidad." },
+        { l: "picante", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he tenido una cita que duró menos de 20 minutos." },
+        { l: "previas", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca me he quedado encerrado fuera de mi casa." },
+        { l: "previas", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he llorado viendo una película romántica o animada." },
+        { l: "previas", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he hecho un brindis inventado solo para tomar." },
+        { l: "previas", c: "💘 AMOR Y EXS", t: "Yo nunca nunca me he enamorado a primera vista." },
+        { l: "extremo", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he tenido un secreto candente que nadie en esta sala sabe." },
+        { l: "extremo", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he perdonado una infidelidad." },
+        { l: "extremo", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he sido infiel." },
+        { l: "picante", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he usado la ropa de mi pareja o ex." },
+        { l: "extremo", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he tomado más de 5 shots seguidos." },
+        { l: "previas", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he perdido la voz de tanto gritar en un concierto o fiesta." },
+        { l: "picante", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he mentido diciendo que tenía pareja para rechazar a alguien." },
+        { l: "extremo", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he aceptado salir con alguien solo por atracción física." },
+        { l: "extremo", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca me he despertado sin saber dónde estaba ni qué hora era." },
+        { l: "previas", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he buscado mi propio nombre en Google." },
+        { l: "picante", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he ocultado compras o salidas a mi pareja o familia." },
+        { l: "extremo", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he tenido una discusión fuerte en plena fiesta." },
+        { l: "extremo", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he besado al ex de un conocido." },
+        { l: "extremo", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he guardado el contacto de alguien con un nombre falso." },
+        { l: "extremo", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca he sentido ganas de besar a alguien de esta mesa." },
+        { l: "picante", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he fingido que me quedé sin batería para desaparecer." },
+        { l: "previas", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he ganado una apuesta importante." },
+        { l: "picante", c: "🤥 MENTIRAS Y TRAVESURAS", t: "Yo nunca nunca he hecho trampa en un juego de mesa o cartas." },
+        { l: "extremo", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he tenido una resaca de dos días." },
+        { l: "picante", c: "🔥 PICANTE Y SECRETOS", t: "Yo nunca nunca me he tomado una selfie llorando." },
+        { l: "extremo", c: "💘 AMOR Y EXS", t: "Yo nunca nunca he querido repetir una noche loca con alguien del pasado." },
+        { l: "extremo", c: "🍻 FIESTA Y DESCONTROL", t: "Yo nunca nunca he brindado por una noche sin límites como esta." }
       ],
       verdad_reto: [
-        { c: "💬 VERDAD", t: "¿Quién de esta mesa te cae mejor y quién te dio mala primera impresión?" },
-        { c: "⚡ RETO", t: "Haz 15 lagartijas o tómate 2 tragos." },
-        { c: "💬 VERDAD", t: "¿Cuál es tu mayor inseguridad en una relación?" },
-        { c: "⚡ RETO", t: "Deja que el grupo elija tu foto de perfil durante 1 hora." },
-        { c: "💬 VERDAD", t: "¿Qué es lo más loco que has hecho por amor?" },
-        { c: "⚡ RETO", t: "Habla cantando todo lo que digas hasta tu siguiente turno." },
-        { c: "💬 VERDAD", t: "¿Alguna vez te gustó alguien que está presente hoy?" },
-        { c: "⚡ RETO", t: "Envía un audio diciendo 'Te extraño mucho' a quien elija el grupo." },
-        { c: "💬 VERDAD", t: "¿Cuál fue el rumor más falso que inventaron sobre ti?" },
-        { c: "⚡ RETO", t: "Baila como robot durante 20 segundos en el centro." },
-        { c: "💬 VERDAD", t: "¿A quién llamarías primero si te metes en un problema grave?" },
-        { c: "⚡ RETO", t: "Toma un trago con la mano izquierda usando solo dos dedos." },
-        { c: "💬 VERDAD", t: "¿Cuál es tu peor defecto cuando te enojas?" },
-        { c: "⚡ RETO", t: "Imita a un miembro de la mesa hasta que alguien adivine quién es." },
-        { c: "💬 VERDAD", t: "¿Qué es lo más caro que has roto o perdido?" },
-        { c: "⚡ RETO", t: "Muestra tu historial de búsquedas recientes en Instagram o TikTok." },
-        { c: "💬 VERDAD", t: "¿Has mentido hoy antes de venir aquí?" },
-        { c: "⚡ RETO", t: "Haz una declaración de amor dramática a tu vaso y bébelo." },
-        { c: "💬 VERDAD", t: "¿Cuál fue tu mayor vergüenza frente a alguien que te gustaba?" },
-        { c: "⚡ RETO", t: "Permite que alguien te peine como quiera." },
-        { c: "💬 VERDAD", t: "¿Qué harías si ganaras la lotería mañana?" },
-        { c: "⚡ RETO", t: "Di el abecedario al revés; si fallas, tomas 2 tragos." },
-        { c: "💬 VERDAD", t: "¿Cuál es la excusa más tonta que inventaste para cancelar un plan?" },
-        { c: "⚡ RETO", t: "Mantente en plancha (plank) durante 25 segundos." },
-        { c: "💬 VERDAD", t: "¿Qué cualidad valoras más en un amigo?" },
-        { c: "⚡ RETO", t: "Publica un estado que diga '¿Alguien despierto para hablar?' y déjalo 10 minutos." },
-        { c: "💬 VERDAD", t: "¿Cuál es tu mayor miedo respecto al futuro?" },
-        { c: "⚡ RETO", t: "Intercambia zapatos con la persona a tu izquierda por 2 rondas." },
-        { c: "💬 VERDAD", t: "¿Alguna vez te arrepentiste de haber terminado con alguien?" },
-        { c: "⚡ RETO", t: "Cuenta un chiste malo; si nadie se ríe, tomas." },
-        { c: "💬 VERDAD", t: "¿Qué canción escuchas cuando estás triste?" },
-        { c: "⚡ RETO", t: "Haz 10 saltos de tijera gritando el nombre de tu bebida favorita." },
-        { c: "💬 VERDAD", t: "¿Cuál ha sido el mejor día de tu vida hasta ahora?" },
-        { c: "⚡ RETO", t: "Deja que el jugador de tu derecha escriba una palabra en tu mano." },
-        { c: "💬 VERDAD", t: "¿Qué es algo que todos aman pero tú detestas?" },
-        { c: "⚡ RETO", t: "Actúa como comentarista de fútbol narrando lo que pasa en la mesa." },
-        { c: "💬 VERDAD", t: "¿Cuál fue tu apodo más vergonzoso de niño?" },
-        { c: "⚡ RETO", t: "Toma un trago sin doblar los codos." },
-        { c: "💬 VERDAD", t: "¿Qué talento oculto tienes que casi nadie conoce?" },
-        { c: "⚡ RETO", t: "Haz tu mejor cara de foto de DNI y manténla 15 segundos." },
-        { c: "💬 VERDAD", t: "¿Cuál es tu placer culposo musical?" },
-        { c: "⚡ RETO", t: "Dale un cumplido exagerado a cada persona de la mesa." },
-        { c: "💬 VERDAD", t: "¿Qué cambiarías de tu personalidad si pudieras?" },
-        { c: "⚡ RETO", t: "No puedes reírte ni sonreír durante toda la siguiente ronda." },
-        { c: "💬 VERDAD", t: "¿Has tenido alguna experiencia paranormal o inexplicable?" },
-        { c: "⚡ RETO", t: "Camina en línea recta con los ojos cerrados de ida y vuelta." },
-        { c: "💬 VERDAD", t: "¿Cuál es la comida más rara que has probado?" },
-        { c: "⚡ RETO", t: "Canta el coro de tu canción favorita con voz de ópera." },
-        { c: "💬 VERDAD", t: "¿Quién de aquí sobreviviría menos en una isla desierta?" },
-        { c: "⚡ RETO", t: "Choca los cinco con todos mientras dices 'Soy leyenda'." },
-        { c: "💬 VERDAD", t: "¿Cuál fue tu primera impresión de la persona a tu derecha?" },
-        { c: "⚡ RETO", t: "Haz una pose de superhéroe cada vez que alguien diga tu nombre." },
-        { c: "💬 VERDAD", t: "¿Qué serie o película has visto más de 3 veces?" },
-        { c: "⚡ RETO", t: "Muestra la última foto de tu galería sin hacer trampa." },
-        { c: "💬 VERDAD", t: "¿Cuál es el hábito más raro que tienes cuando estás solo?" },
-        { c: "⚡ RETO", t: "Habla en tercera persona hasta que vuelva tu turno." },
-        { c: "💬 VERDAD", t: "¿A qué edad diste tu primer beso y cómo fue?" },
-        { c: "⚡ RETO", t: "Equilibra un objeto ligero en tu cabeza durante 20 segundos." },
-        { c: "💬 VERDAD", t: "¿Qué es lo más impulsivo que has hecho?" },
-        { c: "⚡ RETO", t: "Haz 5 giros sobre ti mismo y luego brinda con alguien." },
-        { c: "💬 VERDAD", t: "¿Cuál es tu bebida favorita para una noche de fiesta?" },
-        { c: "⚡ RETO", t: "Inventa un rap de 4 versos sobre la persona de enfrente." },
-        { c: "💬 VERDAD", t: "¿Qué consejo le darías a tu yo de hace 5 años?" },
-        { c: "⚡ RETO", t: "Toma 2 tragos con los ojos cerrados." },
-        { c: "💬 VERDAD", t: "¿Alguna vez ganaste un premio o competencia?" },
-        { c: "⚡ RETO", t: "Haz sonidos de animal cada vez que termines una frase." },
-        { c: "💬 VERDAD", t: "¿Qué es lo que más te hace reír sin control?" },
-        { c: "⚡ RETO", t: "Siéntate en el suelo hasta que termine la ronda." },
-        { c: "💬 VERDAD", t: "¿Cuál fue tu peor corte de cabello?" },
-        { c: "⚡ RETO", t: "Brinda con el vaso de la persona a tu izquierda." },
-        { c: "💬 VERDAD", t: "¿Qué país o ciudad sueñas con visitar?" },
-        { c: "⚡ RETO", t: "Di un trabalenguas rápido; si te trabas, tomas." },
-        { c: "💬 VERDAD", t: "¿Cuál es tu mayor logro este año?" },
-        { c: "⚡ RETO", t: "Haz una reverencia cada vez que alguien tome." },
-        { c: "💬 VERDAD", t: "¿Qué prefieres: fiesta en casa o discoteca?" },
-        { c: "⚡ RETO", t: "Sostén el vaso de otro jugador como su mesero personal por 1 ronda." },
-        { c: "💬 VERDAD", t: "¿Has tenido algún sueño premonitorio?" },
-        { c: "⚡ RETO", t: "Aplaude cada vez que alguien diga una palabra con 'A'." },
-        { c: "💬 VERDAD", t: "¿Cuál es tu recuerdo favorito con amigos?" },
-        { c: "⚡ RETO", t: "Haz 10 abdominales o toma 2 tragos." },
-        { c: "💬 VERDAD", t: "¿Qué superpoder elegirías y para qué lo usarías?" },
-        { c: "⚡ RETO", t: "Toma un trago cruzando los brazos con alguien." },
-        { c: "💬 VERDAD", t: "¿Cuál es tu mayor manía al dormir?" },
-        { c: "⚡ RETO", t: "Imita el emoji que elija el grupo." },
-        { c: "💬 VERDAD", t: "¿Qué es lo más valiente que has hecho?" },
-        { c: "⚡ RETO", t: "Di 5 marcas de autos en 5 segundos o toma." },
-        { c: "💬 VERDAD", t: "¿Quién de la mesa sería mejor presidente?" },
-        { c: "⚡ RETO", t: "Haz una mueca graciosa y déjate tomar una selfie grupal." },
-        { c: "💬 VERDAD", t: "¿Cuál fue tu materia favorita y la más odiada?" },
-        { c: "⚡ RETO", t: "Toma 1 trago por cada letra de tu primer nombre." },
-        { c: "💬 VERDAD", t: "¿Qué harías si fueras invisible por un día?" },
-        { c: "⚡ RETO", t: "Baila salsa solo durante 15 segundos." },
-        { c: "💬 VERDAD", t: "¿Cuál es tu mayor debilidad gastronómica?" },
-        { c: "⚡ RETO", t: "Pide perdón dramáticamente a la silla en la que estás sentado." },
-        { c: "💬 VERDAD", t: "¿Qué canción no puedes dejar de bailar cuando suena?" },
-        { c: "⚡ RETO", t: "Haz un brindis épico por el cumpleañero o anfitrión." },
-        { c: "💬 VERDAD", t: "¿Cuál es tu meta principal para los próximos 6 meses?" },
-        { c: "⚡ RETO", t: "Choca el puño con todos y toma 1 trago." },
-        { c: "💬 VERDAD", t: "¿Qué es lo mejor de esta noche?" },
-        { c: "⚡ RETO", t: "¡Carta 100! Todos brindan y toman juntos." }
+        { l: "picante", c: "💬 VERDAD", t: "¿Quién de esta mesa te cae mejor y quién te dio mala primera impresión?" },
+        { l: "previas", c: "⚡ RETO", t: "Haz 15 lagartijas o tómate 2 tragos." },
+        { l: "picante", c: "💬 VERDAD", t: "¿Cuál es tu mayor inseguridad en una relación?" },
+        { l: "picante", c: "⚡ RETO", t: "Deja que el grupo elija tu foto de perfil durante 1 hora." },
+        { l: "picante", c: "💬 VERDAD", t: "¿Qué es lo más loco que has hecho por amor?" },
+        { l: "previas", c: "⚡ RETO", t: "Habla cantando todo lo que digas hasta tu siguiente turno." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Alguna vez te gustó o te atrae alguien que está presente hoy?" },
+        { l: "extremo", c: "⚡ RETO", t: "Envía un audio diciendo 'Te extraño mucho' a quien elija el grupo." },
+        { l: "picante", c: "💬 VERDAD", t: "¿Cuál fue el rumor más falso que inventaron sobre ti?" },
+        { l: "previas", c: "⚡ RETO", t: "Baila como robot durante 20 segundos en el centro." },
+        { l: "previas", c: "💬 VERDAD", t: "¿A quién llamarías primero si te metes en un problema grave?" },
+        { l: "previas", c: "⚡ RETO", t: "Toma un trago con la mano izquierda usando solo dos dedos." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Cuál es tu peor defecto cuando te enojas?" },
+        { l: "previas", c: "⚡ RETO", t: "Imita a un miembro de la mesa hasta que alguien adivine quién es." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Qué es lo más caro que has roto o perdido?" },
+        { l: "extremo", c: "⚡ RETO", t: "Muestra tu historial de búsquedas recientes en Instagram o TikTok." },
+        { l: "picante", c: "💬 VERDAD", t: "¿Has mentido hoy antes de venir aquí?" },
+        { l: "previas", c: "⚡ RETO", t: "Haz una declaración de amor dramática a tu vaso y bébelo." },
+        { l: "picante", c: "💬 VERDAD", t: "¿Cuál fue tu mayor vergüenza frente a alguien que te gustaba?" },
+        { l: "previas", c: "⚡ RETO", t: "Permite que alguien te peine como quiera." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Qué harías si ganaras la lotería mañana?" },
+        { l: "previas", c: "⚡ RETO", t: "Di el abecedario al revés; si fallas, tomas 2 tragos." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Cuál es la excusa más tonta que inventaste para cancelar un plan?" },
+        { l: "previas", c: "⚡ RETO", t: "Mantente en plancha (plank) durante 25 segundos." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Qué cualidad valoras más en un amigo?" },
+        { l: "extremo", c: "⚡ RETO", t: "Publica un estado que diga '¿Alguien despierto para hablar?' y déjalo 10 minutos." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Cuál es tu mayor miedo respecto al futuro?" },
+        { l: "picante", c: "⚡ RETO", t: "Intercambia zapatos con la persona a tu izquierda por 2 rondas." },
+        { l: "picante", c: "💬 VERDAD", t: "¿Alguna vez te arrepentiste de haber terminado con alguien?" },
+        { l: "previas", c: "⚡ RETO", t: "Cuenta un chiste malo; si nadie se ríe, tomas." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Qué canción escuchas cuando estás triste?" },
+        { l: "previas", c: "⚡ RETO", t: "Haz 10 saltos de tijera gritando el nombre de tu bebida favorita." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Cuál ha sido el mejor día de tu vida hasta ahora?" },
+        { l: "previas", c: "⚡ RETO", t: "Deja que el jugador de tu derecha escriba una palabra en tu mano." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Qué es algo que todos aman pero tú detestas?" },
+        { l: "previas", c: "⚡ RETO", t: "Actúa como comentarista de fútbol narrando lo que pasa en la mesa." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Cuál fue tu apodo más vergonzoso de niño?" },
+        { l: "previas", c: "⚡ RETO", t: "Toma un trago sin doblar los codos." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Qué talento oculto tienes que casi nadie conoce?" },
+        { l: "previas", c: "⚡ RETO", t: "Haz tu mejor cara de foto de DNI y manténla 15 segundos." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Cuál es tu placer culposo musical?" },
+        { l: "picante", c: "⚡ RETO", t: "Dale un cumplido bien coqueto a cada persona de la mesa." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Qué cambiarías de tu personalidad si pudieras?" },
+        { l: "previas", c: "⚡ RETO", t: "No puedes reírte ni sonreír durante toda la siguiente ronda." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Has tenido alguna experiencia paranormal o inexplicable?" },
+        { l: "previas", c: "⚡ RETO", t: "Camina en línea recta con los ojos cerrados de ida y vuelta." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Cuál es la comida más rara que has probado?" },
+        { l: "previas", c: "⚡ RETO", t: "Canta el coro de tu canción favorita con voz de ópera." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Quién de aquí sobreviviría menos en una isla desierta?" },
+        { l: "previas", c: "⚡ RETO", t: "Choca los cinco con todos mientras dices 'Soy leyenda'." },
+        { l: "picante", c: "💬 VERDAD", t: "¿Cuál fue tu primera impresión de la persona a tu derecha?" },
+        { l: "picante", c: "⚡ RETO", t: "Baila pegado 10 segundos con la persona a tu izquierda o toma 2 tragos." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Qué serie o película has visto más de 3 veces?" },
+        { l: "extremo", c: "⚡ RETO", t: "Muestra la última foto de tu galería sin hacer trampa." },
+        { l: "picante", c: "💬 VERDAD", t: "¿Cuál es el hábito más raro que tienes cuando estás solo?" },
+        { l: "previas", c: "⚡ RETO", t: "Habla en tercera persona hasta que vuelva tu turno." },
+        { l: "picante", c: "💬 VERDAD", t: "¿A qué edad diste tu primer beso y cómo fue?" },
+        { l: "extremo", c: "⚡ RETO", t: "Dale un beso en el cuello de 4 segundos a quien elija la mesa o toma 2 shots." },
+        { l: "picante", c: "💬 VERDAD", t: "¿Qué es lo más impulsivo que has hecho?" },
+        { l: "picante", c: "⚡ RETO", t: "Susurra algo atrevido al oído de la persona de enfrente." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Cuál es tu bebida favorita para una noche de fiesta?" },
+        { l: "picante", c: "⚡ RETO", t: "Inventa un rap de 4 versos coqueteando con la persona de enfrente." },
+        { l: "previas", c: "💬 VERDAD", t: "¿Qué consejo le darías a tu yo de hace 5 años?" },
+        { l: "picante", c: "⚡ RETO", t: "Toma 2 tragos con los ojos cerrados." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Con quién de esta mesa te darías un pico ahora mismo?" },
+        { l: "extremo", c: "⚡ RETO", t: "Date un pico con la persona que elija el grupo o tómate 2 shots." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Cuál es tu fantasía más atrevida que aún no cumples?" },
+        { l: "extremo", c: "⚡ RETO", t: "Quítate una prenda de vestir hasta que termine la ronda." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Qué es lo más candente que has hecho en una fiesta?" },
+        { l: "extremo", c: "⚡ RETO", t: "Besa la mejilla bien cerca de los labios de la persona a tu derecha." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Alguna vez tuviste algo secreto con un amigo o amiga de tu grupo?" },
+        { l: "extremo", c: "⚡ RETO", t: "Siéntate en las piernas de alguien de la mesa por 1 ronda completa." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Cuál ha sido tu mejor beso hasta hoy y con quién?" },
+        { l: "extremo", c: "⚡ RETO", t: "Haz un baile sensual de 15 segundos para toda la mesa." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Qué parte del cuerpo te vuelve loco/a en otra persona?" },
+        { l: "extremo", c: "⚡ RETO", t: "Deja que alguien de la mesa revise tus mensajes archivados." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Has tenido intimidad en un lugar público o prohibido?" },
+        { l: "extremo", c: "⚡ RETO", t: "Dale un masaje sensual en el cuello durante 15 segundos a quien elijas." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Quién de aquí tiene más cara de ser peligroso en la cama?" },
+        { l: "extremo", c: "⚡ RETO", t: "Toma un shot directo de la mano de otro jugador sin usar las tuyas." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Alguna vez enviaste fotos íntimas y te arrepentiste?" },
+        { l: "extremo", c: "⚡ RETO", t: "Toma un trago cruzando los brazos con la persona que te parezca más atractiva aquí." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿A quién de esta mesa le darías una noche inolvidable?" },
+        { l: "extremo", c: "⚡ RETO", t: "Mira a los ojos a quien elija el grupo y dile qué le harías si estuvieran solos." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Qué es lo más loco que hiciste bajo los efectos del alcohol?" },
+        { l: "picante", c: "⚡ RETO", t: "Di 5 cosas sexys en 5 segundos o toma 2 tragos." },
+        { l: "picante", c: "💬 VERDAD", t: "¿Quién de la mesa crees que tiene más pretendientes ocultos?" },
+        { l: "picante", c: "⚡ RETO", t: "Muerde suavemente el labio mientras miras a alguien de la mesa." },
+        { l: "picante", c: "💬 VERDAD", t: "¿Cuál fue tu cita más intensa o apasionada?" },
+        { l: "picante", c: "⚡ RETO", t: "Toma 1 trago por cada persona que te parezca atractiva en esta mesa." },
+        { l: "picante", c: "💬 VERDAD", t: "¿Qué es lo que más te prende en una conversación por chat?" },
+        { l: "picante", c: "⚡ RETO", t: "Baila salsa pegado durante 15 segundos con alguien de la mesa." },
+        { l: "picante", c: "💬 VERDAD", t: "¿Alguna vez te besaste con alguien el mismo día que lo conociste?" },
+        { l: "extremo", c: "⚡ RETO", t: "Intercambia una prenda con alguien del sexo opuesto o toma 2 shots." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Qué secreto picante nunca le has contado ni a tu mejor amigo/a?" },
+        { l: "picante", c: "⚡ RETO", t: "Haz un brindis súper atrevido mirando fijamente a alguien." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Con cuántas personas te has besado en este último año?" },
+        { l: "extremo", c: "⚡ RETO", t: "Dale un beso en el cuello a quien esté a tu derecha o haz fondo." },
+        { l: "extremo", c: "💬 VERDAD", t: "¿Qué es lo más extremo que aceptarías hacer esta noche?" },
+        { l: "extremo", c: "⚡ RETO", t: "¡Carta 100 Sin Filtro! Todos brindan y toman juntos." }
       ],
       todos_uno: [
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 2 tragos y elige a alguien para que lo acompañe." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "Todos toman 1 trago EXCEPTO el número elegido." },
-        { c: "👑 REGLAS Y CASTIGOS", t: "El elegido inventa una regla nueva que dura 3 rondas." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido debe decir 3 virtudes de la persona a su derecha o tomar." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido reparte 4 tragos como quiera entre los demás." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "Todos aplauden al elegido; el último en aplaudir toma 2 tragos." },
-        { c: "👑 REGLAS Y CASTIGOS", t: "El elegido hace una pregunta; quien no sepa responder toma." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido y la persona a su izquierda hacen piedra, papel o tijera; el que pierda toma." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma un shot sin hacer gestos; si hace cara fea, repite." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "Todos cuentan hasta 10 por turnos; el elegido empieza y quien se equivoque toma." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido elige una categoría (ej. frutas); en ronda dicen una sin repetir. Quien falle toma." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido queda inmóvil como estatua por 30 segundos; si se mueve toma." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos toman si tienen algo de color negro puesto; el elegido toma doble." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido manda a hacer 10 sentadillas a otro jugador." },
-        { c: "🎯 AZAR Y GRUPAL", t: "El elegido dice 'Yo nunca...' y quienes lo hayan hecho toman." },
-        { c: "👑 REGLAS Y CASTIGOS", t: "El elegido intercambia su vaso con el de otro jugador." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos hacen silencio; el elegido cuenta un dato curioso y luego todos brindan." },
-        { c: "👑 REGLAS Y CASTIGOS", t: "El elegido escoge a su 'gemelo de bebida': cuando uno tome, el otro también por 2 rondas." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 1 trago por cada letra de su apellido." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "Todos señalan al cielo; el último en levantar la mano toma junto con el elegido." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido dice una palabra; en ronda deben rimar con ella. Quien falle toma." },
-        { c: "🎯 AZAR Y GRUPAL", t: "El elegido elige una canción y todos cantan el coro." },
-        { c: "👑 REGLAS Y CASTIGOS", t: "El elegido tiene inmunidad para salvarse del próximo castigo." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos los que usen lentes toman; si el elegido usa lentes, reparte 3 tragos." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido hace un brindis en otro idioma (inventado o real)." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido reta a alguien a un duelo de miradas; el que parpadee primero toma." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "Todos toman 1 trago con la mano no dominante." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido nombra 5 países en 7 segundos; si no llega, toma 2 tragos." },
-        { c: "👑 REGLAS Y CASTIGOS", t: "El elegido elige quién será el DJ de las próximas 2 canciones." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "Todos tocan la mesa; el último en tocarla toma con el elegido." },
-        { c: "🎯 AZAR Y GRUPAL", t: "El elegido confiesa su mayor antojo de comida ahora mismo." },
-        { c: "👑 REGLAS Y CASTIGOS", t: "El elegido reparte 2 tragos a los que estén usando el celular." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "Todos brindan por el elegido mientras él toma 2 tragos." },
-        { c: "🎯 AZAR Y GRUPAL", t: "El elegido propone una votación rápida; la minoría toma." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido imita el sonido de un motor y pasa el turno." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos los que tengan batería menor al 50% toman 1 trago." },
-        { c: "👑 REGLAS Y CASTIGOS", t: "El elegido escoge a alguien para que cuente un chiste." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 3 tragos si llegó tarde hoy." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "Todos dicen '¡Salud BORAXO!' y toman 1 trago." },
-        { c: "🎯 AZAR Y GRUPAL", t: "El elegido elige a 2 personas para que se den un abrazo." },
-        { c: "🎯 AZAR Y GRUPAL", t: "El elegido dice un número del 1 al 5; los demás muestran dedos y quienes coincidan toman." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos toman si alguna vez viajaron en avión; el elegido reparte 2 tragos." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido hace 5 flexiones o toma 2 tragos." },
-        { c: "👑 REGLAS Y CASTIGOS", t: "El elegido elige una palabra prohibida para la siguiente ronda." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos los que tengan hermanos toman 1 trago." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 1 trago si tiene más de 3 alarmas en su celular." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido nombra 4 películas en 6 segundos o toma." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos toman 1 trago si tienen mascotas." },
-        { c: "👑 REGLAS Y CASTIGOS", t: "El elegido elige a alguien para intercambiar de asiento." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido hace una mueca y todos deben imitarla." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos toman si hoy tomaron café." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido reparte 3 tragos entre los que estén sentados a su izquierda." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 2 tragos si tiene fotos de comida en su celular." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "Todos hacen un choque de vasos al centro." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido dice una verdad y una mentira; el grupo adivina cuál es cuál." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos los que nacieron entre enero y junio toman 1 trago." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos los que nacieron entre julio y diciembre toman 1 trago." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido escoge a alguien para que tome un shot." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 1 trago si alguna vez rompió la pantalla de su celular." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos dicen un cumplido al elegido y luego él toma 1 trago." },
-        { c: "👑 REGLAS Y CASTIGOS", t: "El elegido manda a tomar 2 tragos al jugador más callado." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 2 tragos si tiene más de 1000 fotos en su galería." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos los que usen zapatillas blancas toman 1 trago." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido elige una pose y todos se quedan así 10 segundos." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido nombra 5 colores en inglés en 5 segundos o toma." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos toman 1 trago si alguna vez se durmieron en clase." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido reparte 5 tragos libremente." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 1 trago por cada año que lleva conociendo al anfitrión." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos los que estén solteros toman 2 tragos." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos los que tengan pareja toman 2 tragos." },
-        { c: "👑 REGLAS Y CASTIGOS", t: "El elegido hace una pregunta incómoda a quien quiera." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 2 tragos si alguna vez perdió sus llaves." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "Todos levantan su vaso y dicen un deseo para este año." },
-        { c: "👑 REGLAS Y CASTIGOS", t: "El elegido escoge al próximo jugador que sacará carta." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 1 trago si tiene tatuajes o piercings." },
-        { c: "🎯 AZAR Y GRUPAL", t: "Todos toman 2 tragos si alguna vez cantaron en la ducha hoy." },
-        { c: "⚡ RETOS Y DINÁMICAS", t: "El elegido dirige una ola con los brazos alrededor de la mesa." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 3 tragos si no sabe cocinar arroz." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "Todos chocan vasos con el elegido." },
-        { c: "🍻 TRAGOS Y SHOTS", t: "¡Ronda final! El elegido y toda la mesa hacen fondo." }
+        { l: "previas", c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 2 tragos y elige a alguien para que lo acompañe." },
+        { l: "previas", c: "🍻 TRAGOS Y SHOTS", t: "Todos toman 1 trago EXCEPTO el número elegido." },
+        { l: "previas", c: "👑 REGLAS Y CASTIGOS", t: "El elegido inventa una regla nueva que dura 3 rondas." },
+        { l: "previas", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido debe decir 3 virtudes de la persona a su derecha o tomar." },
+        { l: "picante", c: "🍻 TRAGOS Y SHOTS", t: "El elegido reparte 4 tragos como quiera entre los demás." },
+        { l: "previas", c: "⚡ RETOS Y DINÁMICAS", t: "Todos aplauden al elegido; el último en aplaudir toma 2 tragos." },
+        { l: "picante", c: "👑 REGLAS Y CASTIGOS", t: "El elegido hace una pregunta picante; quien no sepa responder toma." },
+        { l: "previas", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido y la persona a su izquierda hacen piedra, papel o tijera; el que pierda toma." },
+        { l: "picante", c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma un shot sin hacer gestos; si hace cara fea, repite." },
+        { l: "previas", c: "⚡ RETOS Y DINÁMICAS", t: "Todos cuentan hasta 10 por turnos; el elegido empieza y quien se equivoque toma." },
+        { l: "previas", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido elige una categoría (ej. frutas); en ronda dicen una sin repetir. Quien falle toma." },
+        { l: "previas", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido queda inmóvil como estatua por 30 segundos; si se mueve toma." },
+        { l: "previas", c: "🎯 AZAR Y GRUPAL", t: "Todos toman si tienen algo de color negro puesto; el elegido toma doble." },
+        { l: "previas", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido manda a hacer 10 sentadillas a otro jugador." },
+        { l: "picante", c: "🎯 AZAR Y GRUPAL", t: "El elegido dice 'Yo nunca...' bien atrevido y quienes lo hayan hecho toman." },
+        { l: "picante", c: "👑 REGLAS Y CASTIGOS", t: "El elegido intercambia su vaso con el de otro jugador." },
+        { l: "previas", c: "🎯 AZAR Y GRUPAL", t: "Todos hacen silencio; el elegido cuenta un dato curioso y luego todos brindan." },
+        { l: "picante", c: "👑 REGLAS Y CASTIGOS", t: "El elegido escoge a su 'gemelo de bebida': cuando uno tome, el otro también por 2 rondas." },
+        { l: "previas", c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 1 trago por cada letra de su apellido." },
+        { l: "previas", c: "⚡ RETOS Y DINÁMICAS", t: "Todos señalan al cielo; el último en levantar la mano toma junto con el elegido." },
+        { l: "previas", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido dice una palabra; en ronda deben rimar con ella. Quien falle toma." },
+        { l: "previas", c: "🎯 AZAR Y GRUPAL", t: "El elegido elige una canción y todos cantan el coro." },
+        { l: "previas", c: "👑 REGLAS Y CASTIGOS", t: "El elegido tiene inmunidad para salvarse del próximo castigo." },
+        { l: "previas", c: "🎯 AZAR Y GRUPAL", t: "Todos los que usen lentes toman; si el elegido usa lentes, reparte 3 tragos." },
+        { l: "previas", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido hace un brindis en otro idioma (inventado o real)." },
+        { l: "picante", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido reta a alguien a un duelo de miradas coquetas; el que parpadee primero toma." },
+        { l: "previas", c: "🍻 TRAGOS Y SHOTS", t: "Todos toman 1 trago con la mano no dominante." },
+        { l: "previas", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido nombra 5 países en 7 segundos; si no llega, toma 2 tragos." },
+        { l: "previas", c: "👑 REGLAS Y CASTIGOS", t: "El elegido elige quién será el DJ de las próximas 2 canciones." },
+        { l: "previas", c: "⚡ RETOS Y DINÁMICAS", t: "Todos tocan la mesa; el último en tocarla toma con el elegido." },
+        { l: "previas", c: "🎯 AZAR Y GRUPAL", t: "El elegido confiesa su mayor antojo de comida ahora mismo." },
+        { l: "picante", c: "👑 REGLAS Y CASTIGOS", t: "El elegido reparte 2 tragos a los que estén usando el celular." },
+        { l: "picante", c: "🍻 TRAGOS Y SHOTS", t: "Todos brindan por el elegido mientras él toma 2 tragos." },
+        { l: "picante", c: "🎯 AZAR Y GRUPAL", t: "El elegido propone una votación rápida; la minoría toma." },
+        { l: "previas", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido imita el sonido de un motor y pasa el turno." },
+        { l: "previas", c: "🎯 AZAR Y GRUPAL", t: "Todos los que tengan batería menor al 50% toman 1 trago." },
+        { l: "previas", c: "👑 REGLAS Y CASTIGOS", t: "El elegido escoge a alguien para que cuente un chiste." },
+        { l: "picante", c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 3 tragos si llegó tarde hoy." },
+        { l: "previas", c: "🍻 TRAGOS Y SHOTS", t: "Todos dicen '¡Salud BORAXO!' y toman 1 trago." },
+        { l: "picante", c: "🎯 AZAR Y GRUPAL", t: "El elegido elige a 2 personas para que se den un abrazo bien apretado." },
+        { l: "picante", c: "🎯 AZAR Y GRUPAL", t: "El elegido dice un número del 1 al 5; los demás muestran dedos y quienes coincidan toman." },
+        { l: "previas", c: "🎯 AZAR Y GRUPAL", t: "Todos toman si alguna vez viajaron en avión; el elegido reparte 2 tragos." },
+        { l: "picante", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido hace 5 flexiones o toma 2 tragos." },
+        { l: "picante", c: "👑 REGLAS Y CASTIGOS", t: "El elegido elige una palabra prohibida para la siguiente ronda." },
+        { l: "previas", c: "🎯 AZAR Y GRUPAL", t: "Todos los que tengan hermanos toman 1 trago." },
+        { l: "picante", c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 1 trago si tiene más de 3 alarmas en su celular." },
+        { l: "picante", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido nombra 4 películas en 6 segundos o toma." },
+        { l: "previas", c: "🎯 AZAR Y GRUPAL", t: "Todos toman 1 trago si tienen mascotas." },
+        { l: "picante", c: "👑 REGLAS Y CASTIGOS", t: "El elegido elige a alguien para intercambiar de asiento y quedar pegados." },
+        { l: "picante", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido hace una mueca sexy y todos deben imitarla." },
+        { l: "extremo", c: "🎯 AZAR Y GRUPAL", t: "El elegido escoge a dos jugadores para que se den un pico o tomen 2 shots." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "El elegido reparte 4 shots entre los que le parezcan más atractivos de la mesa." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 2 shots si alguna vez tuvo un 'casi algo' secreto." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "Todos hacen un choque de vasos al centro y toman sin parar 4 segundos." },
+        { l: "extremo", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido le da un beso en el cuello a quien él decida o toma 2 shots." },
+        { l: "extremo", c: "🎯 AZAR Y GRUPAL", t: "Todos los que hayan besado a alguien este mes toman 2 tragos." },
+        { l: "extremo", c: "🎯 AZAR Y GRUPAL", t: "Todos los que hayan enviado fotos atrevidas alguna vez toman 2 tragos." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "El elegido escoge a alguien para tomarse un shot cruzando brazos." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 2 tragos si ha revisado el celular de alguien a escondidas." },
+        { l: "extremo", c: "🎯 AZAR Y GRUPAL", t: "Todos dicen qué es lo más atractivo del elegido y luego brindan con shot." },
+        { l: "extremo", c: "👑 REGLAS Y CASTIGOS", t: "El elegido manda a quitarse una prenda o tomar 2 shots al jugador más callado." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 2 shots si tiene fotos comprometedoras en su galería." },
+        { l: "extremo", c: "🎯 AZAR Y GRUPAL", t: "Todos los que estén dispuestos a un reto sin filtro hoy toman 2 tragos." },
+        { l: "extremo", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido baila sensual 10 segundos con quien él elija de la mesa." },
+        { l: "extremo", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido susurra una confesión hot al oído de la persona a su derecha." },
+        { l: "extremo", c: "🎯 AZAR Y GRUPAL", t: "Todos toman 2 tragos si alguna vez se escaparon con alguien de una fiesta." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "El elegido reparte 5 tragos libremente por toda la mesa." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 2 shots y elige quién será su pareja de brindis toda la noche." },
+        { l: "extremo", c: "🎯 AZAR Y GRUPAL", t: "Todos los que estén solteros toman 2 tragos y eligen a su crush de la mesa." },
+        { l: "extremo", c: "🎯 AZAR Y GRUPAL", t: "Todos los que tengan pareja toman 2 tragos por los celos." },
+        { l: "extremo", c: "👑 REGLAS Y CASTIGOS", t: "El elegido hace una pregunta sin censura a quien quiera; si no responde, 2 shots." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 2 shots si alguna vez volvió con su ex de madrugada." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "Todos levantan su vaso y confiesan qué es lo más loco que harían hoy." },
+        { l: "extremo", c: "👑 REGLAS Y CASTIGOS", t: "El elegido ordena un beso en la mejilla cerca de los labios entre dos jugadores." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 2 shots si alguna vez fingió estar sobrio." },
+        { l: "extremo", c: "🎯 AZAR Y GRUPAL", t: "Todos toman 2 tragos si alguna vez tuvieron una cita secreta." },
+        { l: "extremo", c: "⚡ RETOS Y DINÁMICAS", t: "El elegido elige a alguien para darse un pico o tomar 2 shots." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "El elegido toma 3 tragos si alguna vez borró chats para ocultar algo." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "Todos chocan vasos con el elegido y toman 2 tragos seguidos." },
+        { l: "extremo", c: "🍻 TRAGOS Y SHOTS", t: "¡Ronda final sin filtro! El elegido y toda la mesa hacen fondo." }
       ]
     };
 
+    function filterCardsByLevel(cards, levelId) {
+      if (!levelId || levelId === "yo_elijo") return [...cards];
+      const matched = cards.filter(card => card.l === levelId);
+      return matched.length > 0 ? matched : [...cards];
+    }
+
     // =========================================================================
-    // 11. SUBMENÚ DE CATEGORÍAS Y LÓGICA DE PARTIDA
+    // 11. SELECTOR DE NIVEL, SUBMENÚ DE CATEGORÍAS Y LÓGICA DE PARTIDA
     // =========================================================================
     function launchGame(gameId) {
       if (!hasGameAccess(gameId)) {
         openUnlockModal(gameId);
         return;
       }
+      openLevelSelector(gameId);
+    }
+
+    function openLevelSelector(gameId) {
+      Sound.tap();
+      const meta = GAMES_CATALOG.find(g => g.id === gameId);
+      if (!meta) return;
+      state.pendingGameId = gameId;
+
+      document.getElementById("level-game-icon").textContent = meta.icon;
+      document.getElementById("level-game-title").textContent = meta.name;
+
+      const allCards = DECKS[gameId] || [];
+      const grid = document.getElementById("level-cards-grid");
+
+      grid.innerHTML = LEVELS_CATALOG.map(lvl => {
+        const count = filterCardsByLevel(allCards, lvl.id).length;
+        const isCurrent = state.selectedLevel === lvl.id;
+        return `
+          <div class="level-card ${lvl.cardClass}" onclick="selectIntensityLevel('${lvl.id}')"
+               style="${isCurrent ? "box-shadow:0 0 0 2px #fff, 0 12px 28px rgba(0,0,0,0.6);" : ""}">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                <span style="font-size:34px;line-height:1;">${lvl.icon}</span>
+                <span class="level-badge-tag" style="${lvl.badgeStyle}">${lvl.badgeText}</span>
+              </div>
+              <h3 style="margin:0 0 6px;font-size:20px;font-weight:900;color:#fff;">
+                ${lvl.name}
+              </h3>
+              <p style="margin:0;font-size:12.5px;color:#cbd5e1;line-height:1.45;">
+                ${lvl.desc}
+              </p>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;font-weight:800;color:var(--cyan);">
+              <span>🃏 ${count} cartas en este modo</span>
+              <span>Elegir →</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      showOnlyScreen("screen-level");
+    }
+
+    function selectIntensityLevel(levelId) {
+      Sound.tap();
+      state.selectedLevel = levelId;
+      const gameId = state.pendingGameId;
 
       if (gameId === "verdad_reto") {
         openVRSetupModal();
         return;
       }
 
-      openGameSubmenu(gameId);
+      openGameSubmenu(gameId, false);
     }
 
-    function getUniqueCategoriesForGame(gameId) {
+    function getUniqueCategoriesForGame(gameId, levelId) {
+      const levelCards = filterCardsByLevel(DECKS[gameId] || [], levelId);
       const counts = {};
       const order = [];
-      (DECKS[gameId] || []).forEach(card => {
+      levelCards.forEach(card => {
         if (!counts[card.c]) {
           counts[card.c] = 0;
           order.push(card.c);
@@ -3117,9 +3489,10 @@
     function openGameSubmenu(gameId, preserveSelection = false) {
       Sound.tap();
       const meta = GAMES_CATALOG.find(g => g.id === gameId);
+      const lvlMeta = getLevelMeta(state.selectedLevel);
       state.submenuGameId = gameId;
 
-      const cats = getUniqueCategoriesForGame(gameId);
+      const cats = getUniqueCategoriesForGame(gameId, state.selectedLevel);
       if (!preserveSelection || !state.selectedCategories[gameId]) {
         const map = {};
         cats.forEach(c => { map[c.name] = true; });
@@ -3128,7 +3501,9 @@
 
       document.getElementById("submenu-game-icon").textContent = meta.icon;
       document.getElementById("submenu-game-title").textContent = meta.name;
-      document.getElementById("submenu-game-desc").textContent = meta.desc;
+      document.getElementById("submenu-game-desc").textContent = lvlMeta.desc;
+      document.getElementById("submenu-level-pill").textContent =
+        `${lvlMeta.icon} Nivel: ${lvlMeta.name} (Cambiar)`;
 
       renderSubmenuCategories();
       showOnlyScreen("screen-submenu");
@@ -3136,7 +3511,7 @@
 
     function renderSubmenuCategories() {
       const gameId = state.submenuGameId;
-      const cats = getUniqueCategoriesForGame(gameId);
+      const cats = getUniqueCategoriesForGame(gameId, state.selectedLevel);
       const selMap = state.selectedCategories[gameId] || {};
 
       let activeCardsCount = 0;
@@ -3182,7 +3557,7 @@
     function toggleSubmenuCategory(idx) {
       Sound.tap();
       const gameId = state.submenuGameId;
-      const cats = getUniqueCategoriesForGame(gameId);
+      const cats = getUniqueCategoriesForGame(gameId, state.selectedLevel);
       const catName = cats[idx].name;
       state.selectedCategories[gameId][catName] = !state.selectedCategories[gameId][catName];
       renderSubmenuCategories();
@@ -3191,7 +3566,7 @@
     function selectOnlySubmenuCategory(idx) {
       Sound.tap();
       const gameId = state.submenuGameId;
-      const cats = getUniqueCategoriesForGame(gameId);
+      const cats = getUniqueCategoriesForGame(gameId, state.selectedLevel);
       const map = {};
       cats.forEach((c, i) => { map[c.name] = (i === idx); });
       state.selectedCategories[gameId] = map;
@@ -3201,7 +3576,7 @@
     function setAllSubmenuCategories(flag) {
       Sound.tap();
       const gameId = state.submenuGameId;
-      const cats = getUniqueCategoriesForGame(gameId);
+      const cats = getUniqueCategoriesForGame(gameId, state.selectedLevel);
       const map = {};
       cats.forEach(c => { map[c.name] = flag; });
       state.selectedCategories[gameId] = map;
@@ -3211,7 +3586,8 @@
     function startFilteredStandardGame() {
       const gameId = state.submenuGameId;
       const selMap = state.selectedCategories[gameId] || {};
-      const filtered = DECKS[gameId].filter(card => !!selMap[card.c]);
+      const levelFiltered = filterCardsByLevel(DECKS[gameId] || [], state.selectedLevel);
+      const filtered = levelFiltered.filter(card => !!selMap[card.c]);
 
       if (filtered.length === 0) {
         showToast("⚠️ Selecciona al menos una categoría para jugar.");
@@ -3219,12 +3595,17 @@
       }
 
       const meta = GAMES_CATALOG.find(g => g.id === gameId);
+      const lvlMeta = getLevelMeta(state.selectedLevel);
       state.activeGameId = gameId;
       state.activeDeck = [...filtered].sort(() => Math.random() - 0.5);
       state.cardIndex = 0;
 
+      const lvlBanner = document.getElementById("active-level-banner");
+      lvlBanner.textContent = `${lvlMeta.icon} NIVEL: ${lvlMeta.name.toUpperCase()} — ${lvlMeta.badgeText}`;
+      lvlBanner.style.cssText = lvlMeta.badgeStyle + "margin:10px 0 4px;";
+
       document.getElementById("active-game-title").textContent = meta.icon + " " + meta.name;
-      document.getElementById("active-game-subtitle").textContent = meta.desc;
+      document.getElementById("active-game-subtitle").textContent = lvlMeta.desc;
 
       const activeCats = Object.keys(selMap).filter(k => selMap[k]);
       const strip = document.getElementById("active-filters-strip");
@@ -3257,19 +3638,26 @@
       document.getElementById("card-main-text").textContent = card.t;
 
       const extra = document.getElementById("card-extra-info");
+      let baseNote = "";
       if (state.activeGameId === "todos_uno") {
         if (state.players.length > 0) {
           const randIdx = Math.floor(Math.random() * state.players.length);
-          extra.textContent = `🎯 Número al azar: #${randIdx + 1} → ${state.players[randIdx]}`;
+          baseNote = `🎯 Número al azar: #${randIdx + 1} → ${state.players[randIdx]}`;
         } else {
           const randNum = Math.floor(Math.random() * 10) + 1;
-          extra.textContent = `🎯 Número al azar: #${randNum} (Agrega jugadores en el menú para ver nombres)`;
+          baseNote = `🎯 Número al azar: #${randNum} (Agrega jugadores en el menú para ver nombres)`;
         }
       } else if (state.players.length > 0) {
         const turnPlayer = state.players[state.cardIndex % state.players.length];
-        extra.textContent = `👉 Turno sugerido: ${turnPlayer}`;
+        baseNote = `👉 Turno sugerido: ${turnPlayer}`;
+      }
+
+      if (state.selectedLevel === "previas") {
+        extra.textContent = (baseNote ? baseNote + " • " : "") + "🍻 Previas: +1 shot extra en los castigos";
+      } else if (state.selectedLevel === "extremo") {
+        extra.textContent = (baseNote ? baseNote + " • " : "") + "😈 Vamo' con todo: Sin filtro (Ruleta candente activa)";
       } else {
-        extra.textContent = "";
+        extra.textContent = baseNote;
       }
     }
 
@@ -3288,10 +3676,13 @@
     }
 
     // =========================================================================
-    // 12. LÓGICA DEDICADA VERDAD O RETO
+    // 12. LÓGICA DEDICADA VERDAD O RETO (RESPETANDO EL NIVEL ELEGIDO)
     // =========================================================================
     function openVRSetupModal() {
       Sound.tap();
+      const lvlMeta = getLevelMeta(state.selectedLevel);
+      document.getElementById("vr-setup-level-badge").textContent =
+        `${lvlMeta.icon} NIVEL ${lvlMeta.name.toUpperCase()} • CONFIGURAR PARTIDA`;
       document.getElementById("vr-setup-lives-val").textContent = state.vrInitialLives;
       renderVRSetupPlayers();
       document.getElementById("modal-vr-setup").classList.remove("hidden");
@@ -3350,12 +3741,19 @@
       }));
       state.vrTurnIndex = 0;
 
-      state.vrTruthDeck = DECKS.verdad_reto.filter(x => x.c.includes("VERDAD")).sort(() => Math.random() - 0.5);
-      state.vrDareDeck = DECKS.verdad_reto.filter(x => x.c.includes("RETO")).sort(() => Math.random() - 0.5);
+      const levelFilteredVR = filterCardsByLevel(DECKS.verdad_reto, state.selectedLevel);
+      state.vrTruthDeck = levelFilteredVR.filter(x => x.c.includes("VERDAD")).sort(() => Math.random() - 0.5);
+      state.vrDareDeck = levelFilteredVR.filter(x => x.c.includes("RETO")).sort(() => Math.random() - 0.5);
       state.vrTruthIdx = 0;
       state.vrDareIdx = 0;
 
       const meta = GAMES_CATALOG.find(g => g.id === "verdad_reto");
+      const lvlMeta = getLevelMeta(state.selectedLevel);
+
+      const lvlBanner = document.getElementById("active-level-banner");
+      lvlBanner.textContent = `${lvlMeta.icon} NIVEL: ${lvlMeta.name.toUpperCase()} — ${lvlMeta.badgeText}`;
+      lvlBanner.style.cssText = lvlMeta.badgeStyle + "margin:10px 0 4px;";
+
       document.getElementById("active-game-title").textContent = meta.icon + " " + meta.name;
       document.getElementById("active-game-subtitle").textContent =
         `Cada participante inicia con ${state.vrInitialLives} salvavidas. Pedir VERDAD descuenta 1.`;
@@ -3429,6 +3827,7 @@
 
     function chooseVR(type) {
       const p = state.vrPlayers[state.vrTurnIndex];
+      const levelPenaltyNote = state.selectedLevel === "previas" ? " • 🍻 Si rechaza: +1 shot extra" : "";
 
       if (type === "truth") {
         if (p.lives <= 0) {
@@ -3448,11 +3847,11 @@
 
         if (p.lives === 0) {
           document.getElementById("vr-card-footer").textContent =
-            `⚠️ ¡${p.name} gastó su último salvavidas! En sus próximos turnos solo podrá elegir RETO.`;
+            `⚠️ ¡${p.name} gastó su último salvavidas! En sus próximos turnos solo podrá elegir RETO.${levelPenaltyNote}`;
           showToast(`⚠️ ¡${p.name} se quedó sin salvavidas! Desde ahora solo podrá pedir RETO.`, 4500);
         } else {
           document.getElementById("vr-card-footer").textContent =
-            `🛡️ Salvavidas restantes de ${p.name}: ${p.lives}`;
+            `🛡️ Salvavidas restantes de ${p.name}: ${p.lives}${levelPenaltyNote}`;
         }
       } else {
         Sound.flip();
@@ -3462,9 +3861,9 @@
         document.getElementById("vr-card-category").textContent = `⚡ RETO — ${p.name.toUpperCase()}`;
         document.getElementById("vr-card-text").textContent = card.t;
         document.getElementById("vr-card-footer").textContent =
-          p.lives > 0
+          (p.lives > 0
             ? `🛡️ ${p.name} conserva sus ${p.lives} salvavidas`
-            : `🚫 ${p.name} tiene 0 salvavidas (Modo Solo Retos)`;
+            : `🚫 ${p.name} tiene 0 salvavidas (Modo Solo Retos)`) + levelPenaltyNote;
       }
 
       renderVRChoiceStage();
