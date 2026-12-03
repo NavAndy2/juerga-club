@@ -916,76 +916,6 @@
       color: var(--gold);
       font-weight: 700;
     }
-    
-    .timer-widget {
-      margin-top: 16px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(9, 6, 18, 0.72);
-      border: 1px solid rgba(34, 211, 238, 0.3);
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      max-width: 340px;
-      transition: all 0.2s;
-    }
-
-    .timer-widget.timer-highlight {
-      border-color: rgba(251, 191, 36, 0.65);
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.18);
-    }
-
-    .timer-widget.timer-expired {
-      border-color: var(--red);
-      background: rgba(239, 68, 68, 0.22);
-      animation: timerShake 0.4s ease-in-out 2;
-    }
-
-    @keyframes timerShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-
-    .timer-btns-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-timer-quick {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      background: rgba(34, 211, 238, 0.14);
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-timer-quick.detected {
-      border-color: var(--gold);
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #090612;
-    }
-
-    .timer-countdown-readout {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .timer-expired .timer-countdown-readout {
-      color: #fca5a5;
-      font-size: 17px;
-    }
 
     /* VERDAD O RETO */
     .vr-turn-banner {
@@ -1482,8 +1412,6 @@
           <div id="card-category" class="card-cat">🔥 JUERGA</div>
           <p id="card-main-text" class="card-text">Toca "Siguiente Carta" para comenzar</p>
           <div id="card-extra-info" class="card-sub"></div>
-          <div id="card-extra-info" class="card-sub"></div>
-          <div id="std-timer-widget" class="timer-widget" onclick="event.stopPropagation()"></div>
         </div>
 
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
@@ -1534,8 +1462,6 @@
             <div id="vr-card-category" class="card-cat">💬 VERDAD</div>
             <p id="vr-card-text" class="card-text"></p>
             <div id="vr-card-footer" class="card-sub"></div>
-            <div id="vr-card-footer" class="card-sub"></div>
-            <div id="vr-timer-widget" class="timer-widget" onclick="event.stopPropagation()"></div>
           </div>
           <button class="btn btn-primary" style="padding:14px 28px;font-size:15px;" onclick="nextVRTurn()">
             Siguiente Turno →
@@ -1706,8 +1632,8 @@
     // =========================================================================
     // 1. CONFIGURACIÓN PRINCIPAL
     // =========================================================================
-    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbz7bEksKpRj8IWBZ7e0eJyc2DC0KglMnJh1EjJqa8Se4PoVrwve9tkHVKpqafMdHfzd/exec";
-    const DEFAULT_WSP_NUMBER = "51942858768";
+    const DEFAULT_GAS_URL = "PEGA_AQUI_TU_URL_EXEC_DE_GOOGLE_APPS_SCRIPT";
+    const DEFAULT_WSP_NUMBER = "51948084821";
 
     const SUPERUSERS = {
       "VISION-CORP": {
@@ -1874,27 +1800,8 @@
         tick: () => beep(780, 0.035, "triangle", 0.05),
         flip: () => beep(680, 0.11, "sine", 0.09),
         chime: () => { beep(523, 0.12); setTimeout(() => beep(659, 0.16), 90); setTimeout(() => beep(784, 0.2), 180); },
-        shot: () => beep(220, 0.22, "sawtooth", 0.08),
-        buzzer: () => {
-          if (!enabled) return;
-          try {
-            if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-            const now = ctx.currentTime;
-            [145, 152].forEach(freq => {
-              const osc = ctx.createOscillator();
-              const gain = ctx.createGain();
-              osc.type = "sawtooth";
-              osc.frequency.setValueAtTime(freq, now);
-              gain.gain.setValueAtTime(0.16, now);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
-              osc.connect(gain);
-              gain.connect(ctx.destination);
-              osc.start(now);
-              osc.stop(now + 0.85);
-            });
-          } catch (e) {}
-        }
-      }
+        shot: () => beep(220, 0.22, "sawtooth", 0.08)
+      };
     })();
 
     function showToast(msg, ms = 3800) {
@@ -3153,7 +3060,7 @@
     // 10. LOS 4 MAZOS COMPLETOS (330 CARTAS CLASIFICADAS POR INTENSIDAD: l)
     //     l: "previas" (tranquilas) | "picante" (hot) | "extremo" (Vamo' con todo)
     // =========================================================================
-   const DECKS = {
+    const DECKS = {
       juerga_hot: [
         // --- CARTAS BASE (70) ---
         { l: "extremo", c: "🔥 RETO HOT", t: "Besa el cuello de la persona a tu izquierda durante 5 segundos o toma 2 tragos." },
@@ -3762,7 +3669,7 @@
         { l: "extremo", c: "👑 REGLAS Y CASTIGOS", t: "Castigo grupal sin filtro: todos toman 2 tragos y el elegido elige a alguien para un reto hot." }
       ]
     };
-    
+
     function filterCardsByLevel(cards, levelId) {
       if (!levelId || levelId === "yo_elijo") return [...cards];
       const matched = cards.filter(card => card.l === levelId);
@@ -3991,274 +3898,7 @@
         openGameSubmenu(state.activeGameId, true);
       }
     }
-let cardTimerInterval = null;
 
-    function stopCardTimer() {
-      clearInterval(cardTimerInterval);
-      cardTimerInterval = null;
-    }
-
-    function setupCardTimer(widgetId, cardText) {
-      stopCardTimer();
-      const box = document.getElementById(widgetId);
-      if (!box) return;
-
-      box.classList.remove("timer-expired", "timer-highlight");
-      const match = String(cardText || "").match(/(\d+)\s*segundos?/i);
-      const detectedSec = match ? parseInt(match[1], 10) : null;
-
-      if (detectedSec) box.classList.add("timer-highlight");
-
-      const presets = [];
-      if (detectedSec && detectedSec !== 7 && detectedSec !== 10) {
-        presets.push({ sec: detectedSec, primary: true });
-      }
-      presets.push({ sec: 7, primary: detectedSec === 7 });
-      presets.push({ sec: 10, primary: detectedSec === 10 });
-
-      box.innerHTML = `
-        <div class="timer-btns-row">
-          ${presets.map(p => `
-            <button type="button"
-                    class="btn-timer-quick ${p.primary ? "detected" : ""}"
-                    onclick="startCardTimer('${widgetId}', ${p.sec})">
-              ⏱️ ${p.sec}s${p.primary ? " ⚡" : ""}
-            </button>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    function startCardTimer(widgetId, seconds) {
-      stopCardTimer();
-      Sound.tap();
-      const box = document.getElementById(widgetId);
-      if (!box) return;
-
-      box.classList.remove("timer-expired");
-      box.classList.add("timer-highlight");
-
-      let remainingMs = seconds * 1000;
-      let lastWholeSec = seconds;
-
-      const renderRunning = () => {
-        const displaySec = Math.max(0, remainingMs / 1000).toFixed(1);
-        box.innerHTML = `
-          <div class="timer-countdown-readout">⏱️ ${displaySec}s</div>
-          <div class="timer-btns-row">
-            <button type="button" class="btn-timer-quick" onclick="startCardTimer('${widgetId}', ${seconds})">🔄 Reiniciar</button>
-            <button type="button" class="btn-timer-quick" style="border-color:rgba(239,68,68,0.5);color:#fca5a5;" onclick="stopCardTimer()">⏹️ Parar</button>
-          </div>
-        `;
-      };
-
-      renderRunning();
-
-      cardTimerInterval = setInterval(() => {
-        remainingMs -= 100;
-        const currentWhole = Math.ceil(remainingMs / 1000);
-
-        if (currentWhole < lastWholeSec && currentWhole > 0) {
-          lastWholeSec = currentWhole;
-          Sound.tick();
-        }
-
-        if (remainingMs <= 0) {
-          stopCardTimer();
-          Sound.buzzer();
-          if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
-          box.classList.add("timer-expired");
-          box.innerHTML = `
-            <div class="timer-countdown-readout">🚨 ¡TIEMPO AGOTADO!</div>
-            <div class="timer-btns-row">
-              <button type="button" class="btn-timer-quick detected" onclick="startCardTimer('${widgetId}', ${seconds})">🔄 Repetir ${seconds}s</button>
-            </div>
-          `;
-          return;
-        }
-
-        renderRunning();
-      }, 100);
-    }let cardTimerInterval = null;
-
-    function stopCardTimer() {
-      clearInterval(cardTimerInterval);
-      cardTimerInterval = null;
-    }
-
-    function setupCardTimer(widgetId, cardText) {
-      stopCardTimer();
-      const box = document.getElementById(widgetId);
-      if (!box) return;
-
-      box.classList.remove("timer-expired", "timer-highlight");
-      const match = String(cardText || "").match(/(\d+)\s*segundos?/i);
-      const detectedSec = match ? parseInt(match[1], 10) : null;
-
-      if (detectedSec) box.classList.add("timer-highlight");
-
-      const presets = [];
-      if (detectedSec && detectedSec !== 7 && detectedSec !== 10) {
-        presets.push({ sec: detectedSec, primary: true });
-      }
-      presets.push({ sec: 7, primary: detectedSec === 7 });
-      presets.push({ sec: 10, primary: detectedSec === 10 });
-
-      box.innerHTML = `
-        <div class="timer-btns-row">
-          ${presets.map(p => `
-            <button type="button"
-                    class="btn-timer-quick ${p.primary ? "detected" : ""}"
-                    onclick="startCardTimer('${widgetId}', ${p.sec})">
-              ⏱️ ${p.sec}s${p.primary ? " ⚡" : ""}
-            </button>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    function startCardTimer(widgetId, seconds) {
-      stopCardTimer();
-      Sound.tap();
-      const box = document.getElementById(widgetId);
-      if (!box) return;
-
-      box.classList.remove("timer-expired");
-      box.classList.add("timer-highlight");
-
-      let remainingMs = seconds * 1000;
-      let lastWholeSec = seconds;
-
-      const renderRunning = () => {
-        const displaySec = Math.max(0, remainingMs / 1000).toFixed(1);
-        box.innerHTML = `
-          <div class="timer-countdown-readout">⏱️ ${displaySec}s</div>
-          <div class="timer-btns-row">
-            <button type="button" class="btn-timer-quick" onclick="startCardTimer('${widgetId}', ${seconds})">🔄 Reiniciar</button>
-            <button type="button" class="btn-timer-quick" style="border-color:rgba(239,68,68,0.5);color:#fca5a5;" onclick="stopCardTimer()">⏹️ Parar</button>
-          </div>
-        `;
-      };
-
-      renderRunning();
-
-      cardTimerInterval = setInterval(() => {
-        remainingMs -= 100;
-        const currentWhole = Math.ceil(remainingMs / 1000);
-
-        if (currentWhole < lastWholeSec && currentWhole > 0) {
-          lastWholeSec = currentWhole;
-          Sound.tick();
-        }
-
-        if (remainingMs <= 0) {
-          stopCardTimer();
-          Sound.buzzer();
-          if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
-          box.classList.add("timer-expired");
-          box.innerHTML = `
-            <div class="timer-countdown-readout">🚨 ¡TIEMPO AGOTADO!</div>
-            <div class="timer-btns-row">
-              <button type="button" class="btn-timer-quick detected" onclick="startCardTimer('${widgetId}', ${seconds})">🔄 Repetir ${seconds}s</button>
-            </div>
-          `;
-          return;
-        }
-
-        renderRunning();
-      }, 100);
-    }
-    
-    let cardTimerInterval = null;
-
-    function stopCardTimer() {
-      clearInterval(cardTimerInterval);
-      cardTimerInterval = null;
-    }
-
-    function setupCardTimer(widgetId, cardText) {
-      stopCardTimer();
-      const box = document.getElementById(widgetId);
-      if (!box) return;
-
-      box.classList.remove("timer-expired", "timer-highlight");
-      const match = String(cardText || "").match(/(\d+)\s*segundos?/i);
-      const detectedSec = match ? parseInt(match[1], 10) : null;
-
-      if (detectedSec) box.classList.add("timer-highlight");
-
-      const presets = [];
-      if (detectedSec && detectedSec !== 7 && detectedSec !== 10) {
-        presets.push({ sec: detectedSec, primary: true });
-      }
-      presets.push({ sec: 7, primary: detectedSec === 7 });
-      presets.push({ sec: 10, primary: detectedSec === 10 });
-
-      box.innerHTML = `
-        <div class="timer-btns-row">
-          ${presets.map(p => `
-            <button type="button"
-                    class="btn-timer-quick ${p.primary ? "detected" : ""}"
-                    onclick="startCardTimer('${widgetId}', ${p.sec})">
-              ⏱️ ${p.sec}s${p.primary ? " ⚡" : ""}
-            </button>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    function startCardTimer(widgetId, seconds) {
-      stopCardTimer();
-      Sound.tap();
-      const box = document.getElementById(widgetId);
-      if (!box) return;
-
-      box.classList.remove("timer-expired");
-      box.classList.add("timer-highlight");
-
-      let remainingMs = seconds * 1000;
-      let lastWholeSec = seconds;
-
-      const renderRunning = () => {
-        const displaySec = Math.max(0, remainingMs / 1000).toFixed(1);
-        box.innerHTML = `
-          <div class="timer-countdown-readout">⏱️ ${displaySec}s</div>
-          <div class="timer-btns-row">
-            <button type="button" class="btn-timer-quick" onclick="startCardTimer('${widgetId}', ${seconds})">🔄 Reiniciar</button>
-            <button type="button" class="btn-timer-quick" style="border-color:rgba(239,68,68,0.5);color:#fca5a5;" onclick="stopCardTimer()">⏹️ Parar</button>
-          </div>
-        `;
-      };
-
-      renderRunning();
-
-      cardTimerInterval = setInterval(() => {
-        remainingMs -= 100;
-        const currentWhole = Math.ceil(remainingMs / 1000);
-
-        if (currentWhole < lastWholeSec && currentWhole > 0) {
-          lastWholeSec = currentWhole;
-          Sound.tick();
-        }
-
-        if (remainingMs <= 0) {
-          stopCardTimer();
-          Sound.buzzer();
-          if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
-          box.classList.add("timer-expired");
-          box.innerHTML = `
-            <div class="timer-countdown-readout">🚨 ¡TIEMPO AGOTADO!</div>
-            <div class="timer-btns-row">
-              <button type="button" class="btn-timer-quick detected" onclick="startCardTimer('${widgetId}', ${seconds})">🔄 Repetir ${seconds}s</button>
-            </div>
-          `;
-          return;
-        }
-
-        renderRunning();
-      }, 100);
-    }
-    
     function renderCurrentCard() {
       const total = state.activeDeck.length;
       const card = state.activeDeck[state.cardIndex];
@@ -4288,7 +3928,6 @@ let cardTimerInterval = null;
       } else {
         extra.textContent = baseNote;
       }
-      setupCardTimer("std-timer-widget", card.t);
     }
 
     function nextCard() {
@@ -4495,8 +4134,7 @@ let cardTimerInterval = null;
             ? `🛡️ ${p.name} conserva sus ${p.lives} salvavidas`
             : `🚫 ${p.name} tiene 0 salvavidas (Modo Solo Retos)`) + levelPenaltyNote;
       }
-      const activeVRCardText = document.getElementById("vr-card-text").textContent;
-      setupCardTimer("vr-timer-widget", activeVRCardText);
+
       renderVRChoiceStage();
       document.getElementById("vr-choice-stage").classList.add("hidden");
       document.getElementById("vr-result-stage").classList.remove("hidden");
@@ -4509,7 +4147,6 @@ let cardTimerInterval = null;
     }
 
     function backToHub() {
-      stopCardTimer();
       openHubScreen();
     }
 
