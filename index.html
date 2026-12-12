@@ -14,6 +14,7 @@
       --accent-cyan: #00f0ff;
       --accent-gold: #ffd166;
       --accent-green: #06d6a0;
+      --whatsapp-green: #25d366;
       --accent-danger: #ff3b5c;
       --text-main: #ffffff;
       --text-muted: #b8b5d1;
@@ -28,6 +29,11 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background: radial-gradient(circle at top, #1e153d 0%, var(--bg-dark) 72%);
       color: var(--text-main);
@@ -35,7 +41,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      overflow-x: hidden;
+      padding-bottom: 84px; /* Espacio para botón flotante móvil */
     }
 
     body.tv-mode { font-size: 132%; }
@@ -45,45 +51,49 @@
 
     .app-shell {
       width: 100%;
-      max-width: 820px;
-      padding: 16px;
+      max-width: 840px;
+      padding: 12px;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
 
-    /* TOPBAR */
+    @media (min-width: 480px) {
+      .app-shell { padding: 16px; }
+    }
+
+    /* TOPBAR RESPONSIVO MÓVIL */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      background: rgba(23, 18, 43, 0.9);
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(23, 18, 43, 0.94);
       border: 1.5px solid var(--border-soft);
       border-radius: 18px;
       backdrop-filter: blur(10px);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand-logo {
-      font-size: 1.55rem;
+      font-size: 1.4rem;
       font-weight: 900;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
       background: linear-gradient(90deg, var(--accent-pink), var(--accent-cyan));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .brand-tag {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       padding: 3px 8px;
       border-radius: 999px;
       background: rgba(0, 240, 255, 0.14);
@@ -95,12 +105,13 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .user-badge {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--accent-gold);
       font-weight: 700;
     }
@@ -109,8 +120,9 @@
     .view {
       display: none;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       animation: fadeIn 0.25s ease;
+      width: 100%;
     }
     .view.active { display: flex; }
 
@@ -119,17 +131,22 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* PANELES Y BOTONES */
+    /* PANELES Y BOTONES TÁCTILES (MIN 44PX) */
     .panel {
       background: var(--bg-panel);
       border: 1.5px solid var(--border-soft);
       border-radius: 20px;
-      padding: 20px;
+      padding: 16px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+      width: 100%;
+    }
+
+    @media (min-width: 480px) {
+      .panel { padding: 20px; }
     }
 
     .panel-title {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 800;
       margin-bottom: 6px;
       color: #fff;
@@ -141,16 +158,17 @@
     }
 
     .panel-sub {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       line-height: 1.4;
     }
 
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 11px 16px;
+      min-height: 44px;
+      padding: 10px 15px;
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
@@ -160,11 +178,12 @@
       gap: 7px;
       transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
       text-decoration: none;
+      text-align: center;
     }
 
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 9px; }
+    .btn-sm { min-height: 38px; padding: 6px 11px; font-size: 0.8rem; border-radius: 10px; }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent-pink), #b81d6c);
@@ -178,10 +197,11 @@
       box-shadow: 0 6px 18px rgba(0, 240, 255, 0.25);
     }
 
-    .btn-green {
-      background: linear-gradient(135deg, #06d6a0, #049a73);
-      color: #071b14;
+    .btn-green, .btn-whatsapp {
+      background: linear-gradient(135deg, var(--whatsapp-green), #128c7e);
+      color: #ffffff;
       font-weight: 800;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.3);
     }
 
     .btn-secondary {
@@ -196,15 +216,24 @@
       box-shadow: 0 6px 18px rgba(255, 59, 92, 0.35);
     }
 
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 540px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
     .form-group {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .form-group label {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -215,12 +244,13 @@
     input[type="url"],
     input[type="tel"] {
       width: 100%;
-      padding: 11px 14px;
+      min-height: 44px;
+      padding: 10px 13px;
       border-radius: 12px;
       border: 1.5px solid var(--border-soft);
-      background: rgba(10, 8, 22, 0.9);
+      background: rgba(10, 8, 22, 0.92);
       color: #fff;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       outline: none;
     }
 
@@ -229,10 +259,13 @@
 
     /* STATUS PILL */
     .status-pill {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       padding: 4px 10px;
       border-radius: 999px;
       font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     .status-ok {
       background: rgba(6, 214, 160, 0.16);
@@ -250,35 +283,44 @@
       color: var(--accent-danger);
     }
 
-    /* ADMIN USER CARDS */
+    /* ADMIN: CHECKBOXES AL CREAR Y TOGGLES 1 A 1 POR USUARIO */
     .admin-games-checks {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: 1fr;
       gap: 8px;
       margin-top: 4px;
+    }
+    @media (min-width: 480px) {
+      .admin-games-checks { grid-template-columns: repeat(2, 1fr); }
     }
 
     .check-pill {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      min-height: 44px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-soft);
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 0.84rem;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
       cursor: pointer;
+    }
+    .check-pill input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-pink);
     }
 
     .user-item-card {
-      background: rgba(13, 10, 26, 0.85);
+      background: rgba(13, 10, 26, 0.9);
       border: 1.5px solid var(--border-soft);
       border-radius: 16px;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     .user-item-top {
@@ -289,6 +331,70 @@
       flex-wrap: wrap;
     }
 
+    /* Grid táctil 1 a 1 para activar/desactivar cada juego del usuario */
+    .user-games-1on1-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .user-games-1on1-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .user-games-1on1-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    @media (min-width: 520px) {
+      .user-games-1on1-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .game-toggle-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .game-toggle-btn.enabled {
+      background: rgba(6, 214, 160, 0.15);
+      border-color: var(--accent-green);
+      color: #ffffff;
+    }
+
+    .game-toggle-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      white-space: nowrap;
+    }
+
+    .game-toggle-btn.enabled .game-toggle-badge {
+      background: var(--accent-green);
+      color: #062118;
+    }
+
     .user-item-actions {
       display: flex;
       flex-wrap: wrap;
@@ -296,8 +402,18 @@
     }
 
     /* JUGADORES E INTENSIDAD */
-    .player-input-row { display: flex; gap: 8px; }
-    .players-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .player-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .player-input-row input { flex: 1; }
+
+    .players-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
 
     .player-chip {
       background: rgba(0, 240, 255, 0.14);
@@ -316,28 +432,31 @@
       background: none;
       border: none;
       color: var(--accent-pink);
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       font-weight: 900;
       cursor: pointer;
+      min-width: 24px;
+      min-height: 24px;
     }
 
     .intensity-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
     @media (min-width: 560px) {
       .intensity-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
     .level-btn {
+      min-height: 46px;
       background: rgba(255, 255, 255, 0.04);
       border: 1.5px solid var(--border-soft);
       border-radius: 14px;
-      padding: 12px 10px;
+      padding: 10px 8px;
       color: var(--text-muted);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       text-align: center;
       transition: all 0.18s ease;
@@ -350,22 +469,45 @@
       box-shadow: 0 0 16px rgba(255, 46, 147, 0.3);
     }
 
+    /* BANNER WHATSAPP ADQUIRIR JUEGO EN VISTA USUARIO */
+    .wa-promo-banner {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.18), rgba(18, 140, 126, 0.25));
+      border: 1.5px solid rgba(37, 211, 102, 0.55);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 560px) {
+      .wa-promo-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
     /* TARJETAS DE LOS 7 JUEGOS CON LÍNEAS NEÓN */
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-      gap: 14px;
+      grid-template-columns: 1fr;
+      gap: 12px;
       margin-top: 8px;
+    }
+    @media (min-width: 480px) {
+      .games-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     .game-card {
       background: linear-gradient(145deg, rgba(31, 24, 58, 0.96), rgba(18, 14, 38, 0.98));
       border: 1.5px solid rgba(255, 46, 147, 0.5);
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 8px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
@@ -373,19 +515,25 @@
 
     .game-card:hover,
     .game-card:active {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: var(--accent-cyan);
       box-shadow: 0 8px 24px rgba(0, 240, 255, 0.28);
     }
 
     .game-card.locked {
-      opacity: 0.45;
-      border-color: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.18);
+      background: linear-gradient(145deg, rgba(22, 18, 40, 0.85), rgba(13, 10, 26, 0.92));
+    }
+
+    .game-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
     }
 
     .game-badge {
-      align-self: flex-start;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.4px;
@@ -396,26 +544,53 @@
       color: #ff85c0;
     }
 
+    .game-card.locked .game-badge {
+      background: rgba(255, 209, 102, 0.14);
+      border-color: rgba(255, 209, 102, 0.45);
+      color: var(--accent-gold);
+    }
+
     .game-icon { font-size: 2rem; line-height: 1; margin-top: 2px; }
-    .game-title { font-size: 1.08rem; font-weight: 800; color: #ffffff; }
-    .game-desc { font-size: 0.85rem; line-height: 1.4; color: var(--text-muted); }
+    .game-title { font-size: 1.06rem; font-weight: 800; color: #ffffff; }
+    .game-desc { font-size: 0.84rem; line-height: 1.4; color: var(--text-muted); }
+
+    /* BOTÓN FLOTANTE WHATSAPP EN VISTA USUARIO */
+    .wa-floating-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 950;
+      background: linear-gradient(135deg, var(--whatsapp-green), #128c7e);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      min-height: 50px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(37, 211, 102, 0.45);
+    }
 
     /* ARENA DE JUEGO */
     .arena-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .turn-pill {
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: rgba(0, 240, 255, 0.14);
       border: 1.5px solid var(--accent-cyan);
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       color: #fff;
     }
 
@@ -423,8 +598,8 @@
       background: linear-gradient(160deg, #251b47 0%, #140f29 100%);
       border: 2px solid rgba(0, 240, 255, 0.5);
       border-radius: 24px;
-      padding: 26px 20px;
-      min-height: 315px;
+      padding: 24px 18px;
+      min-height: 300px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -434,20 +609,20 @@
     }
 
     .card-category {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.2px;
       color: var(--accent-pink);
     }
 
-    #cardDynamicBody { width: 100%; margin: 18px 0; }
-    .card-prompt { font-size: 1.38rem; font-weight: 800; line-height: 1.42; color: #ffffff; }
-    .card-subnote { font-size: 0.84rem; color: var(--text-muted); }
+    #cardDynamicBody { width: 100%; margin: 16px 0; }
+    .card-prompt { font-size: 1.32rem; font-weight: 800; line-height: 1.42; color: #ffffff; }
+    .card-subnote { font-size: 0.82rem; color: var(--text-muted); }
 
     .arena-controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
     .timer-display {
@@ -457,16 +632,17 @@
       color: var(--accent-gold);
     }
 
-    .dilemma-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .dilemma-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 600px) { .dilemma-grid { grid-template-columns: 1fr 1fr; } }
 
     .dilemma-option {
+      min-height: 54px;
       background: rgba(255, 255, 255, 0.06);
       border: 1.5px solid rgba(0, 240, 255, 0.45);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       color: #fff;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       line-height: 1.38;
       text-align: left;
       cursor: pointer;
@@ -479,8 +655,8 @@
     }
 
     .king-card-box {
-      width: 116px;
-      height: 162px;
+      width: 112px;
+      height: 156px;
       margin: 0 auto 14px;
       background: #ffffff;
       color: #141414;
@@ -503,16 +679,16 @@
     .bomb-exploded { animation: none; transform: scale(1.25); }
     @keyframes bombPulse { from { transform: scale(1); } to { transform: scale(1.15); } }
 
-    /* MODAL RULETA EXPRESS */
+    /* MODAL RULETA EXPRESS RESPONSIVO MÓVIL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(6, 4, 15, 0.85);
+      background: rgba(6, 4, 15, 0.86);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 999;
     }
     .modal-backdrop.active { display: flex; }
@@ -521,14 +697,16 @@
       background: var(--bg-panel);
       border: 2px solid var(--accent-pink);
       border-radius: 22px;
-      padding: 22px;
+      padding: 18px;
       width: 100%;
-      max-width: 420px;
+      max-width: 400px;
+      max-height: 92vh;
+      overflow-y: auto;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
-    .roulette-wheel-wrap { position: relative; width: 190px; height: 190px; margin: 14px auto; }
+    .roulette-wheel-wrap { position: relative; width: 175px; height: 175px; margin: 12px auto; }
     .roulette-pointer {
       position: absolute;
       top: -10px;
@@ -551,12 +729,12 @@
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
-      padding: 14px;
-      margin: 14px 0;
+      padding: 12px;
+      margin: 12px 0;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.96rem;
       color: var(--accent-gold);
-      min-height: 64px;
+      min-height: 60px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -565,15 +743,15 @@
     /* TOAST */
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 76px;
       left: 50%;
       transform: translateX(-50%) translateY(90px);
       background: #1f183a;
       border: 1.5px solid var(--accent-cyan);
       color: #fff;
-      padding: 12px 18px;
+      padding: 12px 16px;
       border-radius: 14px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
       opacity: 0;
@@ -596,8 +774,8 @@
       <div class="topbar-actions">
         <span id="userBadge" class="user-badge"></span>
         <button type="button" id="btnSoundToggle" class="btn btn-secondary btn-sm">🔊 Sonido ON</button>
-        <button type="button" id="btnTvMode" class="btn btn-secondary btn-sm">📺 Modo TV</button>
-        <button type="button" id="btnAdminNav" class="btn btn-cyan btn-sm hidden">🛡️ Panel Admin</button>
+        <button type="button" id="btnTvMode" class="btn btn-secondary btn-sm">📺 TV</button>
+        <button type="button" id="btnSwitchViewQuick" class="btn btn-cyan btn-sm hidden">🔄 Vista Usuario</button>
         <button type="button" id="btnLogout" class="btn btn-secondary btn-sm hidden">Salir</button>
       </div>
     </header>
@@ -626,7 +804,7 @@
         </form>
 
         <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-soft); display:flex; flex-direction:column; gap:8px;">
-          <a id="btnWhatsAppRequest" href="https://wa.me/51999999999?text=Hola,%20quiero%20solicitar%20mi%20acceso%20a%20BORAXO" target="_blank" class="btn btn-green" style="width:100%;">
+          <a id="btnWhatsAppRequest" href="https://wa.me/51999999999?text=Hola,%20quiero%20solicitar%20mi%20acceso%20a%20BORAXO" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
             💬 Solicitar Cuenta / Acceso por WhatsApp
           </a>
         </div>
@@ -650,7 +828,7 @@
         </form>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
-          <a href="https://mail.google.com/" target="_blank" class="btn btn-secondary btn-sm">📧 Abrir Gmail</a>
+          <a href="https://mail.google.com/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">📧 Abrir Gmail</a>
           <button type="button" id="btnUserResendCode" class="btn btn-cyan btn-sm">🔄 Reenviar código</button>
         </div>
 
@@ -667,10 +845,10 @@
       <!-- BLOQUE A: CONEXIÓN GMAIL EMISOR & WHATSAPP DE VENTAS -->
       <div class="panel">
         <div class="panel-title">
-          <span>⚙️ Conexión Gmail Emisor & WhatsApp de Ventas</span>
+          <span>⚙️ Conexión Gmail Emisor & WhatsApp</span>
           <span id="connStatusPill" class="status-pill status-warn">Verificando...</span>
         </div>
-        <p class="panel-sub">Pega la URL publicada de tu Google Apps Script (terminada en <code>/exec</code>) y tu WhatsApp de ventas.</p>
+        <p class="panel-sub">Pega la URL publicada de tu Google Apps Script (<code>/exec</code>) y tu WhatsApp de ventas.</p>
 
         <div class="form-group">
           <label for="adminScriptUrl">URL Web App de Google Apps Script (/exec)</label>
@@ -678,25 +856,25 @@
         </div>
 
         <div class="form-group">
-          <label for="adminWhatsappInput">Número WhatsApp de Ventas (con código país, ej. 51987654321)</label>
+          <label for="adminWhatsappInput">WhatsApp de Ventas (código país + número, ej. 51987654321)</label>
           <input type="tel" id="adminWhatsappInput" placeholder="51987654321" />
         </div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button type="button" id="btnSaveConfig" class="btn btn-primary btn-sm">💾 Guardar URL y WhatsApp</button>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:8px;">
+          <button type="button" id="btnSaveConfig" class="btn btn-primary btn-sm">💾 Guardar Config</button>
           <button type="button" id="btnTestConn" class="btn btn-cyan btn-sm">🔌 Probar Conexión</button>
-          <button type="button" id="btnTestEmail" class="btn btn-secondary btn-sm">📧 Correo de Prueba</button>
-          <button type="button" id="btnGoLobbyFromAdmin" class="btn btn-green btn-sm">🎮 Ir a Jugar</button>
+          <button type="button" id="btnTestEmail" class="btn btn-secondary btn-sm">📧 Correo Prueba</button>
+          <button type="button" id="btnGoLobbyFromAdmin" class="btn btn-green btn-sm">🎮 Probar Vista Usuario</button>
         </div>
       </div>
 
-      <!-- BLOQUE B: CREAR NUEVA CUENTA DE USUARIO -->
+      <!-- BLOQUE B: CREAR NUEVA CUENTA DE USUARIO (SIN DAR LOS 7 DE GOLPE) -->
       <div class="panel">
         <h3 class="panel-title">➕ Crear Nueva Cuenta de Usuario</h3>
-        <p class="panel-sub">Crea el acceso y envía automáticamente el código de 5 dígitos al correo del cliente.</p>
+        <p class="panel-sub">Por defecto los 7 juegos empiezan <strong>desactivados</strong>. Marca solo el juego inicial (o ninguno) y luego gestiónalos 1 a 1 abajo.</p>
 
         <form id="formCreateUser">
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-grid-2">
             <div class="form-group">
               <label for="newUsername">Usuario (Login)</label>
               <input type="text" id="newUsername" placeholder="Ej. FIESTA01" required />
@@ -707,19 +885,19 @@
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-grid-2">
             <div class="form-group">
               <label for="newUserEmail">Correo personal vinculado</label>
               <input type="email" id="newUserEmail" placeholder="cliente@gmail.com" required />
             </div>
             <div class="form-group">
               <label for="newUserLabel">Etiqueta / Nota (opcional)</label>
-              <input type="text" id="newUserLabel" placeholder="Ej. Grupo Universidad" />
+              <input type="text" id="newUserLabel" placeholder="Ej. Pack 1 Juego" />
             </div>
           </div>
 
           <div class="form-group">
-            <label>Juegos habilitados para esta cuenta:</label>
+            <label>Juegos iniciales a habilitar (opcional, 1 en 1):</label>
             <div id="newUserGamesChecks" class="admin-games-checks"></div>
           </div>
 
@@ -729,19 +907,19 @@
         </form>
       </div>
 
-      <!-- BLOQUE C: USUARIOS REGISTRADOS -->
+      <!-- BLOQUE C: USUARIOS REGISTRADOS CON CONTROL 1 A 1 DE LOS 7 JUEGOS -->
       <div class="panel">
         <div class="panel-title">
           <span>👥 Usuarios Registrados (<span id="totalUsersCount">0</span>)</span>
-          <button type="button" id="btnRefreshUsers" class="btn btn-secondary btn-sm">🔄 Actualizar Lista</button>
+          <button type="button" id="btnRefreshUsers" class="btn btn-secondary btn-sm">🔄 Actualizar</button>
         </div>
-        <p class="panel-sub">Administra dispositivos vinculados, reenvía códigos de 5 dígitos, habilita juegos o suspende accesos.</p>
+        <p class="panel-sub">Activa o desactiva <strong>de uno en uno</strong> cada juego para cada usuario, libera navegadores o suspende accesos.</p>
         <div id="adminUsersList"></div>
       </div>
     </section>
 
     <!-- =======================================================================
-         VISTA 3: LOBBY (JUGADORES + INTENSIDAD + 7 JUEGOS CON +100 CARTAS)
+         VISTA 3: LOBBY DE USUARIO (JUGADORES + INTENSIDAD + 7 JUEGOS + WHATSAPP)
          ======================================================================= -->
     <section id="viewLobby" class="view">
       <div class="panel">
@@ -766,8 +944,20 @@
       </div>
 
       <div class="panel">
-        <h3 class="panel-title">🎮 Elige el juego de la noche (7 modos • +720 cartas)</h3>
-        <p class="panel-sub">Cada modo cuenta con más de 100 cartas/retos únicos.</p>
+        <h3 class="panel-title">🎮 Tus Juegos BORAXO (7 Modos)</h3>
+        <p class="panel-sub">Juega tus modos desbloqueados o pide desbloquear un juego nuevo por WhatsApp.</p>
+
+        <!-- BARRA DESTACADA PARA ADQUIRIR NUEVO JUEGO POR WHATSAPP -->
+        <div id="userAcquireBanner" class="wa-promo-banner">
+          <div>
+            <div style="font-weight:800; font-size:0.96rem; color:#fff;">🔓 ¿Quieres desbloquear más juegos?</div>
+            <div style="font-size:0.82rem; color:#d1fae5; margin-top:2px;">Pide la activación instantánea de cualquier modo al administrador.</div>
+          </div>
+          <a id="btnBannerAcquireWa" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+            💬 Adquirir juego por WhatsApp
+          </a>
+        </div>
+
         <div id="gamesGrid" class="games-grid"></div>
       </div>
     </section>
@@ -798,6 +988,11 @@
     </section>
   </div>
 
+  <!-- BOTÓN FLOTANTE DE WHATSAPP EN VISTA USUARIO -->
+  <a id="waFloatingBtn" href="#" target="_blank" rel="noopener" class="wa-floating-btn hidden">
+    💬 Pedir más juegos
+  </a>
+
   <!-- MODAL: RULETA DE CASTIGO EXPRESS -->
   <div id="rouletteModal" class="modal-backdrop">
     <div class="modal-card">
@@ -823,7 +1018,7 @@
 
   <script>
     // =========================================================================
-    // MOTOR DE AUDIO SINTETIZADO (WEB AUDIO API - SIN DEPENDENCIAS EXTERNAS)
+    // MOTOR DE AUDIO SINTETIZADO (WEB AUDIO API)
     // =========================================================================
     const SoundFX = {
       ctx: null,
@@ -857,7 +1052,6 @@
       },
 
       welcome() {
-        // Fanfarria al iniciar sesión o entrar a un juego
         this.playTone(523.25, "triangle", 0.14, 0.22, 0.00);
         this.playTone(659.25, "triangle", 0.14, 0.22, 0.11);
         this.playTone(783.99, "triangle", 0.16, 0.22, 0.22);
@@ -893,18 +1087,19 @@
     // =========================================================================
     // CONFIGURACIÓN Y ESTADO GLOBAL DE BORAXO
     // =========================================================================
-    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyQRM-GD89vvK9xApncdY0ntFHEJknxwLVuZpWie8OCuqdtait-H1nElV1aZ7NEpDUg/exec";
-    const DEFAULT_WHATSAPP = "51942858768";
+    const DEFAULT_SCRIPT_URL = "";
+    const DEFAULT_WHATSAPP = "51999999999";
 
     const state = {
       scriptUrl: localStorage.getItem("boraxo_script_url") || DEFAULT_SCRIPT_URL,
       whatsappNumber: localStorage.getItem("boraxo_whatsapp") || DEFAULT_WHATSAPP,
       deviceToken: localStorage.getItem("boraxo_device_token") || "",
-      session: null, // { role: 'superadmin' | 'user', username, password?, email?, games: [] }
+      session: null,
+      adminPreviewAsUser: false, // Permite al Superusuario alternar entre Vista Admin y Vista Usuario
+      adminUsersCache: [],
       pendingVerifyUser: "",
       players: [],
       turnIndex: 0,
-      roundCounter: 0,
       intensity: "previas",
       activeGameId: null,
       usedIndices: {},
@@ -947,7 +1142,7 @@
     };
 
     // =========================================================================
-    // UTILIDADES GENERALES Y COMUNICACIÓN CON GOOGLE APPS SCRIPT
+    // UTILIDADES GENERALES, WHATSAPP Y COMUNICACIÓN CON GOOGLE APPS SCRIPT
     // =========================================================================
     function showToast(msg) {
       const toast = document.getElementById("toastBox");
@@ -963,9 +1158,34 @@
       }[m]));
     }
 
+    function buildWhatsAppUrl(customText) {
+      const cleanPhone = (state.whatsappNumber || DEFAULT_WHATSAPP).replace(/[^0-9]/g, "");
+      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(customText)}`;
+    }
+
+    function updateWhatsAppLinks() {
+      const uName = state.session?.username || "Invitado";
+      const uEmail = state.session?.email || "sin correo";
+
+      // Enlace en pantalla de login
+      document.getElementById("btnWhatsAppRequest").href =
+        buildWhatsAppUrl("Hola, quiero solicitar mi cuenta y código de acceso para BORAXO.");
+
+      // Enlace en banner superior de Vista Usuario
+      const generalMsg = `Hola! Soy el usuario *${uName}* (${uEmail}) en BORAXO y me gustaría adquirir/desbloquear un juego nuevo.`;
+      document.getElementById("btnBannerAcquireWa").href = buildWhatsAppUrl(generalMsg);
+
+      // Enlace en botón flotante móvil de Vista Usuario
+      document.getElementById("waFloatingBtn").href = buildWhatsAppUrl(generalMsg);
+    }
+
     function switchView(viewId) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById(viewId).classList.add("active");
+
+      // Mostrar botón flotante de WhatsApp solo en Vista Usuario (Lobby o Arena)
+      const isUserView = (viewId === "viewLobby" || viewId === "viewArena");
+      document.getElementById("waFloatingBtn").classList.toggle("hidden", !isUserView);
     }
 
     function stopAllTimers() {
@@ -987,12 +1207,12 @@
       try {
         return JSON.parse(text);
       } catch (e) {
-        throw new Error("Google Apps Script devolvió una respuesta no JSON. Verifica que esté publicado como 'Cualquier persona'.");
+        throw new Error("Google Apps Script devolvió una respuesta inválida. Revisa que esté publicado como 'Cualquier persona'.");
       }
     }
 
     // =========================================================================
-    // CONTROL DE SONIDO Y MODO TV
+    // CONTROL DE SONIDO, MODO TV Y SELECTOR RÁPIDO ADMIN <-> USUARIO
     // =========================================================================
     document.getElementById("btnSoundToggle").addEventListener("click", () => {
       SoundFX.enabled = !SoundFX.enabled;
@@ -1003,7 +1223,7 @@
     document.getElementById("btnTvMode").addEventListener("click", () => {
       document.body.classList.toggle("tv-mode");
       const isTv = document.body.classList.contains("tv-mode");
-      document.getElementById("btnTvMode").textContent = isTv ? "📱 Salir TV" : "📺 Modo TV";
+      document.getElementById("btnTvMode").textContent = isTv ? "📱 Normal" : "📺 TV";
       if (isTv && document.documentElement.requestFullscreen && !document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
       } else if (!isTv && document.fullscreenElement) {
@@ -1011,27 +1231,35 @@
       }
     });
 
+    // Selector rápido de vista para el Superusuario (alternar entre Panel Admin y Vista Usuario)
+    document.getElementById("btnSwitchViewQuick").addEventListener("click", () => {
+      if (!state.session || state.session.role !== "superadmin") return;
+      stopAllTimers();
+      const adminActive = document.getElementById("viewAdmin").classList.contains("active");
+      if (adminActive) {
+        state.adminPreviewAsUser = true;
+        enterUserLobby();
+      } else {
+        state.adminPreviewAsUser = false;
+        enterAdminPanel();
+      }
+    });
+
     // =========================================================================
     // AUTENTICACIÓN (SUPERUSUARIO Y USUARIOS VINCULADOS)
     // =========================================================================
-    function updateWhatsAppLink() {
-      const num = (state.whatsappNumber || DEFAULT_WHATSAPP).replace(/[^0-9]/g, "");
-      document.getElementById("btnWhatsAppRequest").href =
-        `https://wa.me/${num}?text=${encodeURIComponent("Hola, quiero solicitar mi cuenta y código de acceso para BORAXO.")}`;
-    }
-
     document.getElementById("formLogin").addEventListener("submit", async (e) => {
       e.preventDefault();
       SoundFX.init();
       const username = document.getElementById("loginUser").value.trim().toUpperCase();
       const password = document.getElementById("loginPass").value.trim();
 
-      // Permitir acceso local de emergencia al Superusuario VISION-CORP / LAFABA para configurar la URL /exec
       if (username === "VISION-CORP" && password === "LAFABA") {
         state.session = {
           role: "superadmin",
           username: "VISION-CORP",
           password: password,
+          email: "admin@boraxo.app",
           games: GAMES_DB.map(g => g.id)
         };
         localStorage.setItem("boraxo_session", JSON.stringify(state.session));
@@ -1058,7 +1286,7 @@
             username: data.username,
             password: data.role === "superadmin" ? password : "",
             email: data.email || "",
-            games: Array.isArray(data.games) && data.games.length ? data.games : GAMES_DB.map(g => g.id)
+            games: Array.isArray(data.games) ? data.games : []
           };
           localStorage.setItem("boraxo_session", JSON.stringify(state.session));
           SoundFX.welcome();
@@ -1089,7 +1317,6 @@
       }
     });
 
-    // Verificar código de 5 dígitos
     document.getElementById("formVerifyCode").addEventListener("submit", async (e) => {
       e.preventDefault();
       const code = document.getElementById("verifyCodeInput").value.trim();
@@ -1116,7 +1343,7 @@
             role: "user",
             username: data.username,
             email: data.email || "",
-            games: Array.isArray(data.games) && data.games.length ? data.games : GAMES_DB.map(g => g.id)
+            games: Array.isArray(data.games) ? data.games : []
           };
           localStorage.setItem("boraxo_session", JSON.stringify(state.session));
           document.getElementById("verifyBox").classList.add("hidden");
@@ -1157,23 +1384,25 @@
     document.getElementById("btnLogout").addEventListener("click", () => {
       stopAllTimers();
       state.session = null;
+      state.adminPreviewAsUser = false;
       localStorage.removeItem("boraxo_session");
       document.getElementById("btnLogout").classList.add("hidden");
-      document.getElementById("btnAdminNav").classList.add("hidden");
+      document.getElementById("btnSwitchViewQuick").classList.add("hidden");
       document.getElementById("userBadge").textContent = "";
       switchView("viewAuth");
     });
 
     // =========================================================================
-    // PANEL DE SUPERUSUARIO (CONEXIÓN, CREACIÓN DE CUENTAS Y GESTIÓN)
+    // PANEL DE SUPERUSUARIO: CREACIÓN SIN DAR LOS 7 + TOGGLES 1 A 1 POR USUARIO
     // =========================================================================
     function renderAdminGameCheckboxes() {
       const container = document.getElementById("newUserGamesChecks");
       container.innerHTML = "";
-      GAMES_DB.forEach(g => {
+      // Por defecto DESMARCADOS para que el administrador elija 1 a 1 (o ninguno)
+      GAMES_DB.forEach((g, idx) => {
         const lbl = document.createElement("label");
         lbl.className = "check-pill";
-        lbl.innerHTML = `<input type="checkbox" value="${g.id}" checked /> <span>${g.icon} ${g.name}</span>`;
+        lbl.innerHTML = `<input type="checkbox" value="${g.id}" /> <span>${idx + 1}. ${g.icon} ${g.name}</span>`;
         container.appendChild(lbl);
       });
     }
@@ -1181,7 +1410,10 @@
     async function enterAdminPanel() {
       document.getElementById("userBadge").textContent = "👑 " + state.session.username;
       document.getElementById("btnLogout").classList.remove("hidden");
-      document.getElementById("btnAdminNav").classList.remove("hidden");
+      const switchBtn = document.getElementById("btnSwitchViewQuick");
+      switchBtn.classList.remove("hidden");
+      switchBtn.textContent = "🎮 Vista Usuario";
+
       document.getElementById("adminScriptUrl").value = state.scriptUrl;
       document.getElementById("adminWhatsappInput").value = state.whatsappNumber;
       renderAdminGameCheckboxes();
@@ -1189,14 +1421,8 @@
       await testScriptConnection(true);
     }
 
-    document.getElementById("btnAdminNav").addEventListener("click", () => {
-      if (state.session && state.session.role === "superadmin") {
-        stopAllTimers();
-        enterAdminPanel();
-      }
-    });
-
     document.getElementById("btnGoLobbyFromAdmin").addEventListener("click", () => {
+      state.adminPreviewAsUser = true;
       enterUserLobby();
     });
 
@@ -1207,7 +1433,7 @@
       state.whatsappNumber = waVal || DEFAULT_WHATSAPP;
       localStorage.setItem("boraxo_script_url", state.scriptUrl);
       localStorage.setItem("boraxo_whatsapp", state.whatsappNumber);
-      updateWhatsAppLink();
+      updateWhatsAppLinks();
       showToast("💾 Configuración guardada.");
       await testScriptConnection(false);
     });
@@ -1261,12 +1487,8 @@
       const password = document.getElementById("newPassword").value.trim();
       const email = document.getElementById("newUserEmail").value.trim();
       const label = document.getElementById("newUserLabel").value.trim();
+      // Permite 0, 1 o los juegos marcados individualmente (no da los 7 de golpe)
       const checkedGames = Array.from(document.querySelectorAll("#newUserGamesChecks input:checked")).map(c => c.value);
-
-      if (checkedGames.length === 0) {
-        showToast("Selecciona al menos 1 juego habilitado.");
-        return;
-      }
 
       const btn = document.getElementById("btnCreateUserSubmit");
       btn.disabled = true;
@@ -1288,7 +1510,8 @@
           SoundFX.welcome();
           showToast(`🎉 ${res.message} (Código: ${res.code5})`);
           document.getElementById("formCreateUser").reset();
-          document.querySelectorAll("#newUserGamesChecks input").forEach(c => c.checked = true);
+          // Mantener todos desmarcados tras crear
+          document.querySelectorAll("#newUserGamesChecks input").forEach(c => c.checked = false);
           await loadAdminUsers();
         } else {
           SoundFX.penaltyHit();
@@ -1320,6 +1543,7 @@
         }
 
         const users = res.users || [];
+        state.adminUsersCache = users;
         document.getElementById("totalUsersCount").textContent = users.length;
 
         if (users.length === 0) {
@@ -1331,6 +1555,25 @@
         users.forEach(u => {
           const isVerified = u.verified === "SI" && u.deviceToken;
           const isSuspended = u.status === "SUSPENDIDO";
+          const userGames = Array.isArray(u.games) ? u.games : [];
+
+          // Generar los 7 interruptores individuales 1 a 1 para este usuario
+          const togglesHtml = GAMES_DB.map((g, idx) => {
+            const isOn = userGames.includes(g.id);
+            return `
+              <button
+                type="button"
+                class="game-toggle-btn ${isOn ? "enabled" : ""}"
+                data-act="toggle_game"
+                data-u="${escapeHtml(u.username)}"
+                data-game="${escapeHtml(g.id)}"
+              >
+                <span>${idx + 1}. ${g.icon} ${escapeHtml(g.name)}</span>
+                <span class="game-toggle-badge">${isOn ? "✓ Activo" : "+ Activar"}</span>
+              </button>
+            `;
+          }).join("");
+
           const card = document.createElement("div");
           card.className = "user-item-card";
           card.innerHTML = `
@@ -1352,15 +1595,21 @@
                 </span>
               </div>
             </div>
-            <div style="font-size:0.8rem; color:var(--accent-cyan);">
-              🎮 Juegos activos (${(u.games || []).length}/7): ${(u.games || []).join(", ") || "Ninguno"}
+
+            <div class="user-games-1on1-box">
+              <div class="user-games-1on1-title">
+                🎮 Acceso individual a juegos (${userGames.length}/7 activos) — Toca para activar o quitar 1 a 1:
+              </div>
+              <div class="user-games-1on1-grid">
+                ${togglesHtml}
+              </div>
             </div>
+
             <div class="user-item-actions">
               <button type="button" class="btn btn-cyan btn-sm" data-act="release" data-u="${escapeHtml(u.username)}">🔓 Liberar Navegador</button>
               <button type="button" class="btn btn-secondary btn-sm" data-act="resend" data-u="${escapeHtml(u.username)}">📩 Reenviar Código</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-act="allgames" data-u="${escapeHtml(u.username)}">🎮 Habilitar 7 Juegos</button>
               <button type="button" class="btn ${isSuspended ? "btn-green" : "btn-danger"} btn-sm" data-act="toggle" data-status="${isSuspended ? "ACTIVO" : "SUSPENDIDO"}" data-u="${escapeHtml(u.username)}">
-                ${isSuspended ? "✅ Reactivar" : "⛔ Suspender"}
+                ${isSuspended ? "✅ Reactivar Cuenta" : "⛔ Suspender"}
               </button>
               <button type="button" class="btn btn-secondary btn-sm" data-act="delete" data-u="${escapeHtml(u.username)}">🗑️</button>
             </div>
@@ -1381,12 +1630,36 @@
 
       try {
         let res;
+        if (act === "toggle_game") {
+          const gameId = btn.dataset.game;
+          const userObj = state.adminUsersCache.find(u => String(u.username).toUpperCase() === username.toUpperCase());
+          const currentGames = userObj && Array.isArray(userObj.games) ? [...userObj.games] : [];
+          const exists = currentGames.includes(gameId);
+          const updatedGames = exists ? currentGames.filter(id => id !== gameId) : [...currentGames, gameId];
+
+          res = await callBackend({
+            action: "update_user",
+            adminUser: state.session.username,
+            adminPass: state.session.password,
+            username,
+            games: updatedGames
+          });
+          if (res.status === "ok") {
+            SoundFX.cardFlip();
+            const gObj = GAMES_DB.find(g => g.id === gameId);
+            showToast(`${exists ? "🔒 Juego desactivado" : "✅ Juego activado"}: ${gObj ? gObj.name : gameId} para ${username}`);
+            await loadAdminUsers();
+          } else {
+            showToast("❌ " + res.message);
+          }
+          btn.disabled = false;
+          return;
+        }
+
         if (act === "release") {
           res = await callBackend({ action: "release_device", adminUser: state.session.username, adminPass: state.session.password, username });
         } else if (act === "resend") {
           res = await callBackend({ action: "resend_code", username });
-        } else if (act === "allgames") {
-          res = await callBackend({ action: "update_user", adminUser: state.session.username, adminPass: state.session.password, username, games: GAMES_DB.map(g => g.id) });
         } else if (act === "toggle") {
           res = await callBackend({ action: "update_user", adminUser: state.session.username, adminPass: state.session.password, username, status: btn.dataset.status });
         } else if (act === "delete") {
@@ -1403,17 +1676,24 @@
     });
 
     // =========================================================================
-    // LOBBY DE JUEGO (JUGADORES + INTENSIDAD + 7 TARJETAS)
+    // LOBBY DE USUARIO (JUGADORES + INTENSIDAD + 7 TARJETAS + BOTÓN WHATSAPP)
     // =========================================================================
     function enterUserLobby() {
       document.getElementById("userBadge").textContent = "🍻 " + state.session.username;
       document.getElementById("btnLogout").classList.remove("hidden");
+
+      const switchBtn = document.getElementById("btnSwitchViewQuick");
       if (state.session.role === "superadmin") {
-        document.getElementById("btnAdminNav").classList.remove("hidden");
+        switchBtn.classList.remove("hidden");
+        switchBtn.textContent = "🛡️ Vista Admin";
+      } else {
+        switchBtn.classList.add("hidden");
       }
+
       if (state.players.length === 0) {
         state.players = [state.session.username, "Jugador 2"];
       }
+      updateWhatsAppLinks();
       renderPlayers();
       renderGamesGrid();
       switchView("viewLobby");
@@ -1469,28 +1749,56 @@
     function renderGamesGrid() {
       const grid = document.getElementById("gamesGrid");
       grid.innerHTML = "";
-      const allowed = (state.session && state.session.games && state.session.games.length)
-        ? state.session.games
-        : GAMES_DB.map(g => g.id);
 
-      GAMES_DB.forEach(game => {
-        const isAllowed = state.session?.role === "superadmin" || allowed.includes(game.id);
+      // Si el superusuario está previsualizando la vista usuario, toma los juegos de la primera cuenta de prueba o solo el primero para mostrar cómo se ven los bloqueados
+      let allowed = Array.isArray(state.session?.games) ? state.session.games : [];
+      if (state.session?.role === "superadmin" && state.adminPreviewAsUser) {
+        allowed = ["juerga_hot"]; // Muestra 1 desbloqueado y 6 bloqueados con botón de WhatsApp para probar el flujo real
+      }
+
+      const uName = state.session?.username || "Jugador";
+      const uEmail = state.session?.email || "sin correo";
+
+      GAMES_DB.forEach((game, idx) => {
+        const isUnlocked = allowed.includes(game.id);
         const card = document.createElement("div");
-        card.className = "game-card" + (isAllowed ? "" : " locked");
+        card.className = "game-card" + (isUnlocked ? "" : " locked");
+
+        const waGameMsg = `Hola! Soy el usuario *${uName}* (${uEmail}) en BORAXO y quiero adquirir/desbloquear el juego *${game.name}*.`;
+        const waUrl = buildWhatsAppUrl(waGameMsg);
+
         card.innerHTML = `
-          <div class="game-badge">${game.badge}</div>
-          <div class="game-icon">${game.icon}</div>
-          <div class="game-title">${game.name}</div>
-          <div class="game-desc">${isAllowed ? game.desc : "🔒 Juego no habilitado en tu plan. Solicítalo al administrador."}</div>
+          <div>
+            <div class="game-card-top">
+              <span class="game-badge">${isUnlocked ? "✅ Desbloqueado" : "🔒 Por adquirir"}</span>
+              <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">#${idx + 1}</span>
+            </div>
+            <div class="game-icon" style="margin-top:8px;">${game.icon}</div>
+            <div class="game-title" style="margin-top:4px;">${game.name}</div>
+            <div class="game-desc" style="margin-top:4px;">${game.desc}</div>
+          </div>
+          <div style="margin-top:8px;">
+            ${
+              isUnlocked
+                ? `<button type="button" class="btn btn-primary btn-sm" style="width:100%;">▶ Jugar Ahora</button>`
+                : `<a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="width:100%;" data-wa-link="1">💬 Adquirir por WhatsApp</a>`
+            }
+          </div>
         `;
-        card.addEventListener("click", () => {
-          if (!isAllowed) {
+
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("[data-wa-link]")) {
+            e.stopPropagation();
+            return;
+          }
+          if (!isUnlocked) {
             SoundFX.penaltyHit();
-            showToast("🔒 Este juego no está habilitado en tu cuenta.");
+            showToast(`🔒 "${game.name}" está bloqueado. Toca el botón verde para pedirlo por WhatsApp.`);
             return;
           }
           startGame(game.id);
         });
+
         grid.appendChild(card);
       });
     }
@@ -1548,7 +1856,6 @@
       SoundFX.welcome();
       state.activeGameId = gameId;
       state.turnIndex = 0;
-      state.roundCounter = 0;
       switchView("viewArena");
       nextTurn(true);
     }
@@ -1582,7 +1889,6 @@
       const counterBadge = document.getElementById("activeCounterBadge");
 
       if (game.type === "cards") {
-        // Combinar todas las 105 cartas del juego o priorizar el nivel activo sin repetir
         const pool = game.cards[lvl];
         const { item, usedCount, totalCount } = pickNonRepeating(`${game.id}_${lvl}`, pool);
         counterBadge.textContent = `${usedCount} / ${totalCount} (105 total)`;
@@ -1626,7 +1932,7 @@
             <button type="button" class="dilemma-option" data-opt="A"><strong>🅰️ OPCIÓN A:</strong><br>${optA}</button>
             <button type="button" class="dilemma-option" data-opt="B"><strong>🅱️ OPCIÓN B:</strong><br>${optB}</button>
           </div>
-          <div id="dilemmaVoteMsg" style="margin-top:12px; font-size:0.88rem; color:var(--accent-cyan); font-weight:700;">
+          <div id="dilemmaVoteMsg" style="margin-top:12px; font-size:0.86rem; color:var(--accent-cyan); font-weight:700;">
             A la cuenta de 3 todos señalan A (izquierda) o B (derecha).
           </div>
         `;
@@ -1650,7 +1956,7 @@
             <div style="font-size:2.4rem;">${item.suit}</div>
             <div style="font-size:1.3rem; align-self:flex-end;">${item.rank}${item.suit}</div>
           </div>
-          <div class="card-prompt" style="font-size:1.22rem;">${escapeHtml(formatPromptText(item.text))}</div>
+          <div class="card-prompt" style="font-size:1.2rem;">${escapeHtml(formatPromptText(item.text))}</div>
         `;
         subnote.textContent = `Mazo #${item.deck} • Sacada por ${p1}`;
       }
@@ -1677,7 +1983,7 @@
             const bombEl = document.getElementById("bombVisual");
             const statusEl = document.getElementById("bombStatusText");
             if (bombEl) { bombEl.textContent = "💥"; bombEl.classList.add("bomb-exploded"); }
-            if (statusEl) statusEl.innerHTML = `<span style="color:#ff5577; font-size:1.22rem;">¡BOOM! Explotó en tus manos.</span>`;
+            if (statusEl) statusEl.innerHTML = `<span style="color:#ff5577; font-size:1.2rem;">¡BOOM! Explotó en tus manos.</span>`;
             if (navigator.vibrate) navigator.vibrate([450, 150, 450]);
             showToast("💥 ¡BOOM! Quien tenga el celular gira la Ruleta Express.");
           }
@@ -1728,7 +2034,7 @@
     // ARRANQUE INICIAL
     // =========================================================================
     (function boot() {
-      updateWhatsAppLink();
+      updateWhatsAppLinks();
       const savedSession = localStorage.getItem("boraxo_session");
       if (savedSession) {
         try {
