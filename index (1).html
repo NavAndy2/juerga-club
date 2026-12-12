@@ -1,0 +1,2925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BORAXO — Juegos de Fiesta sin Filtro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #07030F;
+      --bg-surface: #110822;
+      --bg-card: #1A0E33;
+      --bg-card-hover: #241447;
+      --primary: #FF1E56;
+      --primary-glow: rgba(255, 30, 86, 0.45);
+      --secondary: #00F5D4;
+      --secondary-glow: rgba(0, 245, 212, 0.35);
+      --accent: #FFB703;
+      --purple: #9B5DE5;
+      --text-main: #FFFFFF;
+      --text-muted: #B8A9D4;
+      --border: rgba(255, 255, 255, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-display: 'Anton', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 30, 86, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(155, 93, 229, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(0, 245, 212, 0.10), transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      background: rgba(7, 3, 15, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 0 20px var(--primary-glow);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #fff, #ffb3c6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--secondary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* BUTTONS */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; pointer-events: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #ff4d79);
+      color: #fff;
+      box-shadow: 0 6px 22px var(--primary-glow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px var(--primary-glow); }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--secondary), #00bbf9);
+      color: #050811;
+      box-shadow: 0 6px 20px var(--secondary-glow);
+    }
+    .btn-secondary:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), #fb8500);
+      color: #120900;
+    }
+
+    .btn-danger {
+      background: rgba(255, 30, 86, 0.16);
+      border-color: rgba(255, 30, 86, 0.45);
+      color: #ff7597;
+    }
+    .btn-danger:hover { background: var(--primary); color: #fff; }
+
+    .btn-sm { padding: 7px 13px; font-size: 12px; }
+
+    /* LAYOUT & VIEWS */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 96px;
+    }
+
+    .view { display: none; animation: fadeIn 0.3s ease; }
+    .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* LOGIN SCREEN */
+    .login-wrapper {
+      min-height: calc(100vh - 80px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: linear-gradient(180deg, rgba(26, 14, 51, 0.94), rgba(17, 8, 34, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 30, 86, 0.15);
+      text-align: center;
+    }
+
+    .login-logo {
+      font-family: var(--font-display);
+      font-size: 52px;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #fff 20%, var(--primary) 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .form-group { text-align: left; margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(7, 3, 15, 0.78);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 15px;
+      outline: none;
+      transition: var(--transition);
+    }
+    .input:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.18); }
+
+    /* ADMIN SIMULATION BANNER */
+    .sim-banner {
+      background: linear-gradient(90deg, rgba(255, 183, 3, 0.2), rgba(255, 30, 86, 0.2));
+      border: 1px solid rgba(255, 183, 3, 0.5);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* HUB / CATALOG */
+    .hero-hub {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 245, 212, 0.12);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      color: var(--secondary);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-hub h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 6vw, 56px);
+      letter-spacing: 1px;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .hero-hub p { color: var(--text-muted); font-size: 16px; }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .game-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      overflow: hidden;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .game-card.locked {
+      border-color: rgba(255, 183, 3, 0.32);
+      background: linear-gradient(180deg, rgba(26, 14, 51, 0.8), rgba(14, 8, 28, 0.96));
+    }
+
+    .game-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .game-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .status-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .badge-unlocked {
+      background: rgba(0, 245, 212, 0.15);
+      color: var(--secondary);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+    }
+
+    .badge-locked {
+      background: rgba(255, 183, 3, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(255, 183, 3, 0.35);
+    }
+
+    .game-card h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .game-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .game-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #d8cceb;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .meta-tag {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* GAMEPLAY ROOM */
+    .room-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+      background: var(--bg-surface);
+      padding: 16px 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .room-title-group { display: flex; align-items: center; gap: 14px; }
+    .room-title-group h2 { font-family: var(--font-display); font-size: 28px; letter-spacing: 0.8px; }
+
+    /* PLAYERS BAR */
+    .players-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .players-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .players-form .input { flex: 1; min-width: 200px; padding: 10px 14px; }
+
+    .players-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .player-chip.active-turn {
+      background: linear-gradient(135deg, rgba(255, 30, 86, 0.28), rgba(155, 93, 229, 0.28));
+      border-color: var(--primary);
+      box-shadow: 0 0 18px rgba(255, 30, 86, 0.35);
+      transform: scale(1.04);
+    }
+
+    .chip-remove {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+    }
+    .chip-remove:hover { color: #ff4d79; }
+
+    /* INTENSITY SELECTOR */
+    .intensity-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .intensity-btn {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .intensity-btn:hover { background: var(--bg-card); color: #fff; }
+    .intensity-btn.active {
+      background: linear-gradient(135deg, rgba(255, 30, 86, 0.25), rgba(155, 93, 229, 0.25));
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(255, 30, 86, 0.25);
+    }
+
+    /* CATEGORY FILTER PILLS */
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .pill.active, .pill:hover {
+      background: var(--secondary);
+      color: #050811;
+      border-color: var(--secondary);
+    }
+
+    /* MAIN CARD STAGE */
+    .stage-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .turn-indicator {
+      text-align: center;
+      margin-bottom: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .flashcard {
+      position: relative;
+      min-height: 330px;
+      background: linear-gradient(145deg, #211142, #120826);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 28px;
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.35s ease, border-color 0.3s ease;
+    }
+
+    .flashcard.pop { animation: cardPop 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes cardPop {
+      0% { transform: scale(0.94) rotate(-1deg); opacity: 0.7; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .card-top-tags {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      background: rgba(255, 30, 86, 0.2);
+      border: 1px solid rgba(255, 30, 86, 0.45);
+      color: #ff85a3;
+    }
+
+    .card-tag.level {
+      background: rgba(0, 245, 212, 0.14);
+      border-color: rgba(0, 245, 212, 0.35);
+      color: var(--secondary);
+    }
+
+    .card-prompt {
+      font-size: clamp(21px, 3.6vw, 29px);
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 24px 0;
+      color: #fff;
+    }
+
+    .card-footer-info {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    /* VERDAD O RETO DUAL BUTTONS */
+    .vor-choice-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .btn-verdad {
+      background: linear-gradient(135deg, #00bbf9, #00f5d4);
+      color: #041019;
+      font-size: 16px;
+      padding: 15px;
+    }
+
+    .btn-reto {
+      background: linear-gradient(135deg, #ff1e56, #ff7b00);
+      color: #fff;
+      font-size: 16px;
+      padding: 15px;
+    }
+
+    /* ¿QUÉ PREFIERES? INTERACTIVE OPTIONS */
+    .qp-options {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .qp-option-btn {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .qp-option-btn:hover {
+      background: rgba(0, 245, 212, 0.15);
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+    }
+
+    .qp-option-btn.selected-a {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.25), rgba(0, 187, 249, 0.25));
+      border-color: var(--secondary);
+    }
+
+    .qp-option-btn.selected-b {
+      background: linear-gradient(135deg, rgba(255, 30, 86, 0.28), rgba(255, 123, 0, 0.25));
+      border-color: var(--primary);
+    }
+
+    /* COPA DE REY VISUAL */
+    .king-card-symbol {
+      font-family: var(--font-display);
+      font-size: 54px;
+      line-height: 1;
+      color: var(--accent);
+      text-shadow: 0 0 24px rgba(255, 183, 3, 0.45);
+      margin-bottom: 4px;
+    }
+
+    .king-cups-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 183, 3, 0.14);
+      border: 1px solid rgba(255, 183, 3, 0.4);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* LA BOMBA VISUAL */
+    .bomb-pulse {
+      font-size: 56px;
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .bomb-pulse.ticking {
+      animation: bombShake 0.45s infinite alternate;
+    }
+
+    .bomb-pulse.exploded {
+      animation: explodePop 0.5s ease;
+    }
+
+    @keyframes bombShake {
+      0% { transform: scale(1) rotate(-6deg); }
+      100% { transform: scale(1.14) rotate(6deg); }
+    }
+
+    @keyframes explodePop {
+      0% { transform: scale(0.7); }
+      50% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+
+    /* FLOATING RULETA EXPRESS BUTTON */
+    .ruleta-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      z-index: 45;
+      background: linear-gradient(135deg, var(--accent), #ff5400);
+      color: #140800;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 130, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .ruleta-fab:hover { transform: translateY(-3px) scale(1.03); }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 2, 10, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .wheel-display {
+      margin: 20px 0;
+      padding: 24px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 3, 15, 0.82);
+      border: 2px dashed var(--accent);
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      min-height: 110px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* ADMIN PANEL */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .admin-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .panel-box h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 0.6px;
+      margin-bottom: 16px;
+    }
+
+    .perm-checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .users-table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .perm-pill-mini {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      margin: 2px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .perm-on { background: rgba(0, 245, 212, 0.16); color: var(--secondary); border-color: rgba(0, 245, 212, 0.35); }
+    .perm-off { background: rgba(255, 255, 255, 0.05); color: #7e6f99; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #1d1038;
+      border: 1px solid var(--secondary);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar" id="topbar">
+    <div class="brand" onclick="goHome()">
+      <div class="brand-badge">🍻</div>
+      <div>
+        <div class="brand-title">BORAXO</div>
+        <div class="brand-sub">Club de Juegos</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions" id="topbarActions">
+      <span id="userBadge" class="meta-tag hidden"></span>
+      <button id="btnAdminNav" class="btn btn-accent btn-sm hidden" onclick="showView('adminView')">⚙️ Panel Admin</button>
+      <button id="btnCatalogNav" class="btn btn-ghost btn-sm hidden" onclick="showView('hubView')">🎮 Juegos</button>
+      <button id="btnLogout" class="btn btn-danger btn-sm hidden" onclick="logout()">Salir</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: LOGIN -->
+  <section id="loginView" class="view active">
+    <div class="login-wrapper">
+      <div class="login-card">
+        <div style="font-size: 44px; margin-bottom: 6px;">🔥🍻</div>
+        <div class="login-logo">BORAXO</div>
+        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">
+          Ingresa tus credenciales para encender la previa.
+        </p>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Usuario o Correo</label>
+            <input type="text" id="loginUser" class="input" placeholder="Ej. Andy o tu correo" required />
+          </div>
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" id="loginPass" class="input" placeholder="••••••••" required />
+          </div>
+          <button type="submit" id="btnLoginSubmit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+            Entrar a la Juerga 🚀
+          </button>
+        </form>
+
+        <!-- OTP STEP (Si el backend pide verificación) -->
+        <div id="otpBox" class="hidden" style="margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border);">
+          <p style="font-size: 13px; color: var(--secondary); margin-bottom: 10px;">
+            Te enviamos un código de 5 dígitos a tu correo vinculado.
+          </p>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="otpCodeInput" class="input" maxlength="5" placeholder="Código 5 dígitos" />
+            <button type="button" class="btn btn-secondary" onclick="verifyOtp()">Validar</button>
+          </div>
+        </div>
+
+        <p id="loginError" style="color: #ff6b8b; font-size: 13px; font-weight: 700; margin-top: 14px;"></p>
+
+        <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted);">
+          ¿Aún no tienes cuenta?
+          <a href="#" id="whatsappHelpLink" target="_blank" style="color: var(--secondary); font-weight: 700; text-decoration: none;">
+            Pide tu acceso por WhatsApp 💬
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: HUB / CATÁLOGO DE JUEGOS -->
+  <section id="hubView" class="view">
+    <div class="container">
+      <div id="adminSimBanner" class="sim-banner hidden">
+        <div>
+          <strong>👁️ Vista Cliente Activa:</strong> Estás viendo el catálogo tal como lo ve un jugador.
+        </div>
+        <button class="btn btn-accent btn-sm" onclick="showView('adminView')">Volver al Panel Admin</button>
+      </div>
+
+      <div class="hero-hub">
+        <div class="hero-pill">⚡ 7 MODOS DE JUEGO • +700 CARTAS Y RETOS</div>
+        <h1>ELIGE TU VENENO ESTA NOCHE</h1>
+        <p>Selecciona un juego del catálogo, agrega a tus amigos y ajusta la intensidad desde previas suaves hasta descontrol total.</p>
+      </div>
+
+      <div id="gamesCatalogGrid" class="games-grid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: SALA DE JUEGO -->
+  <section id="gameView" class="view">
+    <div class="container">
+      <div class="room-header">
+        <div class="room-title-group">
+          <button class="btn btn-ghost btn-sm" onclick="exitGameRoom()">← Catálogo</button>
+          <div>
+            <h2 id="roomGameTitle">Juego</h2>
+            <span id="roomGameSub" style="font-size: 12px; color: var(--text-muted);">Modo activo</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <span id="deckCounterBadge" class="meta-tag">Carta 1 / 50</span>
+          <button class="btn btn-ghost btn-sm" onclick="shuffleCurrentDeck()">🔀 Mezclar</button>
+        </div>
+      </div>
+
+      <!-- PARTICIPANTES -->
+      <div class="players-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+          <span style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--secondary);">
+            👥 Jugadores en la mesa (<span id="playerCountLabel">0</span>)
+          </span>
+          <span style="font-size: 12px; color: var(--text-muted);">
+            Opcional: agrégalos para turnos automáticos y salvavidas
+          </span>
+        </div>
+        <form class="players-form" onsubmit="addPlayer(event)">
+          <input type="text" id="newPlayerName" class="input" placeholder="Nombre del jugador (ej. Andy, Fer, Yasa...)" maxlength="22" />
+          <button type="submit" class="btn btn-secondary btn-sm">+ Agregar</button>
+        </form>
+        <div id="playersChips" class="players-chips"></div>
+      </div>
+
+      <!-- INTENSIDADES -->
+      <div id="intensityBar" class="intensity-bar">
+        <button class="intensity-btn active" data-level="previas" onclick="setIntensity('previas')">🍻 Previas</button>
+        <button class="intensity-btn" data-level="picante" onclick="setIntensity('picante')">🔥 Picante</button>
+        <button class="intensity-btn" data-level="extremo" onclick="setIntensity('extremo')">😈 Vamo' con todo</button>
+        <button class="intensity-btn" data-level="mix" onclick="setIntensity('mix')">🎲 Yo elijo (Mix)</button>
+      </div>
+
+      <!-- CATEGORÍAS DINÁMICAS -->
+      <div id="categoryPills" class="filter-pills"></div>
+
+      <!-- ESCENARIO PRINCIPAL -->
+      <div class="stage-wrapper">
+        <div id="turnIndicator" class="turn-indicator"></div>
+
+        <div id="flashcard" class="flashcard">
+          <div class="card-top-tags">
+            <span id="cardCategoryTag" class="card-tag">CATEGORÍA</span>
+            <span id="cardLevelTag" class="card-tag level">PREVIAS</span>
+          </div>
+
+          <!-- CONTENIDO ESTÁNDAR DE CARTA -->
+          <div id="standardCardBody" style="width: 100%;">
+            <div id="kingSymbolBox" class="king-card-symbol hidden">👑 A</div>
+            <div id="cardPromptText" class="card-prompt">Cargando carta...</div>
+            <div id="kingCupCounterBox" class="hidden" style="margin-top: 10px;">
+              <span class="king-cups-meter">🏆 Reyes acumulados: <span id="kingCounterVal">0</span> / 4</span>
+            </div>
+          </div>
+
+          <!-- CONTENIDO ESPECIAL: ¿QUÉ PREFIERES? -->
+          <div id="quePrefieresBody" class="hidden" style="width: 100%;">
+            <div style="font-size: 13px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">
+              ⚖️ ¿QUÉ PREFIERES? — LA MINORÍA TOMA
+            </div>
+            <div class="qp-options">
+              <button type="button" id="qpBtnA" class="qp-option-btn" onclick="selectQpOption('A')">
+                <span id="qpTextA">Opción A</span>
+                <span style="font-size: 12px; color: var(--secondary);">OPCIÓN A</span>
+              </button>
+              <button type="button" id="qpBtnB" class="qp-option-btn" onclick="selectQpOption('B')">
+                <span id="qpTextB">Opción B</span>
+                <span style="font-size: 12px; color: var(--primary);">OPCIÓN B</span>
+              </button>
+            </div>
+            <div id="qpResultNote" style="font-size: 13px; color: var(--text-muted); font-weight: 600;">
+              Voten en la mesa: ¡quienes elijan la opción menos votada toman 2 tragos!
+            </div>
+          </div>
+
+          <!-- CONTENIDO ESPECIAL: LA BOMBA -->
+          <div id="bombaBody" class="hidden" style="width: 100%;">
+            <div id="bombEmoji" class="bomb-pulse">💣</div>
+            <div id="bombPromptText" class="card-prompt" style="margin: 14px 0;">
+              Di una marca de cerveza antes de que explote
+            </div>
+            <div id="bombStatusText" style="font-size: 14px; font-weight: 700; color: var(--accent);">
+              ¡Presiona "Encender Mecha" y pásalo rápido!
+            </div>
+            <div style="margin-top: 14px; display: flex; justify-content: center; gap: 10px;">
+              <button type="button" id="btnStartBomb" class="btn btn-primary btn-sm" onclick="startBombTimer()">🔥 Encender Mecha</button>
+              <button type="button" id="btnStopBomb" class="btn btn-ghost btn-sm hidden" onclick="stopBombTimer()">⏹️ Detener</button>
+            </div>
+          </div>
+
+          <div id="cardFooterInfo" class="card-footer-info">
+            Toca "Siguiente Carta" para continuar
+          </div>
+        </div>
+
+        <!-- CONTROLES VERDAD O RETO -->
+        <div id="vorChoiceBar" class="vor-choice-bar hidden">
+          <button class="btn btn-verdad" onclick="drawVorCard('VERDAD')">💬 VERDAD</button>
+          <button class="btn btn-reto" onclick="drawVorCard('RETO')">⚡ RETO</button>
+        </div>
+
+        <!-- CONTROLES GENERALES -->
+        <div class="stage-controls" id="generalStageControls">
+          <button id="btnLifeline" class="btn btn-accent hidden" onclick="useLifeline()">🛟 Usar Salvavidas</button>
+          <button id="btnNextCard" class="btn btn-primary" style="padding: 14px 28px; font-size: 16px;" onclick="nextCard()">
+            Siguiente Carta ➡️
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: PANEL ADMIN -->
+  <section id="adminView" class="view">
+    <div class="container">
+      <div class="room-header">
+        <div>
+          <h2 style="font-family: var(--font-display); font-size: 30px;">👑 PANEL SUPERUSUARIO BORAXO</h2>
+          <span style="font-size: 13px; color: var(--text-muted);">Gestiona accesos, permisos por juego y WhatsApp comercial</span>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="enterClientSimulation()">👁️ Ver como Cliente</button>
+          <button class="btn btn-ghost btn-sm" onclick="exportUsersCsv()">📥 Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- CREAR USUARIO + CONFIG -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="panel-box">
+            <h3>➕ Crear Nuevo Acceso</h3>
+            <form onsubmit="adminCreateUser(event)">
+              <div class="form-group">
+                <label>Usuario</label>
+                <input type="text" id="admNewUser" class="input" placeholder="Ej. Carlos2026" required />
+              </div>
+              <div class="form-group">
+                <label>Contraseña</label>
+                <input type="text" id="admNewPass" class="input" placeholder="Clave de acceso" required />
+              </div>
+              <div class="form-group">
+                <label>Correo (para verificación)</label>
+                <input type="email" id="admNewEmail" class="input" placeholder="cliente@gmail.com" required />
+              </div>
+              <div class="form-group">
+                <label>Nota / Etiqueta</label>
+                <input type="text" id="admNewNote" class="input" placeholder="Ej. Pack Full Yape" />
+              </div>
+
+              <label style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Juegos Habilitados:</label>
+              <div class="perm-checks" id="admCreatePerms"></div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Guardar Usuario</button>
+            </form>
+          </div>
+
+          <div class="panel-box">
+            <h3>💬 WhatsApp de Ventas</h3>
+            <div class="form-group">
+              <label>Número con código de país (sin +)</label>
+              <input type="text" id="admWhatsappInput" class="input" placeholder="51999999999" />
+            </div>
+            <button class="btn btn-secondary btn-sm" style="width: 100%;" onclick="saveWhatsappConfig()">Actualizar WhatsApp</button>
+          </div>
+        </div>
+
+        <!-- TABLA DE USUARIOS -->
+        <div class="panel-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h3 style="margin: 0;">📋 Usuarios Registrados</h3>
+            <button class="btn btn-ghost btn-sm" onclick="syncUsersFromCloud()">🔄 Sincronizar</button>
+          </div>
+          <div class="users-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Usuario</th>
+                  <th>Correo</th>
+                  <th>Juegos Activos (clic para alternar)</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING RULETA EXPRESS -->
+  <button id="ruletaFab" class="ruleta-fab hidden" onclick="openRuletaModal()">
+    🎡 Castigo Express
+  </button>
+
+  <!-- MODAL RULETA EXPRESS -->
+  <div id="ruletaModal" class="modal-backdrop" onclick="if(event.target===this) closeRuletaModal()">
+    <div class="modal-box">
+      <h3 style="font-family: var(--font-display); font-size: 30px; color: var(--accent);">🎡 RULETA DE CASTIGO EXPRESS</h3>
+      <p id="ruletaSubtitle" style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+        Castigo rápido adaptado al nivel actual
+      </p>
+      <div id="wheelDisplay" class="wheel-display">
+        Presiona "¡Girar Ruleta!" para lanzar un castigo aleatorio
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button class="btn btn-accent" onclick="spinRuleta()">🎲 ¡Girar Ruleta!</button>
+        <button class="btn btn-ghost" onclick="closeRuletaModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DESBLOQUEO WHATSAPP -->
+  <div id="unlockModal" class="modal-backdrop" onclick="if(event.target===this) closeUnlockModal()">
+    <div class="modal-box">
+      <div style="font-size: 46px; margin-bottom: 8px;">🔒</div>
+      <h3 id="unlockGameTitle" style="font-family: var(--font-display); font-size: 28px;">Juego Bloqueado</h3>
+      <p style="color: var(--text-muted); font-size: 14px; margin: 12px 0 20px;">
+        Este modo no está activo en tu plan actual. Escríbenos por WhatsApp para desbloquearlo al instante.
+      </p>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <a id="unlockWaBtn" href="#" target="_blank" class="btn btn-secondary">💬 Desbloquear por WhatsApp</a>
+        <button class="btn btn-ghost" onclick="closeUnlockModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN PRINCIPAL Y CATÁLOGO DE 7 JUEGOS
+    // =========================================================================
+    const APPS_SCRIPT_URL = ""; // Pega aquí tu URL de Google Apps Script si usas backend en la nube
+    const ADMIN_USER = "VISION-CORP";
+    const ADMIN_PASS = "2026-BORAXO-PRO";
+
+    const GAMES_CATALOG = [
+      {
+        id: "juerga_hot",
+        title: "JUERGA: Edición Hot",
+        icon: "🔥",
+        desc: "El clásico explosivo de BORAXO: retos candentes, verdades sin filtro, votaciones, reglas y todos toman.",
+        tags: ["+130 Cartas", "3 Niveles", "Grupal"],
+        categories: ["TODOS", "TODOS TOMAN", "REGLA", "VERDAD PICANTE", "VOTACIÓN", "RETO HOT"]
+      },
+      {
+        id: "yo_nunca",
+        title: "YO NUNCA NUNCA",
+        icon: "🍻",
+        desc: "Confesiones nocturnas, amores ocultos, travesuras y secretos de fiesta. Si lo hiciste, tomas.",
+        tags: ["+140 Cartas", "Confesiones", "Sin Filtro"],
+        categories: ["TODOS", "MENTIRAS Y TRAVESURAS", "AMOR Y EXS", "FIESTA Y DESCONTROL", "PICANTE Y SECRETOS"]
+      },
+      {
+        id: "verdad_reto",
+        title: "VERDAD O RETO",
+        icon: "⚡",
+        desc: "Elige Verdad o Reto en cada turno. Incluye 2 salvavidas por jugador para escapar de retos imposibles.",
+        tags: ["+160 Cartas", "Con Salvavidas", "Intenso"],
+        categories: ["TODOS", "VERDAD", "RETO"]
+      },
+      {
+        id: "todos_uno",
+        title: "Todos para uno, Uno para todos",
+        icon: "🎲",
+        desc: "El jugador en turno tiene el poder: reparte tragos, impone reglas, arma duelos y decide destinos.",
+        tags: ["+140 Cartas", "Poderes", "Dinámico"],
+        categories: ["TODOS", "TRAGOS Y SHOTS", "REGLAS Y CASTIGOS", "RETOS Y DINÁMICAS", "AZAR Y GRUPAL"]
+      },
+      {
+        id: "que_prefieres",
+        title: "¿Qué Prefieres?",
+        icon: "⚖️",
+        desc: "Dilemas imposibles y comprometedores. Todos votan al mismo tiempo y la minoría paga con tragos.",
+        tags: ["Nuevo", "Dilemas", "Votación"],
+        categories: ["TODOS", "AMOR Y EXS", "FIESTA Y CAOS", "PICANTE Y HOT"]
+      },
+      {
+        id: "copa_rey",
+        title: "Copa de Rey",
+        icon: "👑",
+        desc: "Baraja virtual clásica (A hasta K): cada carta activa una regla legendaria y los 4 Reyes llenan la copa.",
+        tags: ["Nuevo", "Baraja A-K", "Clásico"],
+        categories: ["TODOS", "REGLAS CLÁSICAS", "ACCIÓN RÁPIDA", "COPA DEL REY"]
+      },
+      {
+        id: "la_bomba",
+        title: "La Bomba",
+        icon: "💣",
+        desc: "Temporizador oculto de mecha rápida. Responde la categoría y pasa el celular antes de que explote.",
+        tags: ["Nuevo", "Contrarreloj", "Adrenalina"],
+        categories: ["TODOS", "FIESTA Y TRAGOS", "CULTURA Y RAPIDEZ", "PICANTE EXPRESS"]
+      }
+    ];
+
+    // =========================================================================
+    // 2. BANCO COMPLETO DE CARTAS Y PREGUNTAS (7 JUEGOS INTEGRADOS)
+    // =========================================================================
+    const CARDS_DB = {
+      juerga_hot: {
+        previas: [
+          { cat: "TODOS TOMAN", text: "Toman todos los que hayan vuelto con su ex al menos una vez." },
+          { cat: "REGLA", text: "Durante 3 rondas nadie puede decir 'sí' ni 'no'. Quien se equivoque toma." },
+          { cat: "VERDAD PICANTE", text: "¿Cuál fue tu peor experiencia en una cita?" },
+          { cat: "TODOS TOMAN", text: "Toman todos los que estén solteros esta noche." },
+          { cat: "REGLA", text: "Antes de tomar, todos deben brindar mirando a los ojos a quien esté enfrente o repiten el trago." },
+          { cat: "VOTACIÓN", text: "¿Quién es el más coqueto cuando toma alcohol? Toma 2 tragos." },
+          { cat: "TODOS TOMAN", text: "Toman los que hayan mentido sobre su edad alguna vez." },
+          { cat: "VOTACIÓN", text: "¿Quién finge estar sobrio cuando ya está recontra tomado? Toma 2 tragos." },
+          { cat: "REGLA", text: "Prohibido usar el celular en la mesa. Quien lo mire toma 2 tragos." },
+          { cat: "RETO HOT", text: "Haz 10 sentadillas mientras tomas de tu vaso." },
+          { cat: "VOTACIÓN", text: "¿Quién es el alma de la fiesta hoy? Elige a 2 personas para que tomen." },
+          { cat: "TODOS TOMAN", text: "Toman los que hayan stalkeado a su ex esta semana." },
+          { cat: "VOTACIÓN", text: "¿Quién tarda más en arreglarse para salir? Toma 2 tragos." },
+          { cat: "TODOS TOMAN", text: "Toman los que hayan tenido un 'casi algo' que dolió más que un ex." },
+          { cat: "VOTACIÓN", text: "¿Quién es más probable que desaparezca de la fiesta sin avisar? Toma 2 tragos." },
+          { cat: "TODOS TOMAN", text: "Toman los que alguna vez dijeron 'ya no vuelvo a tomar'." },
+          { cat: "VERDAD PICANTE", text: "¿Con qué celebridad tendrías una cita sí o sí?" },
+          { cat: "RETO HOT", text: "Toma un trago sin usar las manos (que alguien te sostenga el vaso)." },
+          { cat: "VOTACIÓN", text: "¿Quién tiene los gustos más raros en el amor? Toma 2 tragos." },
+          { cat: "VERDAD PICANTE", text: "¿Has fingido alguna vez que te gustaba un regalo o una cita?" },
+          { cat: "VERDAD PICANTE", text: "¿Qué es lo primero que miras cuando conoces a alguien atractivo?" },
+          { cat: "RETO HOT", text: "Imita cómo coquetea la persona a tu izquierda." },
+          { cat: "TODOS TOMAN", text: "Toman los que hayan llorado por alguien que no valía la pena." },
+          { cat: "RETO HOT", text: "Abrázate con la persona a tu derecha durante 15 segundos." },
+          { cat: "RETO HOT", text: "Haz un brindis rimando con el nombre de la persona a tu izquierda o toma 2 tragos." },
+          { cat: "RETO HOT", text: "Sostén un hielo en la mano hasta que se derrita la mitad o tómate un shot." },
+          { cat: "RETO HOT", text: "Canta el coro de una canción romántica mirando fijamente a quien esté enfrente." },
+          { cat: "RETO HOT", text: "Deja que el jugador de tu derecha te dibuje algo en el brazo con lapicero." },
+          { cat: "RETO HOT", text: "Haz 15 segundos de pasarela como modelo profesional por toda la sala." },
+          { cat: "VERDAD PICANTE", text: "¿Cuál ha sido tu mayor papelón frente a un grupo de amigos?" },
+          { cat: "VERDAD PICANTE", text: "¿Qué es lo más tonto por lo que has discutido con una pareja o saliente?" },
+          { cat: "VERDAD PICANTE", text: "¿A quién de esta mesa le confiarías un secreto de vida o muerte?" },
+          { cat: "VERDAD PICANTE", text: "¿Cuál es tu red flag más evidente cuando empiezas a salir con alguien?" },
+          { cat: "VERDAD PICANTE", text: "¿Qué canción te pone de inmediato en modo fiesta sin importar dónde estés?" },
+          { cat: "TODOS TOMAN", text: "Toman todos los que hayan llegado hoy con ganas de amanecerse." },
+          { cat: "TODOS TOMAN", text: "Toman los que tengan más de 25 mensajes sin leer en WhatsApp." },
+          { cat: "TODOS TOMAN", text: "Toman los que hayan escuchado música triste esta semana." },
+          { cat: "TODOS TOMAN", text: "Toman todos los que nacieron entre enero y junio." },
+          { cat: "TODOS TOMAN", text: "Toman los que alguna vez perdieron las llaves de su casa." },
+          { cat: "VOTACIÓN", text: "¿Quién es el más dramático cuando cuenta una historia? El elegido toma 2 tragos." },
+          { cat: "REGLA", text: "Nadie puede cruzar los brazos ni las piernas durante 2 rondas; quien lo haga toma." },
+          { cat: "VOTACIÓN", text: "¿Quién tiene más cara de ángel pero es tremendo diablo? Toma 2 tragos." },
+          { cat: "REGLA", text: "Cada vez que alguien diga la palabra 'trago' o 'shot', debe tomar 1 sorbo." },
+          { cat: "VOTACIÓN", text: "¿Quién sería el peor compañero de viaje? El más votado reparte 2 tragos." }
+        ],
+        picante: [
+          { cat: "VOTACIÓN", text: "Señalen al más infiel del grupo. El más votado toma 3 tragos." },
+          { cat: "TODOS TOMAN", text: "Toman los que tengan fotos o videos comprometedores en su galería." },
+          { cat: "VOTACIÓN", text: "¿Quién tiene más probabilidad de terminar escribiéndole a su ex hoy? Toma 2 tragos." },
+          { cat: "RETO HOT", text: "Deja que la persona de enfrente revise tus últimos 3 chats de WhatsApp o toma 3 tragos." },
+          { cat: "VERDAD PICANTE", text: "¿Alguna vez te gustó la pareja de un amigo o amiga?" },
+          { cat: "RETO HOT", text: "Baila de forma sensual durante 15 segundos sin música." },
+          { cat: "VERDAD PICANTE", text: "¿Qué es lo más atrevido que has hecho por chat?" },
+          { cat: "RETO HOT", text: "Intercambia una prenda con la persona a tu derecha." },
+          { cat: "TODOS TOMAN", text: "Toman los que hayan besado a alguien en una fiesta sin saber su nombre." },
+          { cat: "TODOS TOMAN", text: "Toman los que hayan borrado mensajes para que nadie los vea." },
+          { cat: "VERDAD PICANTE", text: "¿Cuál es la mentira más grande que le dijiste a una pareja?" },
+          { cat: "RETO HOT", text: "Deja que alguien publique una historia en tu Instagram o toma un shot." },
+          { cat: "RETO HOT", text: "Dale un masaje en los hombros durante 20 segundos a quien esté a tu derecha." },
+          { cat: "VERDAD PICANTE", text: "¿Qué parte del cuerpo te atrae más en otra persona?" },
+          { cat: "REGLA", text: "En 3 rondas cada vez que alguien diga una grosería, toma 1 trago." },
+          { cat: "RETO HOT", text: "Muestra la última foto que te tomaste en el espejo." },
+          { cat: "RETO HOT", text: "Mira fijamente a los ojos a la persona de enfrente por 20 segundos sin reír; quien ría toma." },
+          { cat: "VERDAD PICANTE", text: "¿Cuál fue el mensaje más vergonzoso que enviaste borracho?" },
+          { cat: "RETO HOT", text: "Haz una pose de modelo sexy y deja que te tomen una foto." },
+          { cat: "TODOS TOMAN", text: "Toman los que hayan tenido un romance de verano o viaje." },
+          { cat: "RETO HOT", text: "Envía un emoji de fuego 🔥 al tercer contacto de tu Instagram." },
+          { cat: "VERDAD PICANTE", text: "¿Has usado alguna app de citas? Cuenta tu peor anécdota." },
+          { cat: "RETO HOT", text: "Manda un audio de 5 segundos diciendo 'Hoy no respondo por mis actos' a tu segundo chat." },
+          { cat: "RETO HOT", text: "Baila pegado durante 15 segundos con la persona que elija la mesa." },
+          { cat: "RETO HOT", text: "Deja que alguien elija una foto de tu galería para enviarla al grupo de amigos." },
+          { cat: "RETO HOT", text: "Dale un beso en la mano como galán antiguo a cada persona de la mesa." },
+          { cat: "RETO HOT", text: "Toma un trago directo del vaso de la persona a tu izquierda." },
+          { cat: "VERDAD PICANTE", text: "¿Cuál ha sido el beso más inesperado que diste en una fiesta?" },
+          { cat: "VERDAD PICANTE", text: "¿A quién de tus ex le aceptarías un café hoy mismo si te escribe?" },
+          { cat: "VERDAD PICANTE", text: "¿Qué es lo más atrevido que hiciste estando en una reunión familiar?" },
+          { cat: "VERDAD PICANTE", text: "¿Cuál es tu mayor debilidad física en alguien que te gusta?" },
+          { cat: "VERDAD PICANTE", text: "¿Alguna vez te quedaste con ganas de besar a alguien y nunca se lo dijiste?" },
+          { cat: "TODOS TOMAN", text: "Toman los que hayan besado a alguien en un auto estacionado." },
+          { cat: "TODOS TOMAN", text: "Toman los que tengan un chat en modo temporal o mensajes que desaparecen." },
+          { cat: "TODOS TOMAN", text: "Toman los que hayan salido con dos personas la misma semana." },
+          { cat: "TODOS TOMAN", text: "Toman los que alguna vez mandaron una indirecta en mejores amigos de Instagram." },
+          { cat: "TODOS TOMAN", text: "Toman los que hayan fingido estar dormidos para evitar una conversación incómoda." },
+          { cat: "VOTACIÓN", text: "¿Quién tiene más ganado 💋 oculto en Instagram? El elegido toma 2 tragos." },
+          { cat: "REGLA", text: "Durante 2 rondas todos deben hablar en diminutivo; quien falle toma." },
+          { cat: "VOTACIÓN", text: "¿Quién se enamora más rápido? El más votado brinda con quien tenga a su derecha." },
+          { cat: "REGLA", text: "Antes de tomar, debes guiñarle el ojo a alguien de la mesa o repites el trago." },
+          { cat: "VOTACIÓN", text: "¿Quién haría una locura por amor esta misma noche? Toma 3 tragos." }
+        ],
+        extremo: [
+          { cat: "RETO HOT", text: "Besa el cuello de la persona a tu izquierda durante 5 segundos o toma 2 tragos." },
+          { cat: "VERDAD PICANTE", text: "¿Cuál es el lugar más arriesgado donde has tenido intimidad? Si no respondes, fondo." },
+          { cat: "RETO HOT", text: "Quítate una prenda de vestir o tómate un shot puro." },
+          { cat: "VERDAD PICANTE", text: "¿Con quién de esta mesa tendrías una noche sin compromiso?" },
+          { cat: "RETO HOT", text: "Siéntate en las piernas de alguien del grupo hasta tu próximo turno." },
+          { cat: "RETO HOT", text: "Dale un beso en la mejilla bien cerca de los labios a quien elija el grupo." },
+          { cat: "VERDAD PICANTE", text: "¿Cuál es tu fetiche o fantasía secreta más fuerte?" },
+          { cat: "RETO HOT", text: "Susúrrale al oído algo bien atrevido a la persona de tu izquierda." },
+          { cat: "VERDAD PICANTE", text: "¿Has tenido algo con alguien de este grupo en secreto?" },
+          { cat: "RETO HOT", text: "Muerde suavemente el lóbulo de la oreja de la persona que elijas o toma 3 tragos." },
+          { cat: "VERDAD PICANTE", text: "¿Alguna vez te atraparon en pleno acto?" },
+          { cat: "TODOS TOMAN", text: "Toman todos los que hoy vinieron con ganas de descontrol total." },
+          { cat: "REGLA", text: "El dueño de esta carta es el Rey/Reina: puede mandar a tomar o dar un pico a alguien una vez por ronda." },
+          { cat: "VOTACIÓN", text: "¿Quién besa mejor según su cara? Ese elegido reparte 3 tragos o pide un pico." },
+          { cat: "RETO HOT", text: "Lame un poco de sal o limón del cuello de alguien o toma 2 shots." },
+          { cat: "TODOS TOMAN", text: "Toman los que tienen más de 2 chats archivados ocultos." },
+          { cat: "VERDAD PICANTE", text: "¿Alguna vez fuiste el 'cuerno' sin saberlo o sabiéndolo?" },
+          { cat: "VOTACIÓN", text: "¿Quién es el más fogoso de la mesa? Toma 2 tragos." },
+          { cat: "REGLA", text: "Prohibido decir nombres propios hasta tu próximo turno; quien falle toma shot." },
+          { cat: "TODOS TOMAN", text: "Toman los que han tenido una noche que no recuerdan por completo." },
+          { cat: "VOTACIÓN", text: "¿Quién terminaría en una situación comprometedora hoy? Toma 2 tragos." },
+          { cat: "VERDAD PICANTE", text: "¿Qué secreto tuyo jamás le contarías a tus padres?" },
+          { cat: "RETO HOT", text: "Brinda con todos, dale un beso en la mejilla a quien elijas y tómate el fondo." },
+          { cat: "TODOS TOMAN", text: "¡Fondo colectivo! Todos toman para cerrar la ronda candente." },
+          { cat: "RETO HOT", text: "Date un pico de 3 segundos con quien saque el número más alto o tómate 2 shots." },
+          { cat: "RETO HOT", text: "Deja que la persona a tu derecha te dé un beso en el cuello durante 5 segundos." },
+          { cat: "RETO HOT", text: "Quítate dos prendas o accesorios ahora mismo o haz fondo a tu vaso." },
+          { cat: "RETO HOT", text: "Siéntate encima de quien elija el grupo mientras ambos se toman un shot." },
+          { cat: "RETO HOT", text: "Recrea tu pose más atrevida junto a la persona que tengas enfrente por 10 segundos." },
+          { cat: "VERDAD PICANTE", text: "¿Con quién de esta mesa sientes más tensión sexual o química?" },
+          { cat: "VERDAD PICANTE", text: "¿Cuál es la experiencia más candente que tuviste fuera de una cama?" },
+          { cat: "VERDAD PICANTE", text: "¿Qué es lo más prohibido que te gustaría probar en la intimidad?" },
+          { cat: "VERDAD PICANTE", text: "¿Alguna vez tuviste un encuentro secreto mientras había gente en la habitación de al lado?" },
+          { cat: "VERDAD PICANTE", text: "Si tuvieras que elegir a alguien de aquí para encerrarte 1 hora a solas, ¿quién sería?" },
+          { cat: "TODOS TOMAN", text: "Toman 2 tragos los que hayan tenido un encuentro sin ropa en una fiesta o viaje." },
+          { cat: "TODOS TOMAN", text: "Toman los que alguna vez grabaron o se tomaron fotos subidas de tono." },
+          { cat: "TODOS TOMAN", text: "Toman 2 tragos los que hoy aceptarían un pico sin pensarlo dos veces." },
+          { cat: "TODOS TOMAN", text: "Toman los que hayan sido infieles o estado con alguien comprometido." },
+          { cat: "TODOS TOMAN", text: "Todos chocan vasos arriba y toman 3 segundos seguidos sin respirar." },
+          { cat: "VOTACIÓN", text: "¿Quién aguanta menos sin dar un beso hoy? El elegido da un pico o toma 2 shots." },
+          { cat: "REGLA", text: "El dueño de esta carta puede ordenar un abrazo pegado o beso en la mejilla cuando quiera." },
+          { cat: "VOTACIÓN", text: "¿Quién tiene los secretos más oscuros de toda la mesa? Toma 2 shots." },
+          { cat: "REGLA", text: "Prohibido decir groserías o apodos; quien se equivoque toma shot y cumple reto corto." },
+          { cat: "VOTACIÓN", text: "¿Quién sería el primero en quitarse la ropa en una fiesta privada? Toma 2 shots." }
+        ]
+      },
+
+      yo_nunca: {
+        previas: [
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he fingido estar enfermo para no ir a estudiar o trabajar." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he vuelto con un ex después de jurar que jamás lo haría." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he stalkeado a alguien usando una cuenta falsa." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca me he enamorado de un amigo o amiga cercana." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he entrado sin invitación a una fiesta." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he fingido que me gustó una comida para no quedar mal." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he bloqueado a alguien y luego lo desbloqueé a los pocos días." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he hecho 'ghosting' después de una buena cita." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he recibido 'ghosting' de alguien que me encantaba." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he cantado karaoke a todo pulmón sin saber la letra." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he tenido una cita a ciegas." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he guardado regalos o cartas de un ex." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he fingido estar hablando por teléfono para evitar saludar a alguien." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca me he metido a una piscina con ropa." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he escrito un mensaje largo borracho y lo borré antes de enviarlo." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he fingido que sabía de qué hablaban en una conversación." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he tenido un amor platónico imposible." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he besado a alguien bajo la lluvia." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca me he quedado sin dinero para regresar a casa después de salir." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he probado una bebida que odié pero seguí tomando." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he subido una indirecta en redes sociales para alguien específico." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca me he reído en un momento muy serio." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he hecho una promesa borracho que nunca cumplí." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he dicho 'estoy llegando' cuando recién me estaba bañando." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he fingido que no vi un mensaje durante días." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca me he quedado encerrado fuera de mi casa." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he llorado viendo una película romántica o animada." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he hecho un brindis inventado solo para tomar." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca me he enamorado a primera vista." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he perdido la voz de tanto gritar en un concierto o fiesta." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he buscado mi propio nombre en Google." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he ganado una apuesta importante." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he escrito el nombre de mi crush junto al mío para ver cómo sonaba." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he seguido a la nueva pareja de mi ex solo para curiosear." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he dedicado una canción y luego me arrepentí." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he confundido el nombre de la persona con la que salía." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he tenido una cita donde uno de los dos se quedó sin tema de conversación." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he culpado al tráfico cuando en realidad me quedé dormido." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he fingido que se fue el internet en medio de una llamada." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he copiado en un examen importante." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he usado una foto vieja fingiendo que era de ese mismo día." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he dicho 'ya voy saliendo' estando todavía en pijama." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he terminado siendo el psicólogo de un amigo borracho." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he pedido comida rápida a las 4 de la mañana después de salir." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he bailado una canción que juraba odiar." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he organizado una previa que terminó mejor que la fiesta." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he perdido una prenda de ropa en una reunión." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he tenido un amor secreto en el colegio o la universidad." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he guardado capturas de pantalla comprometedoras por si acaso." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he sentido mariposas por alguien que apenas conocí." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he revisado el horóscopo para ver si era compatible con alguien." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he querido saber qué piensan realmente de mí en esta mesa." }
+        ],
+        picante: [
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he revisado el celular de mi pareja sin permiso." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca me he quedado dormido en una fiesta por tomar demasiado." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he dicho 'te amo' sin sentirlo realmente." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he robado un vaso o copa de un bar o discoteca." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca me he escapado de casa para salir de fiesta." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he llorado en el baño de una fiesta." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he mentido sobre con quién estaba saliendo." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca me he besado con alguien en un cine." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he tomado alcohol antes del mediodía." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca me he caído en público por estar tomado." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca me he arrepentido al día siguiente de algo que hice en una fiesta." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he tenido un crush con un profesor o jefe." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he perdido el celular o la billetera en una salida nocturna." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he tenido una pelea por celos." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he coqueteado para conseguir tragos gratis." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he llegado directo de una fiesta a clases o al trabajo." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he revisado la última hora de conexión de alguien cada 5 minutos." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he bailado encima de una silla o mesa." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca me he puesto celoso de un amigo de mi pareja." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he tenido una cita que duró menos de 20 minutos." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he usado la ropa de mi pareja o ex." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he mentido diciendo que tenía pareja para rechazar a alguien." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he ocultado compras o salidas a mi pareja o familia." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he fingido que me quedé sin batería para desaparecer." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he hecho trampa en un juego de mesa o cartas." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca me he tomado una selfie llorando." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he besado a alguien solo para darle celos a otra persona." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he tenido un 'amigo con derechos' por más de tres meses." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he vuelto a escribirle a alguien de madrugada después de tomar." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he mantenido una relación oculta de mi grupo de amigos." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he aceptado salir con alguien sabiendo que le gustaba a un amigo." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he inventado una emergencia para escapar de una mala cita." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he puesto una clave falsa o cambiado el nombre de un contacto." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he entrado a un lugar VIP sin tener entrada." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he mentido sobre mi experiencia amorosa para impresionar." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he leído conversaciones ajenas cuando dejaron el celular desbloqueado." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he hecho fondo blanco por presión del grupo." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he terminado en otra ciudad o distrito sin haberlo planeado." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he mezclado más de cuatro tipos de trago en una sola noche." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he subido una historia borracho y la borré al despertar." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca me he quedado sin zapatos en medio de una fiesta." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he coqueteado con alguien solo por aburrimiento." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he recibido un mensaje subido de tono en un lugar público." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he tenido ganas de escapar de una reunión a solas con alguien." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he dejado un chupetón o marca visible sin querer." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he tenido una conversación hot por nota de voz." }
+        ],
+        extremo: [
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he besado a dos personas distintas en la misma noche." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he enviado un mensaje o foto comprometedora a la persona equivocada." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he tenido un sueño subido de tono con alguien de este grupo." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he mentido en este juego para salvarme de tomar." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he tenido una aventura de una sola noche." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he mentido sobre mi pasado íntimo o amoroso." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he tenido dos 'casi algos' al mismo tiempo." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he enviado una foto íntima o muy atrevida." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he probado algo prohibido por curiosidad." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he tenido un secreto candente que nadie en esta sala sabe." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he perdonado una infidelidad." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he sido infiel." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca me he tomado más de 5 shots seguidos." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he aceptado salir con alguien solo por atracción física." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca me he despertado sin saber dónde estaba ni qué hora era." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he tenido una discusión fuerte en plena fiesta." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he besado al ex de un conocido." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he guardado el contacto de alguien con un nombre falso." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he sentido ganas de besar a alguien de esta mesa." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he tenido una resaca de dos días." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he querido repetir una noche loca con alguien del pasado." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he brindado por una noche sin límites como esta." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he estado en un triángulo amoroso sin querer salir de ahí." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he tenido un reencuentro íntimo con un ex teniendo pareja actual." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he besado a alguien en una fiesta teniendo pareja esperando en casa." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he tenido química con dos hermanos o primos." },
+          { cat: "AMOR Y EXS", text: "Yo nunca nunca he terminado una relación por mensaje de texto." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he jurado por mi vida algo que era completamente mentira." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he tenido una cuenta secreta en redes para cosas prohibidas." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he negado un beso o aventura que todo el mundo vio." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he fingido estar más borracho de lo que estaba para hacer algo atrevido." },
+          { cat: "MENTIRAS Y TRAVESURAS", text: "Yo nunca nunca he borrado el historial completo antes de prestar mi teléfono." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he tenido lagunas mentales de más de 3 horas tras beber." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca me he despertado en una casa desconocida después de una juerga." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he terminado besando a alguien en la pista delante de todos." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he sido expulsado de un bar o discoteca." },
+          { cat: "FIESTA Y DESCONTROL", text: "Yo nunca nunca he hecho un reto extremo por un trago gratis." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he tenido intimidad en un auto." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he jugado strip poker o un juego donde se quitan prendas." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he tenido algo con alguien mayor por más de 10 años." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he cumplido una fantasía que antes me daba vergüenza admitir." },
+          { cat: "PICANTE Y SECRETOS", text: "Yo nunca nunca he salido sin ropa interior a una fiesta o cita." }
+        ]
+      },
+
+      verdad_reto: {
+        previas: [
+          { cat: "RETO", text: "Haz 15 lagartijas o tómate 2 tragos." },
+          { cat: "RETO", text: "Habla cantando todo lo que digas hasta tu siguiente turno." },
+          { cat: "RETO", text: "Baila como robot durante 20 segundos en el centro." },
+          { cat: "VERDAD", text: "¿A quién llamarías primero si te metes en un problema grave?" },
+          { cat: "RETO", text: "Toma un trago con la mano izquierda usando solo dos dedos." },
+          { cat: "VERDAD", text: "¿Cuál es tu peor defecto cuando te enojas?" },
+          { cat: "RETO", text: "Imita a un miembro de la mesa hasta que alguien adivine quién es." },
+          { cat: "VERDAD", text: "¿Qué es lo más caro que has roto o perdido?" },
+          { cat: "RETO", text: "Haz una declaración de amor dramática a tu vaso y bébelo." },
+          { cat: "RETO", text: "Permite que alguien te peine como quiera." },
+          { cat: "VERDAD", text: "¿Qué harías si ganaras la lotería mañana?" },
+          { cat: "RETO", text: "Di el abecedario al revés; si fallas, tomas 2 tragos." },
+          { cat: "VERDAD", text: "¿Cuál es la excusa más tonta que inventaste para cancelar un plan?" },
+          { cat: "RETO", text: "Mantente en plancha (plank) durante 25 segundos." },
+          { cat: "VERDAD", text: "¿Qué cualidad valoras más en un amigo?" },
+          { cat: "VERDAD", text: "¿Cuál es tu mayor miedo respecto al futuro?" },
+          { cat: "RETO", text: "Cuenta un chiste malo; si nadie se ríe, tomas." },
+          { cat: "VERDAD", text: "¿Qué canción escuchas cuando estás triste?" },
+          { cat: "RETO", text: "Haz 10 saltos de tijera gritando el nombre de tu bebida favorita." },
+          { cat: "VERDAD", text: "¿Cuál ha sido el mejor día de tu vida hasta ahora?" },
+          { cat: "RETO", text: "Deja que el jugador de tu derecha escriba una palabra en tu mano." },
+          { cat: "VERDAD", text: "¿Qué es algo que todos aman pero tú detestas?" },
+          { cat: "RETO", text: "Actúa como comentarista de fútbol narrando lo que pasa en la mesa." },
+          { cat: "VERDAD", text: "¿Cuál fue tu apodo más vergonzoso de niño?" },
+          { cat: "RETO", text: "Toma un trago sin doblar los codos." },
+          { cat: "VERDAD", text: "¿Qué talento oculto tienes que casi nadie conoce?" },
+          { cat: "RETO", text: "Haz tu mejor cara de foto de DNI y manténla 15 segundos." },
+          { cat: "VERDAD", text: "¿Cuál es tu placer culposo musical?" },
+          { cat: "VERDAD", text: "¿Qué cambiarías de tu personalidad si pudieras?" },
+          { cat: "RETO", text: "No puedes reírte ni sonreír durante toda la siguiente ronda." },
+          { cat: "VERDAD", text: "¿Has tenido alguna experiencia paranormal o inexplicable?" },
+          { cat: "RETO", text: "Camina en línea recta con los ojos cerrados de ida y vuelta." },
+          { cat: "VERDAD", text: "¿Cuál es la comida más rara que has probado?" },
+          { cat: "RETO", text: "Canta el coro de tu canción favorita con voz de ópera." },
+          { cat: "VERDAD", text: "¿Quién de aquí sobreviviría menos en una isla desierta?" },
+          { cat: "RETO", text: "Choca los cinco con todos mientras dices 'Soy leyenda'." },
+          { cat: "VERDAD", text: "¿Qué serie o película has visto más de 3 veces?" },
+          { cat: "RETO", text: "Habla en tercera persona hasta que vuelva tu turno." },
+          { cat: "VERDAD", text: "¿Cuál es tu bebida favorita para una noche de fiesta?" },
+          { cat: "VERDAD", text: "¿Qué consejo le darías a tu yo de hace 5 años?" },
+          { cat: "VERDAD", text: "¿Cuál es la mentira más blanca que dices casi todas las semanas?" },
+          { cat: "VERDAD", text: "¿Qué es lo más vergonzoso que tienes guardado en tu historial de YouTube?" },
+          { cat: "VERDAD", text: "¿Cuál fue el peor regalo que te dieron y tuviste que agradecer sonriendo?" },
+          { cat: "VERDAD", text: "¿Quién de esta mesa crees que tiene el peor gusto musical?" },
+          { cat: "VERDAD", text: "¿Qué es lo primero que harías si fueras invisible por 24 horas?" },
+          { cat: "VERDAD", text: "¿Cuál ha sido tu mayor ataque de celos por algo sin importancia?" },
+          { cat: "VERDAD", text: "¿Qué trabajo jamás aceptarías ni por el doble de sueldo?" },
+          { cat: "VERDAD", text: "¿Cuál es tu mayor manía antes de irte a dormir?" },
+          { cat: "VERDAD", text: "¿Alguna vez fingiste entender una broma para no quedar mal?" },
+          { cat: "VERDAD", text: "¿Qué es lo más infantil que sigues haciendo hasta hoy?" },
+          { cat: "RETO", text: "Haz 15 sentadillas seguidas mientras todos cuentan en voz alta." },
+          { cat: "RETO", text: "Mantén el equilibrio en un solo pie durante 20 segundos con los ojos cerrados." },
+          { cat: "RETO", text: "Imita el sonido de tres animales distintos o toma 2 tragos." },
+          { cat: "RETO", text: "Deja que el jugador de tu izquierda elija el próximo tema musical." },
+          { cat: "RETO", text: "Di un trabalenguas rápido tres veces seguidas; si te trabas, tomas." },
+          { cat: "RETO", text: "Haz un brindis épico dedicándole unas palabras a cada jugador." },
+          { cat: "RETO", text: "Intercambia lugar con la persona que esté más lejos de ti." },
+          { cat: "RETO", text: "No puedes usar la letra 'A' en tu próxima frase; si fallas, tomas." },
+          { cat: "RETO", text: "Toma un sorbo de tu vaso sin usar las manos." },
+          { cat: "RETO", text: "Haz una pose de superhéroe y quédate quieto 15 segundos." }
+        ],
+        picante: [
+          { cat: "VERDAD", text: "¿Quién de esta mesa te cae mejor y quién te dio mala primera impresión?" },
+          { cat: "VERDAD", text: "¿Cuál es tu mayor inseguridad en una relación?" },
+          { cat: "RETO", text: "Deja que el grupo elija tu foto de perfil durante 1 hora." },
+          { cat: "VERDAD", text: "¿Qué es lo más loco que has hecho por amor?" },
+          { cat: "VERDAD", text: "¿Cuál fue el rumor más falso que inventaron sobre ti?" },
+          { cat: "VERDAD", text: "¿Has mentido hoy antes de venir aquí?" },
+          { cat: "VERDAD", text: "¿Cuál fue tu mayor vergüenza frente a alguien que te gustaba?" },
+          { cat: "RETO", text: "Intercambia zapatos con la persona a tu izquierda por 2 rondas." },
+          { cat: "VERDAD", text: "¿Alguna vez te arrepentiste de haber terminado con alguien?" },
+          { cat: "RETO", text: "Dale un cumplido bien coqueto a cada persona de la mesa." },
+          { cat: "VERDAD", text: "¿Cuál fue tu primera impresión de la persona a tu derecha?" },
+          { cat: "RETO", text: "Baila pegado 10 segundos con la persona a tu izquierda o toma 2 tragos." },
+          { cat: "VERDAD", text: "¿Cuál es el hábito más raro que tienes cuando estás solo?" },
+          { cat: "VERDAD", text: "¿A qué edad diste tu primer beso y cómo fue?" },
+          { cat: "VERDAD", text: "¿Qué es lo más impulsivo que has hecho?" },
+          { cat: "RETO", text: "Susurra algo atrevido al oído de la persona de enfrente." },
+          { cat: "RETO", text: "Inventa un rap de 4 versos coqueteando con la persona de enfrente." },
+          { cat: "RETO", text: "Toma 2 tragos con los ojos cerrados." },
+          { cat: "RETO", text: "Di 5 cosas sexys en 5 segundos o toma 2 tragos." },
+          { cat: "VERDAD", text: "¿Quién de la mesa crees que tiene más pretendientes ocultos?" },
+          { cat: "RETO", text: "Muerde suavemente el labio mientras miras a alguien de la mesa." },
+          { cat: "VERDAD", text: "¿Cuál fue tu cita más intensa o apasionada?" },
+          { cat: "RETO", text: "Toma 1 trago por cada persona que te parezca atractiva en esta mesa." },
+          { cat: "VERDAD", text: "¿Qué es lo que más te prende en una conversación por chat?" },
+          { cat: "RETO", text: "Baila salsa pegado durante 15 segundos con alguien de la mesa." },
+          { cat: "VERDAD", text: "¿Alguna vez te besaste con alguien el mismo día que lo conociste?" },
+          { cat: "RETO", text: "Haz un brindis súper atrevido mirando fijamente a alguien." },
+          { cat: "VERDAD", text: "¿Quién de esta mesa tiene la mirada más seductora?" },
+          { cat: "VERDAD", text: "¿Cuál fue el mensaje más arriesgado que enviaste a las 3 de la mañana?" },
+          { cat: "VERDAD", text: "¿Alguna vez saliste con alguien solo porque besaba increíble?" },
+          { cat: "VERDAD", text: "¿Qué es lo que más te atrae de la persona sentada frente a ti?" },
+          { cat: "VERDAD", text: "¿Cuál ha sido tu mayor travesura en una casa ajena?" },
+          { cat: "VERDAD", text: "¿A quién de aquí le pedirías consejos para conquistar a alguien?" },
+          { cat: "VERDAD", text: "¿Cuál fue el lugar más incómodo donde diste un beso?" },
+          { cat: "VERDAD", text: "¿Alguna vez te escribieron dos personas que se conocían entre sí?" },
+          { cat: "VERDAD", text: "¿Qué tipo de ropa te parece más atractiva en alguien que te gusta?" },
+          { cat: "VERDAD", text: "¿Cuál es tu mayor debilidad cuando te hablan al oído?" },
+          { cat: "RETO", text: "Dale un abrazo de 10 segundos bien apretado a la persona a tu derecha." },
+          { cat: "RETO", text: "Manda un sticker coqueto al primer chat de tu WhatsApp." },
+          { cat: "RETO", text: "Deja que la persona de enfrente te dé un trago en la boca." },
+          { cat: "RETO", text: "Baila reggaetón lento durante 15 segundos con quien elija la mesa." },
+          { cat: "RETO", text: "Dile al oído cuál es su mayor atractivo a la persona de tu izquierda." },
+          { cat: "RETO", text: "Muestra el último emoji que usaste y explica a quién se lo mandaste." },
+          { cat: "RETO", text: "Haz contacto visual intenso durante 15 segundos con quien tengas enfrente." },
+          { cat: "RETO", text: "Permite que alguien revise tus seguidores recientes en Instagram." },
+          { cat: "RETO", text: "Toma 2 tragos mientras alguien te sostiene el vaso." },
+          { cat: "RETO", text: "Haz un cumplido atrevido sin reírte a la persona que elija el grupo." }
+        ],
+        extremo: [
+          { cat: "VERDAD", text: "¿Alguna vez te gustó o te atrae alguien que está presente hoy?" },
+          { cat: "RETO", text: "Envía un audio diciendo 'Te extraño mucho' a quien elija el grupo." },
+          { cat: "RETO", text: "Muestra tu historial de búsquedas recientes en Instagram o TikTok." },
+          { cat: "RETO", text: "Publica un estado que diga '¿Alguien despierto para hablar?' y déjalo 10 minutos." },
+          { cat: "RETO", text: "Muestra la última foto de tu galería sin hacer trampa." },
+          { cat: "RETO", text: "Dale un beso en el cuello de 4 segundos a quien elija la mesa o toma 2 shots." },
+          { cat: "VERDAD", text: "¿Con quién de esta mesa te darías un pico ahora mismo?" },
+          { cat: "RETO", text: "Date un pico con la persona que elija el grupo o tómate 2 shots." },
+          { cat: "VERDAD", text: "¿Cuál es tu fantasía más atrevida que aún no cumples?" },
+          { cat: "RETO", text: "Quítate una prenda de vestir hasta que termine la ronda." },
+          { cat: "VERDAD", text: "¿Qué es lo más candente que has hecho en una fiesta?" },
+          { cat: "RETO", text: "Besa la mejilla bien cerca de los labios de la persona a tu derecha." },
+          { cat: "VERDAD", text: "¿Alguna vez tuviste algo secreto con un amigo o amiga de tu grupo?" },
+          { cat: "RETO", text: "Siéntate en las piernas de alguien de la mesa por 1 ronda completa." },
+          { cat: "VERDAD", text: "¿Cuál ha sido tu mejor beso hasta hoy y con quién?" },
+          { cat: "RETO", text: "Haz un baile sensual de 15 segundos para toda la mesa." },
+          { cat: "VERDAD", text: "¿Qué parte del cuerpo te vuelve loco/a en otra persona?" },
+          { cat: "RETO", text: "Deja que alguien de la mesa revise tus mensajes archivados." },
+          { cat: "VERDAD", text: "¿Has tenido intimidad en un lugar público o prohibido?" },
+          { cat: "RETO", text: "Dale un masaje sensual en el cuello durante 15 segundos a quien elijas." },
+          { cat: "VERDAD", text: "¿Quién de aquí tiene más cara de ser peligroso en la cama?" },
+          { cat: "RETO", text: "Toma un shot directo de la mano de otro jugador sin usar las tuyas." },
+          { cat: "VERDAD", text: "¿Alguna vez enviaste fotos íntimas y te arrepentiste?" },
+          { cat: "RETO", text: "Toma un trago cruzando los brazos con la persona que te parezca más atractiva aquí." },
+          { cat: "VERDAD", text: "¿A quién de esta mesa le darías una noche inolvidable?" },
+          { cat: "RETO", text: "Mira a los ojos a quien elija el grupo y dile qué le harías si estuvieran solos." },
+          { cat: "VERDAD", text: "¿Qué es lo más loco que hiciste bajo los efectos del alcohol?" },
+          { cat: "RETO", text: "Intercambia una prenda con alguien del sexo opuesto o toma 2 shots." },
+          { cat: "VERDAD", text: "¿Qué secreto picante nunca le has contado ni a tu mejor amigo/a?" },
+          { cat: "VERDAD", text: "¿Con cuántas personas te has besado en este último año?" },
+          { cat: "RETO", text: "Dale un beso en el cuello a quien esté a tu derecha o haz fondo." },
+          { cat: "VERDAD", text: "¿Qué es lo más extremo que aceptarías hacer esta noche?" },
+          { cat: "RETO", text: "¡Carta 100 Sin Filtro! Todos brindan y toman juntos." },
+          { cat: "VERDAD", text: "Si tuvieras que besar a dos personas de esta mesa hoy, ¿a quiénes elegirías?" },
+          { cat: "VERDAD", text: "¿Cuál es el recuerdo más hot que tienes con un ex?" },
+          { cat: "VERDAD", text: "¿Alguna vez tuviste intimidad sin saber siquiera el apellido de la otra persona?" },
+          { cat: "VERDAD", text: "¿Qué es lo más atrevido que te han pedido en la intimidad y dijiste que sí?" },
+          { cat: "VERDAD", text: "¿Quién de esta mesa crees que tiene más experiencia en la cama?" },
+          { cat: "VERDAD", text: "¿Alguna vez estuviste a punto de que te descubrieran en un lugar público?" },
+          { cat: "VERDAD", text: "¿Cuál ha sido tu noche más salvaje de principio a fin?" },
+          { cat: "VERDAD", text: "¿Con quién de tus amigos o conocidos tuviste tensión sexual alguna vez?" },
+          { cat: "VERDAD", text: "¿Qué fantasía te gustaría cumplir antes de que termine este año?" },
+          { cat: "VERDAD", text: "Del 1 al 10, ¿qué tan fogoso/a te consideras realmente?" },
+          { cat: "RETO", text: "Dale un beso en el cuello de 5 segundos a la persona que elija la mesa." },
+          { cat: "RETO", text: "Date un pico rápido con quien tenga menos salvavidas o tómate 2 shots." },
+          { cat: "RETO", text: "Quítate una prenda de vestir y déjala en el centro hasta que acabe el juego." },
+          { cat: "RETO", text: "Siéntate en las piernas de quien elijas durante todo su turno." },
+          { cat: "RETO", text: "Besa la comisura de los labios de la persona a tu izquierda o haz fondo." },
+          { cat: "RETO", text: "Haz 10 segundos de baile sensual encima de una silla o en el centro." },
+          { cat: "RETO", text: "Deja que el grupo elija a alguien para que te dé un beso en la mejilla o cuello." },
+          { cat: "RETO", text: "Toma un shot directo sin manos mientras alguien te mira fijamente." },
+          { cat: "RETO", text: "Susurra tu fantasía más candente al oído de quien esté a tu derecha." },
+          { cat: "RETO", text: "Recrea una escena romántica de película con quien elija el grupo o toma 2 shots." }
+        ]
+      },
+
+      todos_uno: {
+        previas: [
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma 2 tragos y elige a alguien para que lo acompañe." },
+          { cat: "TRAGOS Y SHOTS", text: "Todos toman 1 trago EXCEPTO el jugador en turno." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido inventa una regla nueva que dura 3 rondas." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido debe decir 3 virtudes de la persona a su derecha o tomar." },
+          { cat: "RETOS Y DINÁMICAS", text: "Todos aplauden al elegido; el último en aplaudir toma 2 tragos." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido y la persona a su izquierda hacen piedra, papel o tijera; el que pierda toma." },
+          { cat: "RETOS Y DINÁMICAS", text: "Todos cuentan hasta 10 por turnos; el elegido empieza y quien se equivoque toma." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido elige una categoría (ej. frutas); en ronda dicen una sin repetir. Quien falle toma." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido queda inmóvil como estatua por 30 segundos; si se mueve toma." },
+          { cat: "AZAR Y GRUPAL", text: "Todos toman si tienen algo de color negro puesto; el elegido toma doble." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido manda a hacer 10 sentadillas a otro jugador." },
+          { cat: "AZAR Y GRUPAL", text: "Todos hacen silencio; el elegido cuenta un dato curioso y luego todos brindan." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma 1 trago por cada letra de su apellido." },
+          { cat: "RETOS Y DINÁMICAS", text: "Todos señalan al cielo; el último en levantar la mano toma junto con el elegido." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido dice una palabra; en ronda deben rimar con ella. Quien falle toma." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido elige una canción y todos cantan el coro." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido tiene inmunidad para salvarse del próximo castigo." },
+          { cat: "AZAR Y GRUPAL", text: "Todos los que usen lentes toman; si el elegido usa lentes, reparte 3 tragos." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido hace un brindis en otro idioma (inventado o real)." },
+          { cat: "TRAGOS Y SHOTS", text: "Todos toman 1 trago con la mano no dominante." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido nombra 5 países en 7 segundos; si no llega, toma 2 tragos." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido elige quién será el DJ de las próximas 2 canciones." },
+          { cat: "RETOS Y DINÁMICAS", text: "Todos tocan la mesa; el último en tocarla toma con el elegido." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido confiesa su mayor antojo de comida ahora mismo." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido imita el sonido de un motor y pasa el turno." },
+          { cat: "AZAR Y GRUPAL", text: "Todos los que tengan batería menor al 50% toman 1 trago." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido escoge a alguien para que cuente un chiste." },
+          { cat: "TRAGOS Y SHOTS", text: "Todos dicen '¡Salud BORAXO!' y toman 1 trago." },
+          { cat: "AZAR Y GRUPAL", text: "Todos toman si alguna vez viajaron en avión; el elegido reparte 2 tragos." },
+          { cat: "AZAR Y GRUPAL", text: "Todos los que tengan hermanos toman 1 trago." },
+          { cat: "AZAR Y GRUPAL", text: "Todos toman 1 trago si tienen mascotas." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido reta a quien tenga enfrente a un duelo de piedra, papel o tijera; el perdedor toma 2 tragos." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido dice una marca de autos y en ronda siguen sin repetir; quien falle toma." },
+          { cat: "RETOS Y DINÁMICAS", text: "Todos levantan su vaso con la mano izquierda; el último en hacerlo toma con el elegido." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido debe hacer reír a la persona de su derecha en 15 segundos o tomar 2 tragos." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido nombra 5 bebidas alcohólicas en 6 segundos o toma." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido pregunta '¿Cuál fue tu peor cita?'; todos responden rápido o toman." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido pregunta '¿Qué es lo primero que miras en alguien?'; el último en responder toma." },
+          { cat: "AZAR Y GRUPAL", text: "Todos responden qué lugar del mundo visitarían; el elegido reparte 2 tragos a la mejor respuesta." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido pregunta a quién de la mesa llamarían en una emergencia; los no elegidos toman." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido confiesa su mayor placer culposo y todos los que lo compartan toman." },
+          { cat: "TRAGOS Y SHOTS", text: "Todos los que tengan zapatillas blancas toman 1 trago junto con el elegido." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma 1 trago y elige a dos personas para que tomen 2 cada una." },
+          { cat: "TRAGOS Y SHOTS", text: "Toman todos los que hayan tomado café hoy; el elegido reparte 2 tragos extra." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido brinda por el cumpleaños más cercano y todos toman 1 trago." },
+          { cat: "TRAGOS Y SHOTS", text: "Todos los que tengan el celular en silencio toman 1 trago." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido prohíbe decir 'salud' durante 2 rondas; quien lo diga toma." },
+          { cat: "REGLAS Y CASTIGOS", text: "Todos deben aplaudir antes de beber su vaso hasta el próximo turno del elegido." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido cambia el sentido del turno de toda la mesa." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido elige un apodo gracioso para la persona a su izquierda por 3 rondas." },
+          { cat: "REGLAS Y CASTIGOS", text: "Nadie puede apoyar los codos en la mesa durante 2 rondas; quien lo haga toma." }
+        ],
+        picante: [
+          { cat: "TRAGOS Y SHOTS", text: "El elegido reparte 4 tragos como quiera entre los demás." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido hace una pregunta picante; quien no sepa responder toma." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma un shot sin hacer gestos; si hace cara fea, repite." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido dice 'Yo nunca...' bien atrevido y quienes lo hayan hecho toman." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido intercambia su vaso con el de otro jugador." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido escoge a su 'gemelo de bebida': cuando uno tome, el otro también por 2 rondas." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido reta a alguien a un duelo de miradas coquetas; el que parpadee primero toma." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido reparte 2 tragos a los que estén usando el celular." },
+          { cat: "TRAGOS Y SHOTS", text: "Todos brindan por el elegido mientras él toma 2 tragos." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido propone una votación rápida; la minoría toma." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma 3 tragos si llegó tarde hoy." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido elige a 2 personas para que se den un abrazo bien apretado." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido dice un número del 1 al 5; los demás muestran dedos y quienes coincidan toman." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido hace 5 flexiones o toma 2 tragos." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido elige una palabra prohibida para la siguiente ronda." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma 1 trago si tiene más de 3 alarmas en su celular." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido nombra 4 películas en 6 segundos o toma." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido elige a alguien para intercambiar de asiento y quedar pegados." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido hace una mueca sexy y todos deben imitarla." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido baila 10 segundos con la persona que esté más cerca de la puerta." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido debe darle un cumplido coqueto a dos personas distintas de la mesa." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido elige a alguien para hacer un brindis mirando a los ojos sin parpadear." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido y la persona a su derecha se dan un abrazo de 10 segundos o toman 2 tragos." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido imita cómo coquetea alguien de la mesa y todos adivinan quién es." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido hace una pregunta incómoda a la persona de enfrente; si duda, toma 2 tragos." },
+          { cat: "AZAR Y GRUPAL", text: "Todos confiesan cuál fue su beso más inesperado; el elegido decide quién toma 2 tragos." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido pregunta quién ha stalkeado a su ex esta semana; los culpables toman." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido elige a alguien para que confiese si le gusta alguien presente." },
+          { cat: "AZAR Y GRUPAL", text: "Todos dicen a qué edad dieron su primer beso; el que lo dio más joven reparte 3 tragos." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma 2 tragos si tiene mensajes sin responder desde ayer." },
+          { cat: "TRAGOS Y SHOTS", text: "Todos los que hayan besado a alguien en un bar o disco toman 2 tragos." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido reparte 4 tragos entre las personas que estén sentadas a su izquierda." },
+          { cat: "TRAGOS Y SHOTS", text: "Toman 2 tragos los que alguna vez hayan vuelto con un ex." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma un shot y elige a su pareja de brindis para la siguiente ronda." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido confisca el celular de alguien por 1 ronda; si suena, su dueño toma 2 tragos." },
+          { cat: "REGLAS Y CASTIGOS", text: "Cada vez que el elegido tome, la persona de su derecha también debe tomar." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido manda a intercambiar una prenda entre dos jugadores." },
+          { cat: "REGLAS Y CASTIGOS", text: "Durante 2 rondas está prohibido señalar con el dedo; quien lo haga toma 2 tragos." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido tiene el poder de duplicar el próximo castigo de cualquier jugador." }
+        ],
+        extremo: [
+          { cat: "AZAR Y GRUPAL", text: "El elegido escoge a dos jugadores para que se den un pico o tomen 2 shots." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido reparte 4 shots entre los que le parezcan más atractivos de la mesa." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma 2 shots si alguna vez tuvo un 'casi algo' secreto." },
+          { cat: "TRAGOS Y SHOTS", text: "Todos hacen un choque de vasos al centro y toman sin parar 4 segundos." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido le da un beso en el cuello a quien él decida o toma 2 shots." },
+          { cat: "AZAR Y GRUPAL", text: "Todos los que hayan besado a alguien este mes toman 2 tragos." },
+          { cat: "AZAR Y GRUPAL", text: "Todos los que hayan enviado fotos atrevidas alguna vez toman 2 tragos." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido escoge a alguien para tomarse un shot cruzando brazos." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma 2 tragos si ha revisado el celular de alguien a escondidas." },
+          { cat: "AZAR Y GRUPAL", text: "Todos dicen qué es lo más atractivo del elegido y luego brindan con shot." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido manda a quitarse una prenda o tomar 2 shots al jugador más callado." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma 2 shots si tiene fotos comprometedoras en su galería." },
+          { cat: "AZAR Y GRUPAL", text: "Todos los que estén dispuestos a un reto sin filtro hoy toman 2 tragos." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido baila sensual 10 segundos con quien él elija de la mesa." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido susurra una confesión hot al oído de la persona a su derecha." },
+          { cat: "AZAR Y GRUPAL", text: "Todos toman 2 tragos si alguna vez se escaparon con alguien de una fiesta." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido reparte 5 tragos libremente por toda la mesa (puede repetir al jugador)." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma 2 shots y elige quién será su pareja de brindis toda la noche." },
+          { cat: "AZAR Y GRUPAL", text: "Todos los que estén solteros toman 2 tragos y eligen a su crush de la mesa." },
+          { cat: "AZAR Y GRUPAL", text: "Todos los que tengan pareja toman 2 tragos por los celos." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido hace una pregunta sin censura a quien quiera; si no responde, 2 shots." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma 2 shots si alguna vez volvió con su ex de madrugada." },
+          { cat: "TRAGOS Y SHOTS", text: "Todos levantan su vaso y confiesan qué es lo más loco que harían hoy." },
+          { cat: "REGLAS Y CASTIGOS", text: "El elegido ordena un beso en la mejilla cerca de los labios entre dos jugadores." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma 2 shots si alguna vez fingió estar sobrio." },
+          { cat: "AZAR Y GRUPAL", text: "Todos toman 2 tragos si alguna vez tuvieron una cita secreta." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido elige a alguien para darse un pico o tomar 2 shots." },
+          { cat: "TRAGOS Y SHOTS", text: "El elegido toma 3 tragos si alguna vez borró chats para ocultar algo." },
+          { cat: "TRAGOS Y SHOTS", text: "Todos chocan vasos con el elegido y toman 2 tragos seguidos." },
+          { cat: "TRAGOS Y SHOTS", text: "¡Ronda final sin filtro! El elegido y toda la mesa hacen fondo." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido escoge a alguien para darle un beso en el cuello o tomarse 2 shots." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido se sienta en las piernas de quien él decida hasta que termine la ronda." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido manda a darse un pico o tomar 2 shots a los dos jugadores más callados." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido quita una prenda o accesorio a alguien con permiso o toma 2 shots." },
+          { cat: "RETOS Y DINÁMICAS", text: "El elegido hace un baile sensual en el centro mientras todos aplauden y toman." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido pregunta cuál ha sido el lugar más arriesgado donde tuvieron intimidad; quien no responda toma shot." },
+          { cat: "AZAR Y GRUPAL", text: "El elegido señala a alguien y pregunta '¿Con quién de aquí tendrías una noche sin compromiso?'." },
+          { cat: "AZAR Y GRUPAL", text: "Todos confiesan su fantasía más atrevida; el elegido reparte 3 shots a la más suave." }
+        ]
+      },
+
+      // =======================================================================
+      // NUEVO JUEGO 5: ¿QUÉ PREFIERES?
+      // =======================================================================
+      que_prefieres: {
+        previas: [
+          { cat: "AMOR Y EXS", optA: "Volver con tu ex más tóxico por 1 mes", optB: "Quedarte soltero/a todo el próximo año" },
+          { cat: "FIESTA Y CAOS", optA: "Tomar cerveza tibia toda la noche", optB: "Tomar tragos sin hielo ni mezcla" },
+          { cat: "FIESTA Y CAOS", optA: "Que tus papás lean tus chats de WhatsApp", optB: "Que tu grupo de amigos vea tu galería completa" },
+          { cat: "AMOR Y EXS", optA: "Mandar un 'te extraño' por error a tu ex", optB: "Darle like sin querer a una foto de hace 3 años de tu crush" },
+          { cat: "FIESTA Y CAOS", optA: "Cantar karaoke solo frente a toda la fiesta", optB: "Bailar sin música durante 30 segundos en el centro" },
+          { cat: "AMOR Y EXS", optA: "Tener una cita increíble pero que tenga mal aliento", optB: "Que sea súper atractivo/a pero no tenga tema de conversación" },
+          { cat: "FIESTA Y CAOS", optA: "Llegar 2 horas tarde a tu propia fiesta", optB: "Que nadie llegue a la previa que organizaste" },
+          { cat: "FIESTA Y CAOS", optA: "Perder tu celular en una discoteca", optB: "Quedarte sin batería y sin dinero para volver a casa" },
+          { cat: "AMOR Y EXS", optA: "Descubrir que tu pareja te revisa el celular", optB: "Descubrir que tiene un chat archivado con su ex" },
+          { cat: "FIESTA Y CAOS", optA: "Beber un shot de tequila puro sin limón", optB: "Hacer fondo blanco a un vaso lleno de cerveza" },
+          { cat: "AMOR Y EXS", optA: "Salir con el/la ex de un amigo lejano", optB: "Que un amigo salga con tu ex más reciente" },
+          { cat: "FIESTA Y CAOS", optA: "Subir una foto vergonzosa a tus historias por 1 hora", optB: "Dejar que la mesa elija tu estado de WhatsApp hoy" }
+        ],
+        picante: [
+          { cat: "PICANTE Y HOT", optA: "Besar a la persona de tu izquierda", optB: "Dejar que la persona de tu derecha te bese el cuello" },
+          { cat: "AMOR Y EXS", optA: "Tener una noche de pasión con tu ex", optB: "Tener una noche de pasión con alguien de esta mesa" },
+          { cat: "PICANTE Y HOT", optA: "Que se filtre tu foto más atrevida en mejores amigos", optB: "Mostrar en vivo tus últimos 5 mensajes directos de Instagram" },
+          { cat: "AMOR Y EXS", optA: "Ser infiel y que nunca se enteren", optB: "Que te sean infiel pero enterarte al día siguiente" },
+          { cat: "PICANTE Y HOT", optA: "Enviar un audio gimiendo a tu segundo chat", optB: "Tomarte 3 shots seguidos sin hacer gestos" },
+          { cat: "PICANTE Y HOT", optA: "Tener intimidad en un auto estacionado", optB: "Tener intimidad en el baño de una fiesta" },
+          { cat: "AMOR Y EXS", optA: "Estar con alguien que besa increíble pero es pésimo en la cama", optB: "Que sea increíble en la cama pero no sepa besar" },
+          { cat: "PICANTE Y HOT", optA: "Quedarte en ropa interior frente a la mesa por 1 ronda", optB: "Contar tu fantasía más oculta con lujo de detalles" },
+          { cat: "FIESTA Y CAOS", optA: "Amanecer en la casa de alguien que conociste hoy", optB: "No recordar absolutamente nada de lo que hiciste anoche" },
+          { cat: "PICANTE Y HOT", optA: "Hacer un baile sensual en las piernas de alguien aquí", optB: "Dar un beso francés de 4 segundos a quien elija la ruleta" }
+        ],
+        extremo: [
+          { cat: "PICANTE Y HOT", optA: "Hacer un trío con dos personas de esta mesa", optB: "Tener una noche sin compromiso con el/la ex de alguien aquí" },
+          { cat: "PICANTE Y HOT", optA: "Que graben un video íntimo tuyo (sin mostrar cara)", optB: "Tener intimidad en un lugar público con riesgo de que te vean" },
+          { cat: "PICANTE Y HOT", optA: "Quítate 2 prendas ahora mismo", optB: "Date un pico apasionado con la persona de enfrente" },
+          { cat: "AMOR Y EXS", optA: "Confesar ahora mismo quién de esta mesa te atrae sexualmente", optB: "Tomar 3 shots puros seguidos sin respirar" },
+          { cat: "PICANTE Y HOT", optA: "Encerrarte 5 minutos a solas en un cuarto con quien vote el grupo", optB: "Dejar que la mesa lea en voz alta tu chat más hot" },
+          { cat: "PICANTE Y HOT", optA: "Lamer sal y limón del cuello de alguien de la mesa", optB: "Que alguien tome un body shot de tu cuello o abdomen" },
+          { cat: "FIESTA Y CAOS", optA: "Jugar strip poker hasta quedarte con una sola prenda", optB: "Cumplir 3 retos extremos seguidos impuestos por el grupo" },
+          { cat: "PICANTE Y HOT", optA: "Darle una nalgada firme a quien elija la mesa", optB: "Recibir una nalgada firme de la persona a tu izquierda" }
+        ]
+      },
+
+      // =======================================================================
+      // NUEVO JUEGO 6: COPA DE REY (BARAJA A - K)
+      // =======================================================================
+      copa_rey: {
+        previas: [
+          { cat: "REGLAS CLÁSICAS", symbol: "🅰️ AS", text: "CASCADA: Todos empiezan a tomar al mismo tiempo. Nadie puede parar hasta que pare el jugador en turno." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "2️⃣ DOS", text: "TÚ ELIGES: Señala a alguien de la mesa para que se tome 2 tragos." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "3️⃣ TRES", text: "YO TOMO: El jugador que sacó esta carta se toma 2 tragos sin reclamar." },
+          { cat: "REGLAS CLÁSICAS", symbol: "4️⃣ CUATRO", text: "CHICAS TOMAN: Todas las mujeres de la mesa brindan y toman 2 tragos." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "5️⃣ CINCO", text: "PULGARES: El dueño de la carta puede poner su pulgar en la mesa cuando quiera; el último en imitarlo toma." },
+          { cat: "REGLAS CLÁSICAS", symbol: "6️⃣ SEIS", text: "CHICOS TOMAN: Todos los hombres de la mesa chocan vasos y toman 2 tragos." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "7️⃣ SIETE", text: "AL CIELO: Todos levantan la mano al cielo; el último en hacerlo toma 2 tragos." },
+          { cat: "REGLAS CLÁSICAS", symbol: "8️⃣ OCHO", text: "COMPAÑERO: Elige a tu pareja de trago. Cada vez que tú tomes, esa persona también toma por 3 rondas." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "9️⃣ NUEVE", text: "RIMA: Di una palabra; en sentido horario todos dicen una rima. El que repita o se trabe toma." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "🔟 DIEZ", text: "CATEGORÍAS: Elige un tema (marcas de autos, tragos, países). En ronda dicen uno sin repetir; quien falle toma." },
+          { cat: "REGLAS CLÁSICAS", symbol: "🃏 JOTA", text: "NUEVA REGLA: Inventa una regla obligatoria para toda la mesa (ej. tomar con la izquierda). Quien la rompa toma." },
+          { cat: "REGLAS CLÁSICAS", symbol: "👸 REINA", text: "PREGUNTAS: Solo puedes hablar haciendo preguntas. Quien te responda sin hacer otra pregunta toma." },
+          { cat: "COPA DEL REY", symbol: "👑 REY", isKing: true, text: "¡CARTA DE REY! Sirve un poco de tu bebida en la Copa Central. ¡Quien saque el 4to Rey se la toma completa!" }
+        ],
+        picante: [
+          { cat: "REGLAS CLÁSICAS", symbol: "🅰️ AS", text: "CASCADA PICANTE: Todos toman en cadena; quien corte antes de tiempo repite doble." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "2️⃣ DOS", text: "DOBLE CASTIGO: Elige a 2 personas para que tomen juntas o se den un abrazo pegado." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "3️⃣ TRES", text: "CONFESIÓN O SHOT: Cuenta tu última travesura amorosa o tómate 2 shots." },
+          { cat: "REGLAS CLÁSICAS", symbol: "4️⃣ CUATRO", text: "SOLTEROS AL ATAQUE: Toman todos los solteros y confiesan quién les parece más atractivo aquí." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "5️⃣ CINCO", text: "MIRADA COQUETA: El último en hacer contacto visual contigo toma 2 tragos." },
+          { cat: "REGLAS CLÁSICAS", symbol: "6️⃣ SEIS", text: "COMPROMETIDOS: Toman los que tienen pareja o 'casi algo' activo." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "7️⃣ SIETE", text: "YO NUNCA EXPRESS: Lanza un 'Yo nunca nunca' bien picante; los que lo hicieron toman." },
+          { cat: "REGLAS CLÁSICAS", symbol: "8️⃣ OCHO", text: "GEMELO DE JUERGA: Elige a alguien para brindar cruzando brazos cada vez que uno tome." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "9️⃣ NUEVE", text: "CADENA DE APODOS: Ponle un apodo hot a la persona de tu derecha; quien la llame por su nombre toma." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "🔟 DIEZ", text: "EXCUSAS DE EX: En ronda dicen excusas típicas de un ex; quien se quede en blanco toma 2 tragos." },
+          { cat: "REGLAS CLÁSICAS", symbol: "🃏 JOTA", text: "REGLA SIN CELULAR: Nadie puede tocar su teléfono hasta el próximo Rey; quien lo mire toma shot." },
+          { cat: "REGLAS CLÁSICAS", symbol: "👸 REINA", text: "LA REINA MANDA: Puedes obligar a cualquier jugador a responder una verdad sin filtro." },
+          { cat: "COPA DEL REY", symbol: "👑 REY", isKing: true, text: "¡REY PICANTE! Vierte un buen chorro en la Copa Central. ¡El 4to Rey hace fondo absoluto!" }
+        ],
+        extremo: [
+          { cat: "REGLAS CLÁSICAS", symbol: "🅰️ AS", text: "CASCADA SIN FIN: Todos toman hasta que el jugador en turno termine su vaso o cuente 8 segundos." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "2️⃣ DOS", text: "PICO O FONDO: Elige a alguien de la mesa; se dan un pico de 3 segundos o ambos hacen fondo." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "3️⃣ TRES", text: "PRENDA O SHOT: Quítate una prenda de vestir o tómate 2 shots puros." },
+          { cat: "REGLAS CLÁSICAS", symbol: "4️⃣ CUATRO", text: "TODOS LOS QUE BESARON ESTE MES: Toman 2 shots seguidos." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "5️⃣ CINCO", text: "BESO EN EL CUELLO: Dale un beso de 4 segundos en el cuello a quien tengas a tu izquierda o toma 2 shots." },
+          { cat: "REGLAS CLÁSICAS", symbol: "6️⃣ SEIS", text: "SIN FILTRO: Todos los que hayan tenido un encuentro secreto toman 2 shots." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "7️⃣ SIETE", text: "ÚLTIMO EN TOCAR EL SUELO: El último que toque el piso con las manos cumple reto hot o toma 2 shots." },
+          { cat: "REGLAS CLÁSICAS", symbol: "8️⃣ OCHO", text: "PAREJA EXTREMA: Tu compañero elegido debe sentarse en tus piernas durante toda la siguiente ronda." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "9️⃣ NUEVE", text: "VERDAD EXTREMA EN RONDA: Cada jugador confiesa su fantasía más atrevida; quien arrugue toma 2 shots." },
+          { cat: "ACCIÓN RÁPIDA", symbol: "🔟 DIEZ", text: "SAL Y LIMÓN: Lame sal o limón del cuello de alguien de la mesa o toma 2 shots." },
+          { cat: "REGLAS CLÁSICAS", symbol: "🃏 JOTA", text: "DICTADOR DE LA MESA: Puedes ordenar un baile sensual o un shot a cualquier jugador en esta ronda." },
+          { cat: "REGLAS CLÁSICAS", symbol: "👸 REINA", text: "REINA SIN CENSURA: Elige a dos personas para que se den un beso en la comisura de los labios." },
+          { cat: "COPA DEL REY", symbol: "👑 REY", isKing: true, text: "¡REY EXTREMO! Llena la Copa Central con el trago más fuerte. ¡El 4to Rey se la bebe entera!" }
+        ]
+      },
+
+      // =======================================================================
+      // NUEVO JUEGO 7: LA BOMBA (CONTRARRELOJ)
+      // =======================================================================
+      la_bomba: {
+        previas: [
+          { cat: "FIESTA Y TRAGOS", text: "Marcas de cerveza o tragos conocidos" },
+          { cat: "CULTURA Y RAPIDEZ", text: "Excusas típicas para llegar tarde a una cita" },
+          { cat: "CULTURA Y RAPIDEZ", text: "Países de América o Europa" },
+          { cat: "FIESTA Y TRAGOS", text: "Cosas que siempre hay en una previa peruana" },
+          { cat: "CULTURA Y RAPIDEZ", text: "Canciones de reggaetón clásico para perrear" },
+          { cat: "CULTURA Y RAPIDEZ", text: "Mentiras blancas que le dices a tus papás" },
+          { cat: "FIESTA Y TRAGOS", text: "Comidas que provocan a las 4 de la mañana después de tomar" },
+          { cat: "CULTURA Y RAPIDEZ", text: "Marcas de zapatillas o ropa urbana" },
+          { cat: "CULTURA Y RAPIDEZ", text: "Apodos cariñosos que se dicen las parejas" },
+          { cat: "FIESTA Y TRAGOS", text: "Cosas que nunca debes hacer cuando estás borracho" }
+        ],
+        picante: [
+          { cat: "PICANTE EXPRESS", text: "Lugares donde la gente suele ser infiel" },
+          { cat: "PICANTE EXPRESS", text: "Excusas que pones cuando te descubren un mensaje" },
+          { cat: "FIESTA Y TRAGOS", text: "Cosas que haces cuando estás tomado y al día siguiente te arrepientes" },
+          { cat: "PICANTE EXPRESS", text: "Partes del cuerpo que más atraen a primera vista" },
+          { cat: "PICANTE EXPRESS", text: "Frases típicas de alguien que quiere volver con su ex" },
+          { cat: "CULTURA Y RAPIDEZ", text: "Red flags inmediatas en una primera cita" },
+          { cat: "PICANTE EXPRESS", text: "Lugares públicos donde alguien se daría un beso escondido" },
+          { cat: "PICANTE EXPRESS", text: "Apps o redes sociales donde más se coquetea" }
+        ],
+        extremo: [
+          { cat: "PICANTE EXPRESS", text: "Posiciones o lugares atrevidos para tener intimidad" },
+          { cat: "PICANTE EXPRESS", text: "Cosas prohibidas que harías si nadie se enterara" },
+          { cat: "PICANTE EXPRESS", text: "Motivos por los que terminarías en la cama con alguien hoy" },
+          { cat: "FIESTA Y TRAGOS", text: "Retos extremos que solo harías con 5 shots encima" },
+          { cat: "PICANTE EXPRESS", text: "Fetiches o fantasías más comunes" },
+          { cat: "PICANTE EXPRESS", text: "Excusas cuando te atrapan en pleno acto" }
+        ]
+      }
+    };
+
+    const RULETA_CASTIGOS = {
+      previas: [
+        "🍻 Toma 2 tragos largos mirando a los ojos al jugador de tu derecha.",
+        "🎤 Canta el coro de una canción romántica a todo pulmón o toma 2 tragos.",
+        "🏋️ Haz 10 sentadillas mientras sostienes tu vaso arriba.",
+        "🤝 Brinda con todos chocando el vaso con la mano izquierda y toma.",
+        "🎭 Imita cómo baila alguien de la mesa durante 15 segundos."
+      ],
+      picante: [
+        "🔥 Toma 1 shot sin usar las manos (que alguien te sostenga el vaso).",
+        "📱 Deja que la persona de enfrente mande un emoji 🔥 a tu 2do chat o toma 3 tragos.",
+        "💃 Baila pegado 15 segundos con quien elija la mesa.",
+        "💋 Dale un beso en la mejilla bien cerca de los labios a la persona de tu izquierda.",
+        "🤫 Confiesa quién de esta mesa te parece más atractivo/a o toma 2 shots."
+      ],
+      extremo: [
+        "😈 Tómate un fondo blanco o un shot puro ahora mismo.",
+        "💋 Date un pico de 3 segundos con quien elija el grupo o toma 2 shots.",
+        "👕 Quítate una prenda o accesorio por las próximas 3 rondas.",
+        "🔥 Besa el cuello de la persona a tu derecha durante 5 segundos.",
+        "🪑 Siéntate en las piernas de alguien de la mesa hasta tu próximo turno."
+      ]
+    };
+
+    // =========================================================================
+    // 3. ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    let state = {
+      currentUser: null,
+      isAdmin: false,
+      isSimulatingClient: false,
+      whatsappNumber: localStorage.getItem("boraxo_whatsapp") || "51999999999",
+      users: [],
+      players: JSON.parse(localStorage.getItem("boraxo_players") || "[]"),
+      turnIndex: 0,
+      lifelines: {},
+      currentGameId: null,
+      currentIntensity: "previas",
+      currentCategory: "TODOS",
+      deck: [],
+      cardIndex: 0,
+      kingCount: 0,
+      bombInterval: null,
+      bombTimeout: null,
+      bombRunning: false,
+      pendingOtpUser: null
+    };
+
+    function getDefaultPermissions(allTrue = false) {
+      const perms = {};
+      GAMES_CATALOG.forEach(g => {
+        perms[g.id] = allTrue ? true : (g.id === "juerga_hot");
+      });
+      return perms;
+    }
+
+    function initDefaultUsers() {
+      const saved = localStorage.getItem("boraxo_users_v2");
+      if (saved) {
+        state.users = JSON.parse(saved);
+        // Asegurar que todos los usuarios tengan las llaves de los 7 juegos
+        state.users.forEach(u => {
+          GAMES_CATALOG.forEach(g => {
+            if (typeof u.games[g.id] === "undefined") {
+              u.games[g.id] = !!u.autoFuture;
+            }
+          });
+        });
+      } else {
+        state.users = [
+          {
+            username: "Andy",
+            password: "123",
+            email: "andynavarro59@gmail.com",
+            note: "Fundador BORAXO",
+            suspended: false,
+            autoFuture: true,
+            games: getDefaultPermissions(true)
+          },
+          {
+            username: "gambito",
+            password: "gambito",
+            email: "demo@boraxo.club",
+            note: "Cuenta Demo",
+            suspended: false,
+            autoFuture: false,
+            games: {
+              juerga_hot: true,
+              yo_nunca: true,
+              verdad_reto: false,
+              todos_uno: false,
+              que_prefieres: true,
+              copa_rey: false,
+              la_bomba: false
+            }
+          }
+        ];
+        saveUsersLocal();
+      }
+    }
+
+    function saveUsersLocal() {
+      localStorage.setItem("boraxo_users_v2", JSON.stringify(state.users));
+    }
+
+    // =========================================================================
+    // 4. NAVEGACIÓN Y AUTENTICACIÓN
+    // =========================================================================
+    function showView(viewId) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+
+      const fab = document.getElementById("ruletaFab");
+      if (viewId === "gameView") {
+        fab.classList.remove("hidden");
+      } else {
+        fab.classList.add("hidden");
+        clearBombTimers();
+      }
+
+      if (viewId === "hubView") {
+        renderCatalog();
+        const simBanner = document.getElementById("adminSimBanner");
+        if (state.isAdmin && state.isSimulatingClient) {
+          simBanner.classList.remove("hidden");
+        } else {
+          simBanner.classList.add("hidden");
+        }
+      }
+
+      if (viewId === "adminView") {
+        state.isSimulatingClient = false;
+        renderAdminPanel();
+      }
+    }
+
+    function goHome() {
+      if (!state.currentUser) {
+        showView("loginView");
+      } else if (state.isAdmin && !state.isSimulatingClient) {
+        showView("adminView");
+      } else {
+        showView("hubView");
+      }
+    }
+
+    function updateTopbar() {
+      const badge = document.getElementById("userBadge");
+      const btnAdmin = document.getElementById("btnAdminNav");
+      const btnCat = document.getElementById("btnCatalogNav");
+      const btnOut = document.getElementById("btnLogout");
+
+      if (!state.currentUser) {
+        badge.classList.add("hidden");
+        btnAdmin.classList.add("hidden");
+        btnCat.classList.add("hidden");
+        btnOut.classList.add("hidden");
+        return;
+      }
+
+      badge.textContent = state.isAdmin ? "👑 SUPERADMIN" : `🔥 ${state.currentUser.username}`;
+      badge.classList.remove("hidden");
+      btnCat.classList.remove("hidden");
+      btnOut.classList.remove("hidden");
+
+      if (state.isAdmin) {
+        btnAdmin.classList.remove("hidden");
+      } else {
+        btnAdmin.classList.add("hidden");
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const userInp = document.getElementById("loginUser").value.trim();
+      const passInp = document.getElementById("loginPass").value.trim();
+      const errEl = document.getElementById("loginError");
+      errEl.textContent = "";
+
+      // 1. Acceso Superusuario directo
+      if (userInp === ADMIN_USER && passInp === ADMIN_PASS) {
+        state.currentUser = { username: ADMIN_USER, games: getDefaultPermissions(true) };
+        state.isAdmin = true;
+        state.isSimulatingClient = false;
+        updateTopbar();
+        showView("adminView");
+        showToast("Bienvenido al Panel Superusuario 👑");
+        return;
+      }
+
+      // 2. Si hay APPS_SCRIPT_URL configurado, consultar backend
+      if (APPS_SCRIPT_URL) {
+        try {
+          const btn = document.getElementById("btnLoginSubmit");
+          btn.disabled = true;
+          btn.textContent = "Verificando...";
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({
+              action: "login",
+              username: userInp,
+              password: passInp,
+              deviceToken: getDeviceToken()
+            })
+          });
+          const data = await res.json();
+          btn.disabled = false;
+          btn.textContent = "Entrar a la Juerga 🚀";
+
+          if (data.status === "NEEDS_VERIFICATION") {
+            state.pendingOtpUser = userInp;
+            document.getElementById("otpBox").classList.remove("hidden");
+            showToast("Código enviado a tu correo 📩");
+            return;
+          }
+          if (data.status === "OK" && data.user) {
+            state.currentUser = data.user;
+            state.isAdmin = false;
+            updateTopbar();
+            showView("hubView");
+            return;
+          } else {
+            errEl.textContent = data.message || "Credenciales incorrectas o cuenta suspendida.";
+            return;
+          }
+        } catch (err) {
+          document.getElementById("btnLoginSubmit").disabled = false;
+          document.getElementById("btnLoginSubmit").textContent = "Entrar a la Juerga 🚀";
+        }
+      }
+
+      // 3. Validación local
+      const found = state.users.find(
+        u => (u.username.toLowerCase() === userInp.toLowerCase() || u.email.toLowerCase() === userInp.toLowerCase()) && u.password === passInp
+      );
+
+      if (!found) {
+        errEl.textContent = "Usuario o contraseña incorrectos.";
+        return;
+      }
+      if (found.suspended) {
+        errEl.textContent = "Tu acceso está suspendido. Contacta por WhatsApp.";
+        return;
+      }
+
+      state.currentUser = found;
+      state.isAdmin = false;
+      updateTopbar();
+      showView("hubView");
+      showToast(`¡A darle, ${found.username}! 🔥`);
+    }
+
+    async function verifyOtp() {
+      const code = document.getElementById("otpCodeInput").value.trim();
+      if (!code || !APPS_SCRIPT_URL) return;
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "verifyCode",
+          username: state.pendingOtpUser,
+          code,
+          deviceToken: getDeviceToken()
+        })
+      });
+      const data = await res.json();
+      if (data.status === "OK") {
+        state.currentUser = data.user;
+        state.isAdmin = false;
+        document.getElementById("otpBox").classList.add("hidden");
+        updateTopbar();
+        showView("hubView");
+      } else {
+        document.getElementById("loginError").textContent = data.message || "Código inválido.";
+      }
+    }
+
+    function getDeviceToken() {
+      let token = localStorage.getItem("boraxo_device_token");
+      if (!token) {
+        token = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase();
+        localStorage.setItem("boraxo_device_token", token);
+      }
+      return token;
+    }
+
+    function logout() {
+      state.currentUser = null;
+      state.isAdmin = false;
+      state.isSimulatingClient = false;
+      clearBombTimers();
+      updateTopbar();
+      showView("loginView");
+    }
+
+    // =========================================================================
+    // 5. CATÁLOGO DE JUEGOS (HUB)
+    // =========================================================================
+    function renderCatalog() {
+      const grid = document.getElementById("gamesCatalogGrid");
+      grid.innerHTML = "";
+
+      const userPerms = (state.isAdmin && !state.isSimulatingClient)
+        ? getDefaultPermissions(true)
+        : (state.currentUser?.games || {});
+
+      GAMES_CATALOG.forEach(game => {
+        const unlocked = !!userPerms[game.id];
+        const card = document.createElement("div");
+        card.className = `game-card ${unlocked ? "" : "locked"}`;
+
+        card.innerHTML = `
+          <div>
+            <div class="game-card-top">
+              <div class="game-icon">${game.icon}</div>
+              <span class="status-badge ${unlocked ? "badge-unlocked" : "badge-locked"}">
+                ${unlocked ? "✅ Activo" : "🔒 Bloqueado"}
+              </span>
+            </div>
+            <h3>${game.title}</h3>
+            <p>${game.desc}</p>
+          </div>
+          <div>
+            <div class="game-meta">
+              ${game.tags.map(t => `<span class="meta-tag">${t}</span>`).join("")}
+            </div>
+            ${
+              unlocked
+                ? `<button class="btn btn-primary" style="width:100%;" onclick="openGameRoom('${game.id}')">Jugar Ahora 🔥</button>`
+                : `<button class="btn btn-ghost" style="width:100%; border-color: rgba(255,183,3,0.45); color: var(--accent);" onclick="openUnlockModal('${game.title}')">🔓 Desbloquear Juego</button>`
+            }
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openUnlockModal(gameTitle) {
+      document.getElementById("unlockGameTitle").textContent = `Desbloquear: ${gameTitle}`;
+      const msg = encodeURIComponent(`Hola! Quiero desbloquear el juego "${gameTitle}" en mi cuenta de BORAXO 🔥`);
+      document.getElementById("unlockWaBtn").href = `https://wa.me/${state.whatsappNumber}?text=${msg}`;
+      document.getElementById("unlockModal").classList.add("open");
+    }
+
+    function closeUnlockModal() {
+      document.getElementById("unlockModal").classList.remove("open");
+    }
+
+    // =========================================================================
+    // 6. JUGADORES Y SALVAVIDAS
+    // =========================================================================
+    function addPlayer(e) {
+      e.preventDefault();
+      const input = document.getElementById("newPlayerName");
+      const name = input.value.trim();
+      if (!name) return;
+      if (state.players.some(p => p.toLowerCase() === name.toLowerCase())) {
+        showToast("Ese nombre ya está en la mesa 👀");
+        return;
+      }
+      state.players.push(name);
+      state.lifelines[name] = 2;
+      localStorage.setItem("boraxo_players", JSON.stringify(state.players));
+      input.value = "";
+      renderPlayers();
+      updateTurnUI();
+    }
+
+    function removePlayer(idx) {
+      const removed = state.players.splice(idx, 1)[0];
+      delete state.lifelines[removed];
+      if (state.turnIndex >= state.players.length) state.turnIndex = 0;
+      localStorage.setItem("boraxo_players", JSON.stringify(state.players));
+      renderPlayers();
+      updateTurnUI();
+    }
+
+    function renderPlayers() {
+      const wrap = document.getElementById("playersChips");
+      document.getElementById("playerCountLabel").textContent = state.players.length;
+      wrap.innerHTML = "";
+
+      state.players.forEach((p, idx) => {
+        if (typeof state.lifelines[p] === "undefined") state.lifelines[p] = 2;
+        const isCurrent = idx === state.turnIndex;
+        const chip = document.createElement("div");
+        chip.className = `player-chip ${isCurrent ? "active-turn" : ""}`;
+        const hearts = state.currentGameId === "verdad_reto" ? ` • 🛟${state.lifelines[p]}` : "";
+        chip.innerHTML = `
+          <span>${isCurrent ? "🎯 " : ""}${p}${hearts}</span>
+          <button type="button" class="chip-remove" onclick="removePlayer(${idx})">×</button>
+        `;
+        wrap.appendChild(chip);
+      });
+    }
+
+    function advanceTurn() {
+      if (state.players.length > 0) {
+        state.turnIndex = (state.turnIndex + 1) % state.players.length;
+        renderPlayers();
+      }
+      updateTurnUI();
+    }
+
+    function updateTurnUI() {
+      const ind = document.getElementById("turnIndicator");
+      const btnLife = document.getElementById("btnLifeline");
+
+      if (state.players.length === 0) {
+        ind.textContent = "🎲 Modo Libre (agrega jugadores arriba si quieres turnos)";
+        btnLife.classList.add("hidden");
+        return;
+      }
+
+      const current = state.players[state.turnIndex];
+      ind.innerHTML = `🎯 Turno de: <span style="color:#fff; text-decoration:underline;">${current}</span>`;
+
+      if (state.currentGameId === "verdad_reto") {
+        const left = state.lifelines[current] ?? 2;
+        btnLife.classList.remove("hidden");
+        btnLife.textContent = `🛟 Salvavidas (${left})`;
+        btnLife.disabled = left <= 0;
+      } else {
+        btnLife.classList.add("hidden");
+      }
+    }
+
+    function useLifeline() {
+      if (state.players.length === 0) return;
+      const current = state.players[state.turnIndex];
+      if ((state.lifelines[current] || 0) > 0) {
+        state.lifelines[current]--;
+        renderPlayers();
+        showToast(`🛟 ${current} usó un salvavidas y se salvó del reto!`);
+        nextCard();
+      }
+    }
+
+    // =========================================================================
+    // 7. SALA DE JUEGO Y MECÁNICAS DE LOS 7 MODOS
+    // =========================================================================
+    function openGameRoom(gameId) {
+      state.currentGameId = gameId;
+      state.currentIntensity = "previas";
+      state.currentCategory = "TODOS";
+      state.kingCount = 0;
+
+      const gameMeta = GAMES_CATALOG.find(g => g.id === gameId);
+      document.getElementById("roomGameTitle").textContent = `${gameMeta.icon} ${gameMeta.title}`;
+      document.getElementById("roomGameSub").textContent = gameMeta.desc;
+
+      // Reset botones de intensidad
+      document.querySelectorAll(".intensity-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.level === "previas");
+      });
+
+      renderCategoryPills();
+      renderPlayers();
+      buildDeck();
+      showView("gameView");
+    }
+
+    function exitGameRoom() {
+      clearBombTimers();
+      showView("hubView");
+    }
+
+    function setIntensity(level) {
+      state.currentIntensity = level;
+      document.querySelectorAll(".intensity-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.level === level);
+      });
+      buildDeck();
+    }
+
+    function renderCategoryPills() {
+      const gameMeta = GAMES_CATALOG.find(g => g.id === state.currentGameId);
+      const wrap = document.getElementById("categoryPills");
+      wrap.innerHTML = "";
+
+      // En Verdad o Reto los botones están abajo, ocultamos filtro superior redundante
+      if (state.currentGameId === "verdad_reto") {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+
+      gameMeta.categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = `pill ${state.currentCategory === cat ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.onclick = () => {
+          state.currentCategory = cat;
+          renderCategoryPills();
+          buildDeck();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function buildDeck() {
+      const gameBank = CARDS_DB[state.currentGameId];
+      let pool = [];
+
+      if (state.currentIntensity === "mix") {
+        pool = [
+          ...(gameBank.previas || []).map(c => ({ ...c, lvl: "PREVIAS" })),
+          ...(gameBank.picante || []).map(c => ({ ...c, lvl: "PICANTE" })),
+          ...(gameBank.extremo || []).map(c => ({ ...c, lvl: "VAMO' CON TODO" }))
+        ];
+      } else {
+        const lvlLabel = state.currentIntensity === "previas"
+          ? "PREVIAS"
+          : state.currentIntensity === "picante"
+            ? "PICANTE"
+            : "VAMO' CON TODO";
+        pool = (gameBank[state.currentIntensity] || []).map(c => ({ ...c, lvl: lvlLabel }));
+      }
+
+      if (state.currentCategory !== "TODOS") {
+        pool = pool.filter(c => c.cat === state.currentCategory);
+      }
+
+      // Mezclar Fisher-Yates
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      state.deck = pool;
+      state.cardIndex = 0;
+      renderCurrentCard();
+    }
+
+    function shuffleCurrentDeck() {
+      for (let i = state.deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.deck[i], state.deck[j]] = [state.deck[j], state.deck[i]];
+      }
+      state.cardIndex = 0;
+      renderCurrentCard();
+      showToast("Mazo mezclado 🔀");
+    }
+
+    function nextCard() {
+      clearBombTimers();
+      if (state.deck.length === 0) return;
+      state.cardIndex = (state.cardIndex + 1) % state.deck.length;
+      advanceTurn();
+      renderCurrentCard();
+    }
+
+    function drawVorCard(type) {
+      // Para Verdad o Reto: buscar la siguiente carta del tipo elegido
+      const gameBank = CARDS_DB.verdad_reto;
+      let pool = [];
+      if (state.currentIntensity === "mix") {
+        pool = [
+          ...gameBank.previas.map(c => ({ ...c, lvl: "PREVIAS" })),
+          ...gameBank.picante.map(c => ({ ...c, lvl: "PICANTE" })),
+          ...gameBank.extremo.map(c => ({ ...c, lvl: "VAMO' CON TODO" }))
+        ];
+      } else {
+        const lbl = state.currentIntensity === "previas" ? "PREVIAS" : state.currentIntensity === "picante" ? "PICANTE" : "VAMO' CON TODO";
+        pool = gameBank[state.currentIntensity].map(c => ({ ...c, lvl: lbl }));
+      }
+      const filtered = pool.filter(c => c.cat === type);
+      const chosen = filtered[Math.floor(Math.random() * filtered.length)];
+      if (chosen) {
+        displayCardObject(chosen, true);
+      }
+    }
+
+    function renderCurrentCard() {
+      const card = state.deck[state.cardIndex];
+      document.getElementById("deckCounterBadge").textContent = state.deck.length
+        ? `Carta ${state.cardIndex + 1} / ${state.deck.length}`
+        : "0 Cartas";
+
+      if (!card) {
+        document.getElementById("cardPromptText").textContent = "No hay cartas en esta categoría.";
+        return;
+      }
+
+      displayCardObject(card, false);
+    }
+
+    function displayCardObject(card, fromVorButton) {
+      const cardEl = document.getElementById("flashcard");
+      cardEl.classList.remove("pop");
+      void cardEl.offsetWidth;
+      cardEl.classList.add("pop");
+
+      document.getElementById("cardCategoryTag").textContent = card.cat;
+      document.getElementById("cardLevelTag").textContent = card.lvl || "PREVIAS";
+
+      const stdBody = document.getElementById("standardCardBody");
+      const qpBody = document.getElementById("quePrefieresBody");
+      const bombBody = document.getElementById("bombaBody");
+      const vorBar = document.getElementById("vorChoiceBar");
+      const kingSymbol = document.getElementById("kingSymbolBox");
+      const kingMeter = document.getElementById("kingCupCounterBox");
+
+      stdBody.classList.add("hidden");
+      qpBody.classList.add("hidden");
+      bombBody.classList.add("hidden");
+      vorBar.classList.add("hidden");
+      kingSymbol.classList.add("hidden");
+      kingMeter.classList.add("hidden");
+
+      // CASO A: ¿QUÉ PREFIERES?
+      if (state.currentGameId === "que_prefieres") {
+        qpBody.classList.remove("hidden");
+        document.getElementById("qpTextA").textContent = card.optA;
+        document.getElementById("qpTextB").textContent = card.optB;
+        document.getElementById("qpBtnA").classList.remove("selected-a");
+        document.getElementById("qpBtnB").classList.remove("selected-b");
+        document.getElementById("cardFooterInfo").textContent = "Toca una opción para marcar tu voto";
+        return;
+      }
+
+      // CASO B: LA BOMBA
+      if (state.currentGameId === "la_bomba") {
+        bombBody.classList.remove("hidden");
+        const bombEmoji = document.getElementById("bombEmoji");
+        bombEmoji.textContent = "💣";
+        bombEmoji.className = "bomb-pulse";
+        document.getElementById("bombPromptText").textContent = card.text;
+        document.getElementById("bombStatusText").textContent = "¡Presiona 'Encender Mecha' y pásalo rápido!";
+        document.getElementById("bombStatusText").style.color = "var(--accent)";
+        document.getElementById("btnStartBomb").classList.remove("hidden");
+        document.getElementById("btnStopBomb").classList.add("hidden");
+        document.getElementById("cardFooterInfo").textContent = "A quien le explote la bomba toma 2 tragos";
+        return;
+      }
+
+      // CASO C: VERDAD O RETO
+      if (state.currentGameId === "verdad_reto") {
+        stdBody.classList.remove("hidden");
+        vorBar.classList.remove("hidden");
+        if (!fromVorButton) {
+          const pName = state.players[state.turnIndex] || "Jugador";
+          document.getElementById("cardPromptText").textContent = `${pName}, elige abajo: ¿VERDAD 💬 o RETO ⚡?`;
+          document.getElementById("cardFooterInfo").textContent = "O presiona 'Siguiente Carta' para una aleatoria";
+        } else {
+          document.getElementById("cardPromptText").textContent = card.text;
+          document.getElementById("cardFooterInfo").textContent = "Cumple el reto, responde o usa un salvavidas";
+        }
+        return;
+      }
+
+      // CASO D: COPA DE REY
+      if (state.currentGameId === "copa_rey") {
+        stdBody.classList.remove("hidden");
+        kingSymbol.classList.remove("hidden");
+        kingMeter.classList.remove("hidden");
+        kingSymbol.textContent = card.symbol || "🃏";
+        document.getElementById("cardPromptText").textContent = card.text;
+
+        if (card.isKing) {
+          state.kingCount = (state.kingCount % 4) + 1;
+          if (state.kingCount === 4) {
+            showToast("👑 ¡CUARTO REY! ¡A BEBER LA COPA CENTRAL!");
+          }
+        }
+        document.getElementById("kingCounterVal").textContent = state.kingCount;
+        document.getElementById("cardFooterInfo").textContent = "Saca la siguiente carta para pasar el turno";
+        return;
+      }
+
+      // CASO E: ESTÁNDAR (Juerga Hot, Yo Nunca Nunca, Todos para uno)
+      stdBody.classList.remove("hidden");
+      document.getElementById("cardPromptText").textContent = card.text;
+      document.getElementById("cardFooterInfo").textContent = "Toca 'Siguiente Carta' para continuar";
+    }
+
+    function selectQpOption(opt) {
+      document.getElementById("qpBtnA").classList.toggle("selected-a", opt === "A");
+      document.getElementById("qpBtnB").classList.toggle("selected-b", opt === "B");
+    }
+
+    // TEMPORIZADOR DE LA BOMBA
+    function startBombTimer() {
+      clearBombTimers();
+      state.bombRunning = true;
+      const bombEmoji = document.getElementById("bombEmoji");
+      const statusEl = document.getElementById("bombStatusText");
+
+      bombEmoji.textContent = "💣";
+      bombEmoji.className = "bomb-pulse ticking";
+      statusEl.textContent = "🔥 ¡TIC-TAC! ¡Responde y pasa el celular!";
+      statusEl.style.color = "#ff7b00";
+
+      document.getElementById("btnStartBomb").classList.add("hidden");
+      document.getElementById("btnStopBomb").classList.remove("hidden");
+
+      // Duración aleatoria oculta entre 8 y 22 segundos
+      const randomMs = Math.floor(Math.random() * 14000) + 8000;
+
+      state.bombTimeout = setTimeout(() => {
+        state.bombRunning = false;
+        bombEmoji.textContent = "💥";
+        bombEmoji.className = "bomb-pulse exploded";
+        statusEl.textContent = "💥 ¡BOOM! ¡Quien tenga el celular toma 2 tragos!";
+        statusEl.style.color = "var(--primary)";
+        document.getElementById("btnStartBomb").classList.remove("hidden");
+        document.getElementById("btnStartBomb").textContent = "🔄 Reiniciar Mecha";
+        document.getElementById("btnStopBomb").classList.add("hidden");
+        if (navigator.vibrate) navigator.vibrate([300, 100, 400]);
+      }, randomMs);
+    }
+
+    function stopBombTimer() {
+      clearBombTimers();
+      const bombEmoji = document.getElementById("bombEmoji");
+      bombEmoji.className = "bomb-pulse";
+      document.getElementById("bombStatusText").textContent = "⏹️ Mecha detenida.";
+      document.getElementById("btnStartBomb").classList.remove("hidden");
+      document.getElementById("btnStartBomb").textContent = "🔥 Encender Mecha";
+      document.getElementById("btnStopBomb").classList.add("hidden");
+    }
+
+    function clearBombTimers() {
+      if (state.bombTimeout) clearTimeout(state.bombTimeout);
+      state.bombTimeout = null;
+      state.bombRunning = false;
+    }
+
+    // =========================================================================
+    // 8. RULETA DE CASTIGO EXPRESS
+    // =========================================================================
+    function openRuletaModal() {
+      const lvl = state.currentIntensity === "mix" ? "picante" : state.currentIntensity;
+      const pName = state.players[state.turnIndex] ? ` para ${state.players[state.turnIndex]}` : "";
+      document.getElementById("ruletaSubtitle").textContent = `Nivel: ${lvl.toUpperCase()}${pName}`;
+      document.getElementById("ruletaModal").classList.add("open");
+    }
+
+    function closeRuletaModal() {
+      document.getElementById("ruletaModal").classList.remove("open");
+    }
+
+    function spinRuleta() {
+      const lvl = state.currentIntensity === "mix" ? "picante" : state.currentIntensity;
+      const list = RULETA_CASTIGOS[lvl] || RULETA_CASTIGOS.previas;
+      const display = document.getElementById("wheelDisplay");
+
+      let ticks = 0;
+      const interval = setInterval(() => {
+        display.textContent = list[ticks % list.length];
+        ticks++;
+        if (ticks > 12) {
+          clearInterval(interval);
+          const finalChoice = list[Math.floor(Math.random() * list.length)];
+          const pName = state.players[state.turnIndex];
+          display.innerHTML = pName
+            ? `<div><div style="font-size:13px; color:var(--secondary); margin-bottom:6px;">🎯 ${pName}:</div>${finalChoice}</div>`
+            : finalChoice;
+        }
+      }, 75);
+    }
+
+    // =========================================================================
+    // 9. PANEL SUPERUSUARIO ADMIN
+    // =========================================================================
+    function renderAdminPanel() {
+      // Checkboxes de creación
+      const checksWrap = document.getElementById("admCreatePerms");
+      checksWrap.innerHTML = GAMES_CATALOG.map(g => `
+        <label class="check-item">
+          <input type="checkbox" value="${g.id}" ${g.id === "juerga_hot" ? "checked" : ""} />
+          <span>${g.icon} ${g.title.split(":")[0]}</span>
+        </label>
+      `).join("");
+
+      document.getElementById("admWhatsappInput").value = state.whatsappNumber;
+
+      // Tabla de usuarios
+      const tbody = document.getElementById("adminUsersTbody");
+      tbody.innerHTML = "";
+
+      state.users.forEach((u, idx) => {
+        const tr = document.createElement("tr");
+        const permsHtml = GAMES_CATALOG.map(g => {
+          const isOn = !!u.games[g.id];
+          return `<span class="perm-pill-mini ${isOn ? "perm-on" : "perm-off"}" onclick="toggleUserGame(${idx}, '${g.id}')">${g.icon} ${g.title.split(":")[0]}</span>`;
+        }).join("");
+
+        tr.innerHTML = `
+          <td>
+            <strong>${u.username}</strong><br/>
+            <span style="font-size:11px; color:var(--text-muted);">Clave: ${u.password}</span>
+          </td>
+          <td>${u.email}</td>
+          <td>${permsHtml}</td>
+          <td>
+            <span class="status-badge ${u.suspended ? "badge-locked" : "badge-unlocked"}">
+              ${u.suspended ? "Suspendido" : "Activo"}
+            </span>
+          </td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-ghost btn-sm" onclick="toggleSuspendUser(${idx})">${u.suspended ? "Activar" : "Suspender"}</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteUser(${idx})">Eliminar</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function adminCreateUser(e) {
+      e.preventDefault();
+      const username = document.getElementById("admNewUser").value.trim();
+      const password = document.getElementById("admNewPass").value.trim();
+      const email = document.getElementById("admNewEmail").value.trim();
+      const note = document.getElementById("admNewNote").value.trim();
+
+      if (state.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        showToast("Ese usuario ya existe ⚠️");
+        return;
+      }
+
+      const games = {};
+      document.querySelectorAll("#admCreatePerms input[type='checkbox']").forEach(cb => {
+        games[cb.value] = cb.checked;
+      });
+
+      state.users.push({
+        username,
+        password,
+        email,
+        note,
+        suspended: false,
+        autoFuture: false,
+        games
+      });
+
+      saveUsersLocal();
+      e.target.reset();
+      renderAdminPanel();
+      showToast(`Usuario ${username} creado ✅`);
+    }
+
+    function toggleUserGame(userIdx, gameId) {
+      state.users[userIdx].games[gameId] = !state.users[userIdx].games[gameId];
+      saveUsersLocal();
+      renderAdminPanel();
+    }
+
+    function toggleSuspendUser(userIdx) {
+      state.users[userIdx].suspended = !state.users[userIdx].suspended;
+      saveUsersLocal();
+      renderAdminPanel();
+    }
+
+    function deleteUser(userIdx) {
+      const name = state.users[userIdx].username;
+      state.users.splice(userIdx, 1);
+      saveUsersLocal();
+      renderAdminPanel();
+      showToast(`Usuario ${name} eliminado`);
+    }
+
+    function saveWhatsappConfig() {
+      const val = document.getElementById("admWhatsappInput").value.trim().replace(/\D/g, "");
+      if (!val) return;
+      state.whatsappNumber = val;
+      localStorage.setItem("boraxo_whatsapp", val);
+      updateWhatsappLinks();
+      showToast("Número de WhatsApp actualizado 💬");
+    }
+
+    function updateWhatsappLinks() {
+      const msg = encodeURIComponent("Hola! Quiero adquirir un acceso a BORAXO Club de Juegos 🔥🍻");
+      document.getElementById("whatsappHelpLink").href = `https://wa.me/${state.whatsappNumber}?text=${msg}`;
+    }
+
+    function enterClientSimulation() {
+      state.isSimulatingClient = true;
+      showView("hubView");
+    }
+
+    function exportUsersCsv() {
+      const headers = ["username", "password", "email", "note", "suspended", ...GAMES_CATALOG.map(g => g.id)];
+      const rows = state.users.map(u => [
+        u.username,
+        u.password,
+        u.email,
+        `"${(u.note || "").replace(/"/g, '""')}"`,
+        u.suspended ? "SI" : "NO",
+        ...GAMES_CATALOG.map(g => (u.games[g.id] ? "SI" : "NO"))
+      ]);
+      const csv = [headers.join(","), ...rows.map(r => r.join(","))].join("
+");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "usuarios_boraxo_7juegos.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function syncUsersFromCloud() {
+      if (!APPS_SCRIPT_URL) {
+        showToast("Modo local activo (pega APPS_SCRIPT_URL para nube)");
+        return;
+      }
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "listUsers" })
+        });
+        const data = await res.json();
+        if (data.status === "OK" && Array.isArray(data.users)) {
+          state.users = data.users;
+          saveUsersLocal();
+          renderAdminPanel();
+          showToast("Usuarios sincronizados con Google Sheets ✅");
+        }
+      } catch (e) {
+        showToast("Error al sincronizar con la nube");
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // INIT
+    initDefaultUsers();
+    updateWhatsappLinks();
+  </script>
+</body>
+</html>
