@@ -3,108 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0d0a1a" />
-  <title>BORAXO — Party Edition | Juegos </title>
-  <meta name="description" content="BORAXO Party Edition: Juegos de fiesta, previas, verdad o reto, cultura chupística y ruleta de castigos para jugar desde el celular o TV." />
-  <meta name="robots" content="index, follow" />
-  <meta property="og:title" content="BORAXO — Party Edition" />
-  <meta property="og:description" content="La app de juegos de fiesta y previas más intensa para jugar con amigos." />
-  
+  <title>BORAXO — Party Edition</title>
+  <meta name="description" content="BORAXO Party Edition: Juegos de fiesta, previas, verdad o reto, la bomba y ruleta de castigos." />
   <style>
     :root {
-      --bg-dark: #0d0a1a;
-      --bg-panel: #17122b;
-      --bg-card: #1f183a;
+      --bg-deep: #090712;
+      --bg-panel: #130f24;
+      --bg-card: #1b1533;
+      --bg-input: #0e0b1c;
       --accent-pink: #ff2e93;
       --accent-cyan: #00f0ff;
       --accent-gold: #ffd166;
-      --accent-green: #06d6a0;
-      --whatsapp-green: #25d366;
+      --accent-green: #10b981;
+      --accent-wa: #25d366;
       --accent-danger: #ff3b5c;
-      --text-main: #ffffff;
-      --text-muted: #b8b5d1;
-      --border-soft: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(255, 255, 255, 0.11);
+      --radius-lg: 20px;
+      --radius-md: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background: radial-gradient(circle at top, #1e153d 0%, var(--bg-dark) 72%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 46, 147, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(0, 240, 255, 0.14), transparent 42%),
+        var(--bg-deep);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      padding-bottom: 88px;
     }
 
-    body.tv-mode { font-size: 128%; }
-    body.tv-mode .app-shell { max-width: 1140px; }
-    body.tv-mode .card-prompt { font-size: 2.2rem; }
-    body.tv-mode .games-grid { grid-template-columns: repeat(3, 1fr); }
+    body.tv-mode { font-size: 1.24rem; }
+    body.tv-mode .app-shell { max-width: 1120px; }
+    body.tv-mode .card-prompt { font-size: 2rem; }
 
-    .app-shell {
-      width: 100%;
-      max-width: 860px;
-      padding: 12px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    @media (min-width: 480px) {
-      .app-shell { padding: 16px; }
-    }
-
-    /* TOPBAR RESPONSIVO MÓVIL */
+    /* ================= TOPBAR ================= */
     .topbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(13, 10, 26, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 60;
       gap: 8px;
-      padding: 10px 12px;
-      background: rgba(23, 18, 43, 0.94);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 18px;
-      backdrop-filter: blur(10px);
-      margin-bottom: 14px;
-      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-
-    .brand-logo {
-      font-size: 1.38rem;
+      gap: 9px;
       font-weight: 900;
+      font-size: 1.2rem;
       letter-spacing: 1.2px;
-      background: linear-gradient(90deg, var(--accent-pink), var(--accent-cyan));
+      background: linear-gradient(90deg, #ff2e93, #00f0ff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-    }
-
-    .brand-tag {
-      font-size: 0.66rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(0, 240, 255, 0.14);
-      border: 1px solid rgba(0, 240, 255, 0.45);
-      color: var(--accent-cyan);
-      font-weight: 800;
     }
 
     .topbar-actions {
@@ -115,20 +77,49 @@
       justify-content: flex-end;
     }
 
-    .user-badge {
-      font-size: 0.8rem;
-      color: var(--accent-gold);
+    .pill-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
       font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .pill-btn:hover { border-color: var(--accent-cyan); transform: translateY(-1px); }
+    .pill-btn.switch-view {
+      background: rgba(0, 240, 255, 0.14);
+      border-color: rgba(0, 240, 255, 0.45);
+      color: #a5f3fc;
     }
 
-    /* VISTAS */
-    .view {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      animation: fadeIn 0.25s ease;
-      width: 100%;
+    .user-badge {
+      font-size: 0.76rem;
+      color: var(--accent-gold);
+      font-weight: 800;
+      padding: 4px 10px;
+      background: rgba(255, 209, 102, 0.12);
+      border-radius: 999px;
+      border: 1px solid rgba(255, 209, 102, 0.3);
     }
+
+    /* ================= LAYOUT ================= */
+    .app-shell {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 16px 14px 96px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .view { display: none; flex-direction: column; gap: 16px; animation: fadeIn 0.24s ease; }
     .view.active { display: flex; }
 
     @keyframes fadeIn {
@@ -136,25 +127,18 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* PANELES Y BOTONES TÁCTILES (MIN 44PX) */
     .panel {
       background: var(--bg-panel);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
-      width: 100%;
-    }
-
-    @media (min-width: 480px) {
-      .panel { padding: 20px; }
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
     .panel-title {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       margin-bottom: 6px;
-      color: #fff;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -165,630 +149,612 @@
     .panel-sub {
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 12px;
-      line-height: 1.4;
+      margin-bottom: 14px;
+      line-height: 1.45;
     }
 
-    .btn {
-      border: none;
-      border-radius: 12px;
-      min-height: 44px;
-      padding: 10px 15px;
-      font-size: 0.9rem;
+    /* ================= FORMS & BUTTONS ================= */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 600px) { .form-grid-2 { grid-template-columns: 1fr; } }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
       font-weight: 700;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus { border-color: var(--accent-cyan); }
+
+    .btn {
+      padding: 12px 16px;
+      border-radius: 13px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.92rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
+      gap: 8px;
+      transition: transform 0.12s, opacity 0.2s;
       text-decoration: none;
-      text-align: center;
     }
-
     .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-sm { min-height: 38px; padding: 6px 11px; font-size: 0.8rem; border-radius: 10px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent-pink), #b81d6c);
+      background: linear-gradient(135deg, var(--accent-pink), #b81d7a);
       color: #fff;
-      box-shadow: 0 6px 18px rgba(255, 46, 147, 0.35);
+      box-shadow: 0 6px 18px rgba(255, 46, 147, 0.34);
     }
-
     .btn-cyan {
-      background: linear-gradient(135deg, #00b4d8, #0077b6);
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(0, 240, 255, 0.25);
+      background: linear-gradient(135deg, #00f0ff, #0284c7);
+      color: #06121e;
     }
-
-    .btn-green, .btn-whatsapp {
-      background: linear-gradient(135deg, var(--whatsapp-green), #128c7e);
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+    }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #128c7e);
       color: #ffffff;
-      font-weight: 800;
       box-shadow: 0 6px 18px rgba(37, 211, 102, 0.3);
     }
-
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
+      background: var(--bg-card);
+      color: var(--text-main);
       border: 1px solid var(--border-soft);
     }
-
     .btn-danger {
-      background: linear-gradient(135deg, #ff3b5c, #c91836);
+      background: linear-gradient(135deg, #ff3b5c, #be123c);
       color: #fff;
-      box-shadow: 0 6px 18px rgba(255, 59, 92, 0.35);
     }
+    .btn-sm { padding: 8px 12px; font-size: 0.8rem; border-radius: 10px; }
 
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 540px) {
-      .form-grid-2 { grid-template-columns: 1fr 1fr; }
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .form-group label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="url"],
-    input[type="tel"] {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 13px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-soft);
-      background: rgba(10, 8, 22, 0.92);
-      color: #fff;
-      font-size: 0.94rem;
-      outline: none;
-    }
-
-    input:focus { border-color: var(--accent-cyan); }
-    .hidden { display: none !important; }
-
-    /* FEEDBACK BANNERS */
     .feedback-banner {
-      padding: 10px 13px;
+      padding: 11px 14px;
       border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 600;
       margin-top: 10px;
       line-height: 1.4;
-      border: 1px solid transparent;
     }
-    .feedback-banner.info {
-      background: rgba(0, 240, 255, 0.12);
-      border-color: rgba(0, 240, 255, 0.45);
-      color: #a5f3fc;
-    }
-    .feedback-banner.ok {
-      background: rgba(6, 214, 160, 0.15);
-      border-color: var(--accent-green);
-      color: #6ee7b7;
-    }
-    .feedback-banner.err {
-      background: rgba(255, 59, 92, 0.16);
-      border-color: var(--accent-danger);
-      color: #fda4af;
-    }
+    .feedback-banner.ok { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .feedback-banner.err { background: rgba(255, 59, 92, 0.16); border: 1px solid rgba(255, 59, 92, 0.45); color: #fda4af; }
+    .feedback-banner.info { background: rgba(0, 240, 255, 0.14); border: 1px solid rgba(0, 240, 255, 0.4); color: #a5f3fc; }
+    .hidden { display: none !important; }
 
-    /* STATUS PILL */
     .status-pill {
-      font-size: 0.72rem;
       padding: 4px 10px;
       border-radius: 999px;
+      font-size: 0.72rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
-    .status-ok {
-      background: rgba(6, 214, 160, 0.16);
-      border: 1px solid var(--accent-green);
-      color: var(--accent-green);
-    }
-    .status-warn {
-      background: rgba(255, 209, 102, 0.16);
-      border: 1px solid var(--accent-gold);
-      color: var(--accent-gold);
-    }
-    .status-err {
-      background: rgba(255, 59, 92, 0.16);
-      border: 1px solid var(--accent-danger);
-      color: var(--accent-danger);
-    }
+    .status-ok { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .status-warn { background: rgba(255, 209, 102, 0.18); color: #fde68a; border: 1px solid rgba(255, 209, 102, 0.45); }
+    .status-err { background: rgba(255, 59, 92, 0.18); color: #fda4af; border: 1px solid rgba(255, 59, 92, 0.45); }
 
-    /* ADMIN: CHECKBOXES Y LISTA COMPACTA */
+    /* ================= ADMIN PANEL ================= */
     .admin-games-checks {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
       gap: 8px;
-      margin-top: 4px;
-    }
-    @media (min-width: 480px) {
-      .admin-games-checks { grid-template-columns: repeat(2, 1fr); }
+      margin-top: 6px;
     }
 
     .check-pill {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-height: 44px;
-      background: rgba(255, 255, 255, 0.05);
+      gap: 8px;
+      background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 0.84rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
       cursor: pointer;
     }
-    .check-pill input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent-pink);
-    }
+    .check-pill input { width: auto; accent-color: var(--accent-pink); }
 
     .user-compact-row {
-      background: rgba(13, 10, 26, 0.92);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 15px;
-      padding: 12px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 12px;
       cursor: pointer;
-      min-height: 64px;
-      transition: border-color 0.16s ease, transform 0.14s ease, background 0.16s ease;
+      transition: border-color 0.18s, transform 0.14s, background 0.18s;
     }
-
-    .user-compact-row:hover,
-    .user-compact-row:active {
+    .user-compact-row:hover {
       border-color: var(--accent-cyan);
-      background: rgba(31, 24, 58, 0.95);
+      background: #221b40;
       transform: translateY(-1px);
     }
 
-    .user-compact-info {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .user-compact-title {
-      font-weight: 800;
-      font-size: 0.96rem;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .user-compact-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .user-compact-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
+    .user-compact-info { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .user-compact-title { font-weight: 800; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .user-compact-sub { font-size: 0.8rem; color: var(--text-muted); word-break: break-all; }
+    .user-compact-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 2px; }
 
     .games-count-pill {
-      font-size: 0.72rem;
-      font-weight: 800;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: #a5f3fc;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(0, 240, 255, 0.14);
-      border: 1px solid rgba(0, 240, 255, 0.45);
-      color: var(--accent-cyan);
+      font-size: 0.72rem;
+      font-weight: 800;
     }
 
     .btn-manage-user {
-      min-height: 44px;
+      background: rgba(255, 46, 147, 0.15);
+      border: 1px solid rgba(255, 46, 147, 0.45);
+      color: #fbcfe8;
       padding: 8px 13px;
-      border-radius: 12px;
-      background: rgba(255, 46, 147, 0.16);
-      border: 1.5px solid rgba(255, 46, 147, 0.55);
-      color: #ff85c0;
-      font-size: 0.84rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
       font-weight: 800;
       white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
       cursor: pointer;
     }
 
-    /* DETALLE DE USUARIO */
     .detail-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      padding-bottom: 12px;
       margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
       flex-wrap: wrap;
     }
 
     .sync-badge {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(6, 214, 160, 0.15);
-      border: 1px solid var(--accent-green);
-      color: var(--accent-green);
-      transition: all 0.2s ease;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
-    .sync-badge.saving {
-      background: rgba(255, 209, 102, 0.16);
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
-    }
-    .sync-badge.error {
-      background: rgba(255, 59, 92, 0.16);
-      border-color: var(--accent-danger);
-      color: var(--accent-danger);
-    }
+    .sync-badge.saving { background: rgba(255, 209, 102, 0.18); color: #fde68a; border-color: rgba(255, 209, 102, 0.45); }
+    .sync-badge.error { background: rgba(255, 59, 92, 0.18); color: #fda4af; border-color: rgba(255, 59, 92, 0.45); }
 
     .detail-meta-card {
-      background: rgba(13, 10, 26, 0.85);
+      background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
-      padding: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 6px;
       font-size: 0.84rem;
     }
 
     .user-games-1on1-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(9, 7, 18, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 14px;
-      padding: 12px;
+      padding: 14px;
       margin-bottom: 14px;
     }
 
     .user-games-1on1-title {
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
       color: var(--accent-cyan);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 6px;
     }
 
     .user-games-1on1-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 8px;
-    }
-    @media (min-width: 520px) {
-      .user-games-1on1-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     .game-toggle-btn {
-      width: 100%;
-      min-height: 46px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      text-align: left;
+      transition: all 0.14s ease;
     }
-    .game-toggle-btn:active { transform: scale(0.98); }
-
     .game-toggle-btn.enabled {
-      background: rgba(6, 214, 160, 0.16);
-      border-color: var(--accent-green);
-      color: #ffffff;
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #ecfdf5;
     }
 
     .game-toggle-badge {
-      font-size: 0.72rem;
-      font-weight: 800;
       padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.7rem;
+      font-weight: 900;
       white-space: nowrap;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
     }
+    .game-toggle-btn.enabled .game-toggle-badge { background: #10b981; color: #042f2e; }
 
-    .game-toggle-btn.enabled .game-toggle-badge {
-      background: var(--accent-green);
-      color: #062118;
-    }
-
-    .user-item-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .user-item-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .code-snippet-box {
-      background: #090714;
+      background: #070510;
       border: 1px solid var(--border-soft);
       border-radius: 12px;
-      padding: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.74rem;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
       color: #a5f3fc;
-      max-height: 200px;
-      overflow: auto;
-      white-space: pre;
+      max-height: 220px;
+      overflow-y: auto;
+      white-space: pre-wrap;
       margin-top: 8px;
     }
 
-    /* JUGADORES */
-    .player-input-row { display: flex; gap: 8px; }
-    .players-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    /* ================= LOBBY DE USUARIO ================= */
+    .player-input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .players-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .player-chip {
-      background: rgba(0, 240, 255, 0.14);
-      border: 1px solid rgba(0, 240, 255, 0.45);
-      color: #fff;
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 240, 255, 0.35);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
-
     .player-chip button {
       background: none;
       border: none;
       color: var(--accent-pink);
-      font-size: 1.1rem;
       font-weight: 900;
       cursor: pointer;
+      font-size: 1rem;
     }
 
-    /* SELECTOR DE INTENSIDAD INTRA-JUEGO */
-    .intra-intensity-bar {
-      background: rgba(13, 10, 26, 0.88);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 10px;
-    }
-
-    .intra-intensity-label {
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--accent-cyan);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .intensity-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    @media (min-width: 560px) {
-      .intensity-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .level-btn {
-      min-height: 44px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 9px 8px;
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.18s ease;
-    }
-
-    .level-btn.active {
-      background: rgba(255, 46, 147, 0.22);
-      border-color: var(--accent-pink);
-      color: #fff;
-      box-shadow: 0 0 14px rgba(255, 46, 147, 0.35);
-    }
-
-    /* CATÁLOGO SEPARADO EN VISTA USUARIO (ACTIVOS ARRIBA / BLOQUEADOS ABAJO) */
     .catalog-section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
-
-    .catalog-section-title {
-      font-size: 1.04rem;
-      font-weight: 900;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .catalog-section-title { font-size: 1rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
 
     .games-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 12px;
-    }
-    @media (min-width: 480px) {
-      .games-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     .game-card {
-      background: linear-gradient(145deg, rgba(31, 24, 58, 0.96), rgba(18, 14, 38, 0.98));
-      border: 1.5px solid rgba(255, 46, 147, 0.5);
-      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: var(--radius-md);
       padding: 15px;
       cursor: pointer;
+      transition: transform 0.16s, border-color 0.2s, box-shadow 0.2s;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-
-    .game-card:hover,
-    .game-card:active {
+    .game-card:hover {
       transform: translateY(-2px);
       border-color: var(--accent-cyan);
-      box-shadow: 0 8px 24px rgba(0, 240, 255, 0.28);
+      box-shadow: 0 8px 22px rgba(0, 240, 255, 0.16);
     }
 
     .game-card.locked {
-      border-color: rgba(255, 255, 255, 0.18);
-      background: linear-gradient(145deg, rgba(22, 18, 40, 0.85), rgba(13, 10, 26, 0.92));
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(20, 16, 38, 0.72);
+      cursor: default;
     }
 
-    .game-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .game-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .game-icon { font-size: 1.8rem; }
     .game-badge {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(6, 214, 160, 0.18);
-      border: 1px solid rgba(6, 214, 160, 0.55);
-      color: var(--accent-green);
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
     }
-
     .game-card.locked .game-badge {
-      background: rgba(255, 209, 102, 0.14);
-      border-color: rgba(255, 209, 102, 0.45);
+      background: rgba(255, 209, 102, 0.15);
       color: var(--accent-gold);
+      border-color: rgba(255, 209, 102, 0.38);
     }
 
-    .game-icon { font-size: 2rem; line-height: 1; margin-top: 2px; }
-    .game-title { font-size: 1.05rem; font-weight: 800; color: #ffffff; }
-    .game-desc { font-size: 0.83rem; line-height: 1.4; color: var(--text-muted); }
+    .game-title { font-weight: 800; font-size: 1.02rem; }
+    .game-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.38; }
 
     .wa-promo-banner {
-      background: linear-gradient(135deg, rgba(37, 211, 102, 0.16), rgba(18, 140, 126, 0.24));
-      border: 1.5px solid rgba(37, 211, 102, 0.5);
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.18), rgba(18, 140, 126, 0.22));
+      border: 1px solid rgba(37, 211, 102, 0.45);
       border-radius: 16px;
-      padding: 13px 15px;
-      margin-bottom: 12px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    /* BOTÓN FLOTANTE DE WHATSAPP EN VISTA USUARIO */
     .wa-floating-btn {
       position: fixed;
       right: 16px;
       bottom: 16px;
-      z-index: 950;
-      background: linear-gradient(135deg, var(--whatsapp-green), #128c7e);
-      color: #ffffff;
-      border: 2px solid rgba(255, 255, 255, 0.25);
+      z-index: 80;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      padding: 11px 16px;
       border-radius: 999px;
-      min-height: 50px;
-      padding: 10px 18px;
-      font-size: 0.9rem;
       font-weight: 800;
+      font-size: 0.84rem;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      text-decoration: none;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(37, 211, 102, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    /* ARENA DE JUEGO */
+    /* ================= VISTA SUBMENÚ PREVIO DEL JUEGO ================= */
+    .submenu-hero {
+      background: linear-gradient(145deg, #231942, #120d24);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    .submenu-hero-icon { font-size: 3rem; margin-bottom: 6px; }
+    .submenu-hero-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, #00f0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .submenu-hero-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.45;
+    }
+
+    .intensity-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px) { .intensity-cards-grid { grid-template-columns: 1fr; } }
+
+    .intensity-choice-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .intensity-choice-card:hover { border-color: rgba(0, 240, 255, 0.5); transform: translateY(-1px); }
+    .intensity-choice-card.active {
+      background: linear-gradient(135deg, rgba(255, 46, 147, 0.24), rgba(0, 240, 255, 0.16));
+      border-color: var(--accent-pink);
+      box-shadow: 0 8px 22px rgba(255, 46, 147, 0.25);
+    }
+    .intensity-choice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.96rem;
+    }
+    .intensity-choice-sub { font-size: 0.78rem; color: var(--text-muted); line-height: 1.35; }
+
+    /* Selector de Vidas (Verdades) en Submenú de Verdad o Reto */
+    .lives-presets-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (max-width: 520px) { .lives-presets-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .life-preset-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 11px 8px;
+      border-radius: 13px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.15s ease;
+    }
+    .life-preset-btn.active {
+      background: linear-gradient(135deg, rgba(255, 59, 92, 0.25), rgba(255, 209, 102, 0.18));
+      border-color: #ff3b5c;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(255, 59, 92, 0.28);
+    }
+
+    /* ================= ARENA DE JUEGO ================= */
     .arena-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .turn-pill {
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .mode-pill-readonly {
+      background: rgba(255, 46, 147, 0.16);
+      border: 1px solid rgba(255, 46, 147, 0.5);
+      color: #fbcfe8;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(0, 240, 255, 0.14);
-      border: 1.5px solid var(--accent-cyan);
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+    }
+
+    /* Barra de Vidas en Verdad o Reto */
+    .lives-scoreboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      background: rgba(14, 11, 28, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .player-life-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .player-life-chip.current-turn {
+      border-color: var(--accent-cyan);
       color: #fff;
+      background: rgba(0, 240, 255, 0.14);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+    }
+    .player-life-chip.zero-lives {
+      border-color: rgba(255, 59, 92, 0.45);
+      color: #fda4af;
+    }
+
+    .vr-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin-top: 8px;
+    }
+    @media (max-width: 560px) { .vr-choice-grid { grid-template-columns: 1fr; } }
+
+    .vr-choice-card {
+      border-radius: 18px;
+      padding: 20px 16px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #fff;
+      transition: transform 0.16s, box-shadow 0.2s, opacity 0.2s;
+    }
+    .vr-choice-card:hover:not(:disabled) { transform: translateY(-2px); }
+    .vr-choice-card:disabled { opacity: 0.42; cursor: not-allowed; }
+    .vr-choice-card.truth {
+      background: linear-gradient(145deg, rgba(0, 240, 255, 0.2), rgba(14, 165, 233, 0.14));
+      border-color: rgba(0, 240, 255, 0.55);
+    }
+    .vr-choice-card.dare {
+      background: linear-gradient(145deg, rgba(255, 46, 147, 0.25), rgba(225, 29, 72, 0.18));
+      border-color: rgba(255, 46, 147, 0.65);
     }
 
     .play-card {
-      background: linear-gradient(160deg, #251b47 0%, #140f29 100%);
-      border: 2px solid rgba(0, 240, 255, 0.5);
+      background: linear-gradient(160deg, #1d1638, #120d24);
+      border: 1px solid rgba(255, 46, 147, 0.4);
       border-radius: 24px;
-      padding: 24px 18px;
-      min-height: 290px;
+      padding: 22px 18px;
+      min-height: 310px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       text-align: center;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
     }
 
     .card-category {
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 1.2px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
       color: var(--accent-pink);
+      font-weight: 900;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -797,263 +763,488 @@
     }
 
     .card-level-tag {
-      font-size: 0.7rem;
+      background: rgba(255, 209, 102, 0.15);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      color: var(--accent-gold);
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--accent-gold);
+      font-size: 0.68rem;
+      font-weight: 800;
     }
 
-    #cardDynamicBody { width: 100%; margin: 16px 0; }
-    .card-prompt { font-size: 1.32rem; font-weight: 800; line-height: 1.42; color: #ffffff; }
+    .card-prompt {
+      font-size: 1.34rem;
+      font-weight: 800;
+      line-height: 1.42;
+      margin: 14px 0;
+      max-width: 660px;
+    }
+
     .card-subnote { font-size: 0.82rem; color: var(--text-muted); }
 
-    .arena-controls {
+    /* ================= REDISEÑO PREMIUM: ¿QUÉ PREFIERES? ================= */
+    .dilemma-arena {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 6px 0;
+    }
+
+    .dilemma-vs-badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 auto;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+
+    .dilemma-cards-stage {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 16px;
+      align-items: stretch;
     }
 
-    .timer-display {
-      margin-top: 14px;
-      font-size: 2.3rem;
+    @media (max-width: 640px) {
+      .dilemma-cards-stage { grid-template-columns: 1fr; gap: 18px; }
+    }
+
+    .dilemma-vs-orb {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffd166, #ff2e93);
+      border: 3px solid #120d24;
+      color: #090712;
       font-weight: 900;
-      color: var(--accent-gold);
+      font-size: 0.92rem;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(255, 46, 147, 0.75);
+      pointer-events: none;
     }
 
-    .dilemma-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 600px) { .dilemma-grid { grid-template-columns: 1fr 1fr; } }
-
-    .dilemma-option {
-      min-height: 54px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1.5px solid rgba(0, 240, 255, 0.45);
-      border-radius: 16px;
-      padding: 14px;
-      color: #fff;
-      font-size: 0.95rem;
-      line-height: 1.38;
+    .dilemma-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 20px 18px 16px;
       text-align: left;
       cursor: pointer;
-    }
-
-    .dilemma-option.selected {
-      background: rgba(0, 240, 255, 0.22);
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
-    }
-
-    .king-card-box {
-      width: 112px;
-      height: 156px;
-      margin: 0 auto 14px;
-      background: #ffffff;
-      color: #141414;
-      border-radius: 14px;
-      border: 2px solid #cbd5e1;
-      padding: 10px 12px;
+      color: #ffffff;
+      border: 2px solid transparent;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      gap: 14px;
+      min-height: 175px;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, border-color 0.2s, opacity 0.2s;
+    }
+
+    .dilemma-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      pointer-events: none;
+      background: radial-gradient(circle at top right, #ffffff, transparent 60%);
+    }
+
+    .dilemma-card.opt-a {
+      background: linear-gradient(155deg, rgba(0, 240, 255, 0.22) 0%, rgba(14, 116, 144, 0.26) 55%, rgba(15, 23, 42, 0.94) 100%);
+      border-color: rgba(0, 240, 255, 0.48);
+      box-shadow: 0 12px 28px rgba(0, 240, 255, 0.14);
+    }
+
+    .dilemma-card.opt-b {
+      background: linear-gradient(155deg, rgba(255, 46, 147, 0.25) 0%, rgba(157, 23, 77, 0.28) 55%, rgba(24, 12, 36, 0.94) 100%);
+      border-color: rgba(255, 46, 147, 0.52);
+      box-shadow: 0 12px 28px rgba(255, 46, 147, 0.16);
+    }
+
+    .dilemma-card:hover { transform: translateY(-3px) scale(1.01); }
+
+    .dilemma-card.opt-a.selected {
+      border-color: #00f0ff;
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.3), 0 16px 36px rgba(0, 240, 255, 0.35);
+      transform: scale(1.02);
+    }
+    .dilemma-card.opt-b.selected {
+      border-color: #ff2e93;
+      box-shadow: 0 0 0 3px rgba(255, 46, 147, 0.32), 0 16px 36px rgba(255, 46, 147, 0.38);
+      transform: scale(1.02);
+    }
+    .dilemma-card.dimmed { opacity: 0.45; transform: scale(0.98); }
+
+    .dilemma-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dilemma-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .opt-a .dilemma-pill {
+      background: rgba(0, 240, 255, 0.24);
+      color: #a5f3fc;
+      border: 1px solid rgba(0, 240, 255, 0.6);
+    }
+    .opt-b .dilemma-pill {
+      background: rgba(255, 46, 147, 0.26);
+      color: #fbcfe8;
+      border: 1px solid rgba(255, 46, 147, 0.65);
+    }
+
+    .dilemma-winner-badge {
+      display: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      background: #10b981;
+      color: #022c22;
+    }
+    .dilemma-card.selected .dilemma-winner-badge { display: inline-flex; align-items: center; gap: 4px; }
+
+    .dilemma-card-text {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #f8fafc;
+    }
+
+    .dilemma-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.68);
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .dilemma-result-banner {
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+    }
+    .dilemma-result-banner.winner-a {
+      background: rgba(0, 240, 255, 0.16);
+      border-color: rgba(0, 240, 255, 0.55);
+      color: #a5f3fc;
+    }
+    .dilemma-result-banner.winner-b {
+      background: rgba(255, 46, 147, 0.18);
+      border-color: rgba(255, 46, 147, 0.6);
+      color: #fbcfe8;
+    }
+
+    .king-card-box {
+      background: #fff;
+      color: #111827;
+      border-radius: 16px;
+      padding: 16px 20px;
+      min-width: 145px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
       font-weight: 900;
     }
-    .king-card-box.red { color: #e11d48; }
+    .king-card-box.red { color: #dc2626; }
 
-    .bomb-icon {
-      font-size: 4rem;
-      margin-bottom: 10px;
-      animation: bombPulse 0.65s infinite alternate;
+    .timer-display {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+      font-variant-numeric: tabular-nums;
+      margin: 8px 0;
     }
-    .bomb-exploded { animation: none; transform: scale(1.25); }
-    @keyframes bombPulse { from { transform: scale(1); } to { transform: scale(1.15); } }
 
-    /* MODAL RULETA EXPRESS RESPONSIVO MÓVIL */
+    .bomb-icon { font-size: 3.6rem; animation: pulseBomb 0.65s infinite alternate; }
+    @keyframes pulseBomb { from { transform: scale(1); } to { transform: scale(1.15); } }
+    .bomb-exploded { animation: none; transform: scale(1.3); }
+
+    .arena-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+    }
+
+    /* ================= MODAL RULETA DE CASTIGO EXPRESS MEJORADA ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(6, 4, 15, 0.86);
-      backdrop-filter: blur(6px);
+      background: rgba(4, 3, 10, 0.88);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      z-index: 999;
+      padding: 16px;
+      z-index: 100;
     }
     .modal-backdrop.active { display: flex; }
 
     .modal-card {
-      background: var(--bg-panel);
-      border: 2px solid var(--accent-pink);
-      border-radius: 22px;
-      padding: 18px;
+      background: linear-gradient(165deg, #1b1436, #0f0b1f);
+      border: 1px solid rgba(255, 46, 147, 0.55);
+      border-radius: 26px;
+      padding: 22px 18px;
       width: 100%;
-      max-width: 400px;
-      max-height: 92vh;
-      overflow-y: auto;
+      max-width: 440px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82), 0 0 40px rgba(255, 46, 147, 0.18);
     }
 
-    .roulette-wheel-wrap { position: relative; width: 175px; height: 175px; margin: 12px auto; }
-    .roulette-pointer {
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      border-left: 12px solid transparent;
-      border-right: 12px solid transparent;
-      border-top: 20px solid var(--accent-gold);
-      z-index: 5;
-    }
-    .roulette-wheel {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 4px solid #fff;
-      background: conic-gradient(#ff2e93 0deg 60deg, #00f0ff 60deg 120deg, #ffd166 120deg 180deg, #8338ec 180deg 240deg, #ff3b5c 240deg 300deg, #06d6a0 300deg 360deg);
-      transition: transform 3s cubic-bezier(0.15, 0.85, 0.25, 1);
-    }
-    .roulette-result {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 12px;
-      margin: 12px 0;
-      font-weight: 800;
-      font-size: 0.96rem;
-      color: var(--accent-gold);
-      min-height: 60px;
+    .roulette-stage {
+      position: relative;
+      width: 268px;
+      height: 268px;
+      margin: 14px auto 18px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* TOAST */
+    .roulette-outer-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #ffd166, #ff2e93, #00f0ff, #10b981, #a855f7, #ffd166
+      );
+      padding: 8px;
+      box-shadow: 0 0 32px rgba(255, 46, 147, 0.45), inset 0 0 14px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .roulette-svg-spinner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #120d24;
+      transition: transform 3.3s cubic-bezier(0.14, 0.85, 0.22, 1);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65);
+    }
+
+    .roulette-pointer-top {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 28px solid #ffd166;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.85));
+    }
+
+    .roulette-hub {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #cbd5e1 65%, #475569 100%);
+      border: 4px solid #120d24;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
+      pointer-events: none;
+    }
+
+    .roulette-result {
+      background: rgba(9, 7, 18, 0.85);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      color: var(--accent-gold);
+      line-height: 1.38;
+      transition: all 0.25s ease;
+    }
+    .roulette-result.hit {
+      background: linear-gradient(135deg, rgba(255, 46, 147, 0.24), rgba(255, 209, 102, 0.16));
+      border-color: var(--accent-pink);
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(255, 46, 147, 0.3);
+    }
+
+    /* ================= TOAST ================= */
     .toast {
       position: fixed;
-      bottom: 76px;
+      bottom: 72px;
       left: 50%;
-      transform: translateX(-50%) translateY(90px);
+      transform: translateX(-50%) translateY(100px);
       background: #1f183a;
-      border: 1.5px solid var(--accent-cyan);
+      border: 1px solid var(--accent-cyan);
       color: #fff;
-      padding: 12px 16px;
-      border-radius: 14px;
-      font-size: 0.88rem;
+      padding: 11px 18px;
+      border-radius: 999px;
       font-weight: 700;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-      opacity: 0;
-      transition: all 0.25s ease;
-      z-index: 1200;
-      max-width: 92vw;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      transition: transform 0.25s ease;
+      z-index: 120;
       text-align: center;
+      max-width: 92vw;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="topbar">
+    <div class="brand">🍻 BORAXO</div>
+    <div class="topbar-actions">
+      <span id="userBadge" class="user-badge"></span>
+      <button type="button" id="btnSwitchViewQuick" class="pill-btn switch-view hidden">🎮 Vista Usuario</button>
+      <button type="button" id="btnSoundToggle" class="pill-btn">🔊 Sonido ON</button>
+      <button type="button" id="btnTvMode" class="pill-btn">📺 TV</button>
+      <button type="button" id="btnLogout" class="pill-btn hidden">Salir</button>
+    </div>
+  </header>
+
   <div class="app-shell">
-    <!-- BARRA SUPERIOR -->
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-logo">BORAXO</span>
-        <span class="brand-tag">PARTY EDITION</span>
-      </div>
-      <div class="topbar-actions">
-        <span id="userBadge" class="user-badge"></span>
-        <button type="button" id="btnSoundToggle" class="btn btn-secondary btn-sm">🔊 Sonido ON</button>
-        <button type="button" id="btnTvMode" class="btn btn-secondary btn-sm">📺 TV</button>
-        <button type="button" id="btnSwitchViewQuick" class="btn btn-cyan btn-sm hidden">🔄 Vista Usuario</button>
-        <button type="button" id="btnLogout" class="btn btn-secondary btn-sm hidden">Salir</button>
-      </div>
-    </header>
 
     <!-- =======================================================================
-         VISTA 1: LOGIN DE USUARIOS Y SUPERUSUARIO + VERIFICACIÓN DE 5 DÍGITOS
+         VISTA 1: LOGIN Y VERIFICACIÓN DE DISPOSITIVO (BORAXO-CLUB)
          ======================================================================= -->
     <section id="viewAuth" class="view active">
-      <!-- BLOQUE LOGIN -->
-      <div id="loginBox" class="panel">
-        <h2 class="panel-title">🍻 Acceso a BORAXO</h2>
-        <p class="panel-sub">Ingresa el <strong>Usuario</strong> y <strong>Contraseña</strong> asignados por el administrador.</p>
+      <div class="panel" id="loginBox">
+        <h2 class="panel-title">🔥 Acceso a BORAXO</h2>
+        <p class="panel-sub">Ingresa con el usuario y contraseña asignados por el administrador.</p>
 
         <form id="formLogin">
           <div class="form-group">
             <label for="loginUser">Usuario</label>
-            <input type="text" id="loginUser" placeholder="Ej. ANDY01 o VISION-CORP" autocomplete="username" required />
+            <input type="text" id="loginUser" placeholder="Ej. FIESTA01" autocomplete="username" required />
           </div>
           <div class="form-group">
             <label for="loginPass">Contraseña</label>
             <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" required />
           </div>
-          <button type="submit" id="btnLoginSubmit" class="btn btn-primary" style="width:100%; margin-top:6px;">
+          <button type="submit" id="btnLoginSubmit" class="btn btn-primary" style="width:100%;">
             🚀 Iniciar Sesión
           </button>
         </form>
 
         <div id="loginFeedbackBox" class="feedback-banner hidden"></div>
 
-        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-soft); display:flex; flex-direction:column; gap:8px;">
-          <a id="btnWhatsAppRequest" href="https://wa.me/51999999999?text=Hola,%20quiero%20solicitar%20mi%20acceso%20a%20BORAXO" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
-            💬 Solicitar Cuenta / Acceso por WhatsApp
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-soft); text-align:center;">
+          <p class="panel-sub" style="margin-bottom:10px;">¿Aún no tienes cuenta o deseas adquirir juegos?</p>
+          <a id="btnWhatsAppRequest" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+            💬 Solicitar Cuenta por WhatsApp
           </a>
         </div>
       </div>
 
-      <!-- BLOQUE VERIFICACIÓN DE SEGURIDAD (CÓDIGO 5 DÍGITOS) -->
-      <div id="verifyBox" class="panel hidden">
-        <h2 class="panel-title">🔐 Verificación de Seguridad</h2>
+      <!-- PASO 2: VERIFICACIÓN DE CÓDIGO DE 5 DÍGITOS -->
+      <div class="panel hidden" id="verifyBox">
+        <h2 class="panel-title">🔐 Verificación BORAXO-CLUB</h2>
         <p class="panel-sub" id="verifyInfoText">
-          Este navegador aún no está autorizado. Ingresa el <strong>código de 5 dígitos</strong> enviado por <strong>BORAXO-CLUB</strong> a tu correo vinculado.
+          Ingresa el código de 5 dígitos enviado desde <strong>BORAXO-CLUB</strong> a tu correo vinculado.
         </p>
 
         <form id="formVerifyCode">
           <div class="form-group">
             <label for="verifyCodeInput">Código de 5 dígitos</label>
-            <input type="text" id="verifyCodeInput" placeholder="12345" maxlength="5" inputmode="numeric" style="text-align:center; font-size:1.5rem; letter-spacing:8px; font-weight:900;" required />
+            <input
+              type="text"
+              id="verifyCodeInput"
+              maxlength="5"
+              inputmode="numeric"
+              pattern="[0-9]{5}"
+              placeholder="Ej. 48291"
+              style="text-align:center; font-size:1.5rem; letter-spacing:8px; font-weight:900;"
+              required
+            />
           </div>
-          <button type="submit" id="btnVerifySubmit" class="btn btn-primary" style="width:100%;">
+          <button type="submit" id="btnVerifySubmit" class="btn btn-cyan" style="width:100%;">
             ✅ Verificar y Vincular Navegador
           </button>
         </form>
 
-        <div id="verifyFeedbackBox" class="feedback-banner hidden"></div>
-
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
-          <a href="https://mail.google.com/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">📧 Abrir Gmail</a>
-          <button type="button" id="btnUserResendCode" class="btn btn-cyan btn-sm">🔄 Reenviar código</button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+          <button type="button" id="btnUserResendCode" class="btn btn-secondary btn-sm">📩 Reenviar código</button>
+          <button type="button" id="btnCancelVerify" class="btn btn-secondary btn-sm">← Volver</button>
         </div>
 
-        <button type="button" id="btnCancelVerify" class="btn btn-secondary btn-sm" style="width:100%; margin-top:10px;">
-          ← Volver al inicio de sesión
-        </button>
+        <div id="verifyFeedbackBox" class="feedback-banner hidden"></div>
       </div>
     </section>
 
     <!-- =======================================================================
-         VISTA 2: PANEL DE SUPERUSUARIO (VISION-CORP / LAFABA)
+         VISTA 2: PANEL DE SUPERUSUARIO (VISION-CORP)
          ======================================================================= -->
     <section id="viewAdmin" class="view">
-      <!-- BLOQUE A: CONEXIÓN GMAIL EMISOR & WHATSAPP DE VENTAS -->
       <div class="panel">
         <div class="panel-title">
-          <span>⚙️ Conexión Gmail Emisor & WhatsApp</span>
+          <span>⚙️ Conexión Backend & WhatsApp de Ventas</span>
           <span id="connStatusPill" class="status-pill status-warn">Verificando...</span>
         </div>
-        <p class="panel-sub">Pega la URL publicada de tu Google Apps Script (<code>/exec</code>) y tu WhatsApp de ventas.</p>
+        <p class="panel-sub">
+          Los correos salen con remitente <strong>BORAXO-CLUB</strong>. Los cambios en juegos se sincronizan al instante.
+        </p>
 
-        <div class="form-group">
-          <label for="adminScriptUrl">URL Web App de Google Apps Script (/exec)</label>
-          <input type="url" id="adminScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="adminScriptUrl">URL de Google Apps Script (/exec)</label>
+            <input type="url" id="adminScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div class="form-group">
+            <label for="adminWhatsappInput">WhatsApp de Ventas (con código de país)</label>
+            <input type="tel" id="adminWhatsappInput" placeholder="Ej. 51942858768" />
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="adminWhatsappInput">WhatsApp de Ventas (código país + número, ej. 51987654321)</label>
-          <input type="tel" id="adminWhatsappInput" placeholder="51987654321" />
-        </div>
-
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:8px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button type="button" id="btnSaveConfig" class="btn btn-primary btn-sm">💾 Guardar Config</button>
           <button type="button" id="btnTestConn" class="btn btn-cyan btn-sm">🔌 Probar Conexión</button>
           <button type="button" id="btnTestEmail" class="btn btn-secondary btn-sm">📧 Correo Prueba</button>
@@ -1074,9 +1265,7 @@
         </div>
       </div>
 
-      <!-- LISTA COMPACTA DE USUARIOS REGISTRADOS -->
       <div id="adminListContainer">
-        <!-- BLOQUE B: CREAR NUEVA CUENTA DE USUARIO -->
         <div class="panel" style="margin-bottom:14px;">
           <h3 class="panel-title">➕ Crear Nueva Cuenta de Usuario</h3>
           <p class="panel-sub">Los 7 juegos inician <strong>desactivados</strong>. Marca solo los iniciales (o ninguno) y ajusta 1 a 1 dentro del usuario.</p>
@@ -1117,33 +1306,29 @@
           <div id="createUserFeedback" class="feedback-banner hidden"></div>
         </div>
 
-        <!-- BLOQUE C: LISTA COMPACTA DE USUARIOS -->
         <div class="panel">
           <div class="panel-title">
             <span>👥 Usuarios Registrados (<span id="totalUsersCount">0</span>)</span>
             <button type="button" id="btnRefreshUsers" class="btn btn-secondary btn-sm">🔄 Actualizar</button>
           </div>
-          <p class="panel-sub">Toca cualquier usuario para gestionar sus juegos al instante (0 ms), desvincular dispositivo o cambiar su estado.</p>
+          <p class="panel-sub">Toca cualquier usuario para gestionar sus juegos al instante, desvincular dispositivo o cambiar su estado.</p>
           <div id="adminUsersList"></div>
         </div>
       </div>
 
-      <!-- VISTA DEDICADA DE DETALLE / EDICIÓN DE UN USUARIO -->
       <div id="adminUserDetailPanel" class="panel hidden">
         <div class="detail-header-bar">
           <button type="button" id="btnBackToUsersList" class="btn btn-secondary btn-sm">← Volver a usuarios</button>
           <span id="detailSyncBadge" class="sync-badge">Guardado ✓</span>
         </div>
-
         <div id="adminUserDetailBody"></div>
       </div>
     </section>
 
     <!-- =======================================================================
-         VISTA 3: LOBBY DE USUARIO (JUGADORES + CATÁLOGO ORDENADO + WHATSAPP)
+         VISTA 3: LOBBY DE USUARIO (JUGADORES + CATÁLOGO DE JUEGOS)
          ======================================================================= -->
     <section id="viewLobby" class="view">
-      <!-- PANEL JUGADORES -->
       <div class="panel">
         <h3 class="panel-title">👥 Jugadores en la mesa</h3>
         <p class="panel-sub">Agrega a todos los que están jugando (mínimo 2 personas).</p>
@@ -1154,17 +1339,15 @@
         <div id="playersList" class="players-chips"></div>
       </div>
 
-      <!-- SECCIÓN 1: JUEGOS QUE TIENE EL USUARIO (ACTIVOS PRIMERO) -->
       <div class="panel">
         <div class="catalog-section-header">
           <h3 class="catalog-section-title">🔥 Tus Juegos Activos (<span id="ownedGamesCount">0</span>)</h3>
           <span class="status-pill status-ok">Listos para jugar</span>
         </div>
-        <p class="panel-sub">Elige uno de tus juegos habilitados. Dentro podrás elegir entre <strong>Previas</strong>, <strong>Picante</strong>, <strong>Vamo' con todo</strong> o <strong>Todos los modos</strong>.</p>
+        <p class="panel-sub">Elige un juego para configurar su intensidad y reglas antes de empezar.</p>
         <div id="ownedGamesGrid" class="games-grid"></div>
       </div>
 
-      <!-- SECCIÓN 2: JUEGOS BLOQUEADOS / POR ADQUIRIR AL FINAL -->
       <div id="lockedGamesSection" class="panel">
         <div class="catalog-section-header">
           <h3 class="catalog-section-title">🔒 Juegos Disponibles / Por Adquirir (<span id="lockedGamesCount">0</span>)</h3>
@@ -1186,32 +1369,120 @@
     </section>
 
     <!-- =======================================================================
-         VISTA 4: ARENA DE JUEGO ACTIVO (CON SELECTOR DE INTENSIDAD INTRA-JUEGO)
+         VISTA 4: SUBMENÚ PREVIO DEL JUEGO (INTENSIDAD + VIDAS VERDAD O RETO)
+         ======================================================================= -->
+    <section id="viewGameSetup" class="view">
+      <div class="arena-header">
+        <button type="button" id="btnBackFromSetup" class="btn btn-secondary btn-sm">← Volver al catálogo</button>
+        <span class="turn-pill" id="setupPlayersCountPill">👥 2 jugadores</span>
+      </div>
+
+      <div class="submenu-hero">
+        <div class="submenu-hero-icon" id="setupGameIcon">🙈</div>
+        <h2 class="submenu-hero-title" id="setupGameTitle">Nombre del Juego</h2>
+        <p class="submenu-hero-desc" id="setupGameDesc">Descripción del juego.</p>
+      </div>
+
+      <!-- CONFIGURACIÓN DE INTENSIDAD ANTES DE INICIAR -->
+      <div class="panel">
+        <h3 class="panel-title">🌡️ Paso 1: Elige la Intensidad de la Partida</h3>
+        <p class="panel-sub">Este nivel definirá las cartas que aparecerán durante todo el juego.</p>
+
+        <div id="setupIntensityGrid" class="intensity-cards-grid">
+          <button type="button" class="intensity-choice-card active" data-level="previas">
+            <div class="intensity-choice-top">
+              <span>🍻 Previas</span>
+              <span style="font-size:0.75rem; color:var(--accent-cyan);">Suave</span>
+            </div>
+            <div class="intensity-choice-sub">Para calentar motores, romper el hielo y reírse en grupo.</div>
+          </button>
+
+          <button type="button" class="intensity-choice-card" data-level="picante">
+            <div class="intensity-choice-top">
+              <span>🌶️ Picante</span>
+              <span style="font-size:0.75rem; color:var(--accent-gold);">Atrevido</span>
+            </div>
+            <div class="intensity-choice-sub">Confesiones, tensión en la mesa, ex parejas y salseo directo.</div>
+          </button>
+
+          <button type="button" class="intensity-choice-card" data-level="vamo">
+            <div class="intensity-choice-top">
+              <span>🔥 Vamo' con todo</span>
+              <span style="font-size:0.75rem; color:var(--accent-pink);">Extremo</span>
+            </div>
+            <div class="intensity-choice-sub">Sin censura, shots puros, fondos blancos y retos límite.</div>
+          </button>
+
+          <button type="button" class="intensity-choice-card" data-level="todos">
+            <div class="intensity-choice-top">
+              <span>🎲 Todos los modos</span>
+              <span style="font-size:0.75rem; color:#6ee7b7;">Aleatorio</span>
+            </div>
+            <div class="intensity-choice-sub">Mezcla sorpresa de cartas Previas, Picante y Vamo' con todo.</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- PASO 2 EXCLUSIVO PARA VERDAD O RETO: VIDAS / SALVAVIDAS DE VERDAD -->
+      <div id="truthLivesSetupPanel" class="panel hidden">
+        <h3 class="panel-title">❤️ Paso 2: Vidas (Salvavidas de Verdad por Jugador)</h3>
+        <p class="panel-sub">
+          Cada vida permite elegir <strong>Verdad</strong> en lugar de Reto. Cuando un jugador gasta todas sus vidas en la partida, <strong>solo podrá hacer Retos</strong>.
+        </p>
+
+        <div id="livesPresetsGrid" class="lives-presets-grid">
+          <button type="button" class="life-preset-btn" data-lives="1">
+            <span>❤️ 1</span>
+            <span style="font-size:0.72rem; color:var(--text-muted);">1 Verdad</span>
+          </button>
+          <button type="button" class="life-preset-btn" data-lives="2">
+            <span>❤️❤️ 2</span>
+            <span style="font-size:0.72rem; color:var(--text-muted);">2 Verdades</span>
+          </button>
+          <button type="button" class="life-preset-btn active" data-lives="3">
+            <span>❤️❤️❤️ 3</span>
+            <span style="font-size:0.72rem; color:var(--text-muted);">Clásico</span>
+          </button>
+          <button type="button" class="life-preset-btn" data-lives="5">
+            <span>🔥 5</span>
+            <span style="font-size:0.72rem; color:var(--text-muted);">5 Verdades</span>
+          </button>
+          <button type="button" class="life-preset-btn" data-lives="custom">
+            <span>✏️ Otro</span>
+            <span style="font-size:0.72rem; color:var(--text-muted);">Elegir</span>
+          </button>
+        </div>
+
+        <div id="customLivesWrap" class="hidden" style="margin-top:12px;">
+          <label for="customLivesInput" style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px; font-weight:700;">
+            Cantidad personalizada de vidas (1 a 20):
+          </label>
+          <input type="number" id="customLivesInput" min="1" max="20" value="4" />
+        </div>
+      </div>
+
+      <button type="button" id="btnLaunchConfiguredGame" class="btn btn-primary" style="width:100%; padding:15px; font-size:1.05rem;">
+        🚀 ¡Comenzar Partida!
+      </button>
+    </section>
+
+    <!-- =======================================================================
+         VISTA 5: ARENA DE JUEGO ACTIVO
          ======================================================================= -->
     <section id="viewArena" class="view">
       <div class="arena-header">
         <button type="button" id="btnBackLobby" class="btn btn-secondary btn-sm">← Juegos</button>
         <span id="activeTurnBadge" class="turn-pill">Turno: Todos</span>
+        <span id="activeModeBadge" class="mode-pill-readonly">🍻 Previas</span>
         <span id="activeCounterBadge" class="turn-pill" style="border-color: var(--accent-gold); color: var(--accent-gold);">1 / 15</span>
       </div>
 
-      <!-- BARRA DE MODO DE INTENSIDAD DENTRO DEL JUEGO -->
-      <div class="intra-intensity-bar">
-        <div class="intra-intensity-label">
-          <span>🌡️ Modo de Intensidad del Juego</span>
-          <span id="activeModeHint" style="color:var(--accent-gold);">Filtrando cartas</span>
-        </div>
-        <div id="intensityGroup" class="intensity-grid">
-          <button type="button" class="level-btn active" data-level="previas">🍻 Previas</button>
-          <button type="button" class="level-btn" data-level="picante">🌶️ Picante</button>
-          <button type="button" class="level-btn" data-level="vamo">🔥 Vamo' con todo</button>
-          <button type="button" class="level-btn" data-level="todos">🎲 Todos los modos</button>
-        </div>
-      </div>
+      <!-- MARCADOR DE VIDAS (SOLO EN VERDAD O RETO) -->
+      <div id="vrLivesScoreboard" class="lives-scoreboard hidden"></div>
 
       <div class="play-card" id="playCardContainer">
         <div class="card-category" id="cardCategoryLabel">CATEGORÍA</div>
-        <div id="cardDynamicBody">
+        <div id="cardDynamicBody" style="width:100%;">
           <div class="card-prompt" id="cardPromptText">Pulsa "Siguiente" para comenzar</div>
         </div>
         <div class="card-subnote" id="cardSubnoteText">Nivel activo aplicado</div>
@@ -1229,22 +1500,25 @@
     💬 Pedir más juegos
   </a>
 
-  <!-- MODAL: RULETA DE CASTIGO EXPRESS -->
+  <!-- MODAL: RULETA DE CASTIGO EXPRESS (SVG MULTICOLOR MEJORADA) -->
   <div id="rouletteModal" class="modal-backdrop">
     <div class="modal-card">
-      <h3 class="panel-title" style="justify-content:center;">🎡 Ruleta de Castigo Express</h3>
-      <p class="panel-sub" id="rouletteTargetText" style="margin-bottom:8px;">¿Quién no cumplió o perdió?</p>
+      <h3 class="panel-title" style="justify-content:center; font-size:1.2rem;">🎡 Ruleta de Castigo Express</h3>
+      <p class="panel-sub" id="rouletteTargetText" style="margin-bottom:6px;">¿Quién no cumplió o perdió?</p>
 
-      <div class="roulette-wheel-wrap">
-        <div class="roulette-pointer"></div>
-        <div id="rouletteWheel" class="roulette-wheel"></div>
+      <div class="roulette-stage">
+        <div class="roulette-pointer-top"></div>
+        <div class="roulette-outer-rim">
+          <div id="rouletteSpinner" class="roulette-svg-spinner"></div>
+        </div>
+        <div class="roulette-hub">🔥</div>
       </div>
 
       <div id="rouletteResultBox" class="roulette-result">Toca "Girar Ruleta" para dictar sentencia</div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:10px;">
         <button type="button" id="btnCloseRoulette" class="btn btn-secondary">Cerrar</button>
-        <button type="button" id="btnSpinRoulette" class="btn btn-primary">Girar Ruleta</button>
+        <button type="button" id="btnSpinRoulette" class="btn btn-primary">🎡 Girar Ruleta</button>
       </div>
     </div>
   </div>
@@ -1344,8 +1618,8 @@
       },
 
       rouletteSpin() {
-        for (let i = 0; i < 14; i++) {
-          this.playTone(320 + i * 35, "triangle", 0.07, 0.13, i * 0.18);
+        for (let i = 0; i < 16; i++) {
+          this.playTone(300 + i * 32, "triangle", 0.07, 0.13, i * 0.17);
         }
       },
 
@@ -1361,7 +1635,7 @@
     const GAMES_DB = [
       {
         id: "yo_nunca",
-        name: "1. Yo Nunca Nunca",
+        name: "Yo nunca nunca",
         icon: "🙈",
         desc: "Confesiones sin filtro. Si lo hiciste alguna vez, tomas sin excusas.",
         type: "cards",
@@ -1406,46 +1680,46 @@
       },
       {
         id: "verdad_reto",
-        name: "2. Verdad o Reto Extremo",
+        name: "Verdad o reto",
         icon: "🎭",
-        desc: "Responde con total honestidad o cumple el desafío frente a todos.",
-        type: "cards",
+        desc: "Usa tus vidas (salvavidas) para elegir Verdad. Cuando te quedes sin vidas, solo te quedan Retos.",
+        type: "truth_dare",
         cards: {
           previas: [
-            "VERDAD para {P}: ¿Cuál fue tu peor borrachera histórica? | RETO: Haz 10 sentadillas con tu vaso en la mano.",
-            "VERDAD para {P}: ¿Quién te caía mal al principio y ahora es tu amigo? | RETO: Imita a {P2} por 15 segundos.",
-            "VERDAD para {P}: ¿Cuál es tu gusto culposo musical? | RETO: Canta el coro a todo pulmón.",
-            "VERDAD para {P}: ¿Qué es lo más tonto por lo que has llorado? | RETO: Toma 2 sorbos sin usar las manos.",
-            "VERDAD para {P}: ¿Quién de la mesa tarda más en alistarse para salir? | RETO: Deja que {P2} te peine como quiera.",
-            "VERDAD para {P}: ¿Cuál es tu peor hábito cuando estás solo en casa? | RETO: Baila como robot 15 segundos.",
-            "VERDAD para {P}: ¿Quién es el más tacaño del grupo? | RETO: Haz un brindis elogioso para {P2}.",
-            "VERDAD para {P}: ¿Alguna vez fingiste saber de un tema para quedar bien? | RETO: Toma 3 sorbos sin respirar."
+            { truth: "{P}, ¿cuál fue tu peor borrachera histórica?", dare: "{P}, haz 10 sentadillas con tu vaso en la mano sin derramar una gota." },
+            { truth: "{P}, ¿quién de esta mesa te caía mal al principio y ahora es tu amigo?", dare: "{P}, imita la forma de hablar y caminar de {P2} durante 15 segundos." },
+            { truth: "{P}, ¿cuál es tu mayor gusto culposo musical?", dare: "{P}, canta el coro de una canción romántica a todo pulmón." },
+            { truth: "{P}, ¿qué es lo más tonto por lo que has llorado?", dare: "{P}, toma 2 sorbos de tu vaso sin usar las manos." },
+            { truth: "{P}, ¿quién de la mesa tarda más en alistarse para salir?", dare: "{P}, deja que {P2} te peine como quiera durante 2 rondas." },
+            { truth: "{P}, ¿cuál es tu peor hábito cuando estás solo en casa?", dare: "{P}, baila como robot durante 15 segundos sin música." },
+            { truth: "{P}, ¿quién es el más tacaño de todo el grupo?", dare: "{P}, haz un brindis súper dramático elogiando a {P2}." },
+            { truth: "{P}, ¿alguna vez fingiste saber de un tema para quedar bien?", dare: "{P}, toma 3 sorbos seguidos sin respirar." }
           ],
           picante: [
-            "VERDAD para {P}: ¿Quién de la mesa te parece más atractivo/a? | RETO: Dale un abrazo de 10 segundos a {P2}.",
-            "VERDAD para {P}: ¿Cuál fue tu cita más desastrosa? | RETO: Lee en voz alta el último DM que recibiste.",
-            "VERDAD para {P}: ¿Alguna vez fuiste infiel o fuiste el/la 'otra'? | RETO: Toma 1 shot del vaso de {P2}.",
-            "VERDAD para {P}: ¿Cuál fue el lugar más arriesgado donde te besaste con alguien? | RETO: Susurra algo atrevido a {P2}.",
-            "VERDAD para {P}: ¿Qué parte física te atrae primero de una persona? | RETO: Haz contacto visual intenso con {P2} por 15s.",
-            "VERDAD para {P}: ¿Has tenido algún sueño subido de tono con alguien cercano? | RETO: Toma 1 shot sin hacer gestos.",
-            "VERDAD para {P}: ¿Quién de esta mesa tiene más pinta de romper corazones? | RETO: Brinda con esa persona.",
-            "VERDAD para {P}: ¿Has stalkeado a la pareja actual de tu ex? | RETO: Muestra tus últimas 3 búsquedas de Instagram."
+            { truth: "{P}, ¿quién de esta mesa te parece más atractivo/a?", dare: "{P}, dale un abrazo intenso de 10 segundos a {P2}." },
+            { truth: "{P}, ¿cuál fue tu cita más desastrosa?", dare: "{P}, lee en voz alta el último DM que recibiste en Instagram." },
+            { truth: "{P}, ¿alguna vez fuiste infiel o fuiste el/la 'otra'?", dare: "{P}, toma 1 shot directo del vaso de {P2}." },
+            { truth: "{P}, ¿cuál fue el lugar más arriesgado donde te besaste con alguien?", dare: "{P}, susúrrale al oído algo atrevido a {P2}." },
+            { truth: "{P}, ¿qué parte física te atrae primero de una persona?", dare: "{P}, mantén contacto visual fijo con {P2} durante 15 segundos sin reír." },
+            { truth: "{P}, ¿has tenido algún sueño subido de tono con alguien cercano?", dare: "{P}, toma 1 shot puro sin hacer gestos." },
+            { truth: "{P}, ¿quién de esta mesa tiene más pinta de romper corazones?", dare: "{P}, brinda mirando a los ojos a esa persona." },
+            { truth: "{P}, ¿has stalkeado a la pareja actual de tu ex?", dare: "{P}, muestra tus últimas 3 búsquedas recientes de Instagram." }
           ],
           vamo: [
-            "VERDAD para {P}: Di el nombre de la persona con la que te arrepientes de haber estado. | RETO: Fondo blanco.",
-            "VERDAD para {P}: ¿Qué es lo más ilegal o loco que hiciste de noche? | RETO: Llama a un contacto al azar y dile 'Te extraño'.",
-            "VERDAD para {P}: Puntúa del 1 al 10 cómo besa {P2} (o cómo crees que besa). | RETO: Toma 2 shots.",
-            "VERDAD para {P}: Muestra tu historial reciente del navegador. | RETO: Gira la Ruleta de Castigo Express.",
-            "VERDAD para {P}: ¿Cuál fue tu encuentro íntimo más rápido o arriesgado? | RETO: Báilale sensual a {P2} por 15s.",
-            "VERDAD para {P}: ¿Con cuántas personas has estado en total? Di el número exacto. | RETO: Toma 2 shots.",
-            "VERDAD para {P}: ¿Qué fetiche te da vergüenza admitir? | RETO: Quítate dos prendas o accesorios.",
-            "VERDAD para {P}: ¿A quién de tu lista de contactos le dirías 'ven ahora'? | RETO: Toma 2 shots puros."
+            { truth: "{P}, di el nombre exacto de la persona con la que te arrepientes de haber estado.", dare: "{P}, haz fondo blanco de tu vaso ahora mismo." },
+            { truth: "{P}, ¿qué es lo más ilegal o loco que hiciste de noche?", dare: "{P}, llama a un contacto al azar y dile 'Te extraño mucho'." },
+            { truth: "{P}, puntúa del 1 al 10 cómo besa {P2} (o cómo crees que besa).", dare: "{P}, toma 2 shots seguidos." },
+            { truth: "{P}, ¿cuál fue tu encuentro íntimo más rápido o arriesgado?", dare: "{P}, báilale sensual a {P2} durante 15 segundos." },
+            { truth: "{P}, ¿con cuántas personas has estado en total? Di el número exacto.", dare: "{P}, gira la Ruleta de Castigo Express." },
+            { truth: "{P}, ¿qué fetiche te da vergüenza admitir?", dare: "{P}, quítate dos prendas o accesorios hasta el final del juego." },
+            { truth: "{P}, ¿a quién de tu lista de contactos le dirías 'ven ahora'?", dare: "{P}, toma 2 shots puros sin bajarlos." },
+            { truth: "{P}, confiesa un secreto que nadie en esta mesa sepa.", dare: "{P}, deja que {P2} envíe un emoji desde tu WhatsApp a quien elija." }
           ]
         }
       },
       {
         id: "quien_probable",
-        name: "3. ¿Quién es más probable?",
+        name: "¿Quién es más probable?",
         icon: "👉",
         desc: "A la cuenta de 3 todos señalan. El más votado de la mesa toma.",
         type: "cards",
@@ -1464,7 +1738,7 @@
             "¿Quién es más probable en escribirle a su ex hoy mismo después de 3 vasos? El elegido toma 1 shot.",
             "¿Quién es más probable en besar a alguien que acaba de conocer esta noche? Toma 3 sorbos.",
             "¿Quién es más probable en tener dos 'casi algo' al mismo tiempo sin que se enteren? Toma 1 shot.",
-            "¿Quién es más probable en revisar el celular de su pareja mientras duerme? Toma 2 sorbos.",
+            "¿Quién es más probable en revisar el celular de su pareja mientras dume? Toma 2 sorbos.",
             "¿Quién es más probable en llorar por una canción de despecho en medio de la fiesta? Toma 2 sorbos.",
             "¿Quién es más probable en fingir que no conoce a alguien cuando se lo cruza en la calle? Toma 2 sorbos.",
             "¿Quién es más probable en enamorarse a primera vista en la barra? Toma 3 sorbos.",
@@ -1484,7 +1758,7 @@
       },
       {
         id: "cultura_bombazo",
-        name: "4. Cultura Chupística / El Bombazo",
+        name: "La bomba",
         icon: "💣",
         desc: "Di una palabra del tema y pasa el celular rápido antes de que explote la bomba.",
         type: "bomb",
@@ -1523,9 +1797,9 @@
       },
       {
         id: "tomanji_caos",
-        name: "5. Tomanji / Cartas del Caos",
+        name: "Juego del rey",
         icon: "👑",
-        desc: "Mazo del caos con reglas globales, cascadas, duelos y castigos inmediatos.",
+        desc: "Mazo real con reglas globales, cascadas, duelos y castigos inmediatos.",
         type: "king",
         cards: {
           previas: [
@@ -1536,7 +1810,7 @@
             { rank: "7", suit: "♠️", color: "black", text: "☝️ CIELO: El último en levantar ambas manos al cielo toma 2 sorbos." },
             { rank: "8", suit: "♥️", color: "red", text: "🤝 SOCIO: {P} elige a {P2} como socio. Cada vez que uno tome, el otro también." },
             { rank: "9", suit: "♦️", color: "red", text: "🎤 RIMA: {P} dice una palabra y van rimando en ronda. El que falla toma 2 sorbos." },
-            { rank: "J", suit: "♣️", color: "black", text: "📜 REGLA DEL CAOS: {P} inventa una regla (ej. prohibido decir 'sí' o 'no'). Quien falle toma." }
+            { rank: "J", suit: "♣️", color: "black", text: "📜 REGLA DEL REY: {P} inventa una regla (ej. prohibido decir 'sí' o 'no'). Quien falle toma." }
           ],
           picante: [
             { rank: "2", suit: "♥️", color: "red", text: "💋 TÚ DECIDES: {P} elige a {P2} para darle un beso en la mejilla o que tome 1 shot." },
@@ -1557,8 +1831,41 @@
         }
       },
       {
+        id: "que_prefieres",
+        name: "¿Qué prefieres?",
+        icon: "⚖️",
+        desc: "Dilemas imposibles con votación simultánea a la cuenta de 3. La minoría toma.",
+        type: "dilemma",
+        cards: {
+          previas: [
+            { a: "Que todos tus mensajes de WhatsApp se proyecten en la TV", b: "Que tu historial de búsqueda de Google se lea en voz alta" },
+            { a: "Ir a una fiesta sin música pero con barra libre", b: "Ir a una fiesta con el mejor DJ pero solo agua" },
+            { a: "Tener resaca mortal cada domingo por un año", b: "No poder probar una gota de alcohol durante 2 años" },
+            { a: "Quedarte atrapado en un ascensor con tu ex", b: "Quedarte atrapado en un ascensor con el profesor o jefe más estricto" },
+            { a: "Perder tu celular con todas tus fotos", b: "Perder tu billetera con todo tu efectivo del mes" },
+            { a: "Llegar siempre 1 hora tarde a todo", b: "Llegar siempre 2 horas temprano a todo" }
+          ],
+          picante: [
+            { a: "Besar ahora mismo a la persona de tu izquierda", b: "Dejar que la persona de tu derecha mande un audio desde tu celular" },
+            { a: "Volver con tu peor ex por 3 meses", b: "Estar soltero/a y sin ningún contacto físico por 2 años" },
+            { a: "Que tus papás vean tu galería oculta", b: "Que tu grupo de amigos lea tus chats archivados" },
+            { a: "Tener una noche increíble con alguien que odias", b: "Tener una cita aburridísima con tu crush" },
+            { a: "Descubrir que te fueron infiel", b: "Que descubran que tú fuiste infiel" },
+            { a: "Dar un beso en la mejilla a {P2}", b: "Tomar 2 shots seguidos sin hacer gestos" }
+          ],
+          vamo: [
+            { a: "Hacer fondo blanco de tu vaso ahora mismo", b: "Confesar en voz alta con quién de esta mesa te acostarías" },
+            { a: "Publicar en tus historias 'Te extraño' etiquetando a tu ex", b: "Tomarte 2 shots seguidos sin respirar" },
+            { a: "Que todos en la mesa te hagan 1 pregunta sin derecho a mentir", b: "Girar la Ruleta de Castigo Express dos veces seguidas" },
+            { a: "Intercambiar tu celular desbloqueado 5 minutos con {P2}", b: "Tomar 1 shot directo del vaso de cada jugador presente" },
+            { a: "Probar un trío con dos desconocidos", b: "Probar un trío con tu pareja y alguien conocido" },
+            { a: "Quedarte sin ropa interior toda la noche en la fiesta", b: "Hacer fondo blanco cada 3 rondas" }
+          ]
+        }
+      },
+      {
         id: "parame_mano",
-        name: "6. Párame la Mano / Categorías Express",
+        name: "Ritmo express",
         icon: "⚡",
         desc: "Contrarreloj de 10 segundos. Nombra los elementos antes de que suene la alarma.",
         type: "speed",
@@ -1593,39 +1900,6 @@
             "{P}, di 5 palabras sin usar la letra 'A' mientras todos te miran.",
             "{P}, menciona 4 secretos tuyos en 10 segundos o fondo blanco.",
             "{P}, nombra 5 razones para hacer fondo blanco ahora mismo."
-          ]
-        }
-      },
-      {
-        id: "que_prefieres",
-        name: "7. Dime Qué Prefieres",
-        icon: "⚖️",
-        desc: "Dilemas imposibles con votación simultánea a la cuenta de 3. La minoría toma.",
-        type: "dilemma",
-        cards: {
-          previas: [
-            { a: "Que todos tus mensajes de WhatsApp se proyecten en la TV", b: "Que tu historial de búsqueda de Google se lea en voz alta" },
-            { a: "Ir a una fiesta sin música pero con barra libre", b: "Ir a una fiesta con el mejor DJ pero solo agua" },
-            { a: "Tener resaca mortal cada domingo por un año", b: "No poder probar una gota de alcohol durante 2 años" },
-            { a: "Quedarte atrapado en un ascensor con tu ex", b: "Quedarte atrapado en un ascensor con el profesor/jefe más estricto" },
-            { a: "Perder tu celular con todas tus fotos", b: "Perder tu billetera con todo tu efectivo del mes" },
-            { a: "Llegar siempre 1 hora tarde a todo", b: "Llegar siempre 2 horas temprano a todo" }
-          ],
-          picante: [
-            { a: "Besar ahora mismo a la persona de tu izquierda", b: "Dejar que la persona de tu derecha mande un audio desde tu celular" },
-            { a: "Volver con tu peor ex por 3 meses", b: "Estar soltero/a y sin ningún contacto físico por 2 años" },
-            { a: "Que tus papás vean tu galería oculta", b: "Que tu grupo de amigos lea tus chats archivados" },
-            { a: "Tener una noche increíble con alguien que odias", b: "Tener una cita aburridísima con tu crush" },
-            { a: "Descubrir que te fueron infiel", b: "Que descubran que tú fuiste infiel" },
-            { a: "Dar un pico en la mejilla a {P2}", b: "Tomar 2 shots seguidos sin hacer gestos" }
-          ],
-          vamo: [
-            { a: "Hacer fondo blanco de tu vaso ahora mismo", b: "Confesar en voz alta con quién de esta mesa te acostarías" },
-            { a: "Publicar en tus historias 'Te extraño' etiquetando a tu ex", b: "Tomarte 2 shots seguidos sin respirar" },
-            { a: "Que todos en la mesa te hagan 1 pregunta sin derecho a mentir", b: "Girar la Ruleta de Castigo Express dos veces seguidas" },
-            { a: "Intercambiar tu celular desbloqueado 5 minutos con {P2}", b: "Tomar 1 shot directo del vaso de cada jugador presente" },
-            { a: "Probar un trío con dos desconocidos", b: "Probar un trío con tu pareja y alguien conocido" },
-            { a: "Quedarte sin ropa interior toda la noche en la fiesta", b: "Hacer fondo blanco cada 3 rondas" }
           ]
         }
       }
@@ -1715,6 +1989,9 @@
       players: [],
       turnIndex: 0,
       intensity: "previas", // previas | picante | vamo | todos
+      pendingSetupGameId: null,
+      truthLivesPerPlayer: 3,
+      playerLivesMap: {}, // { playerIndex: remainingLives }
       activeGameId: null,
       usedIndices: {},
       bombTimerId: null,
@@ -1963,7 +2240,7 @@ function doPost(e) {
       const target = document.getElementById(viewId);
       if (target) target.classList.add("active");
 
-      const isUserView = (viewId === "viewLobby" || viewId === "viewArena");
+      const isUserView = (viewId === "viewLobby" || viewId === "viewGameSetup" || viewId === "viewArena");
       document.getElementById("waFloatingBtn").classList.toggle("hidden", !isUserView);
     }
 
@@ -2713,7 +2990,7 @@ function doPost(e) {
     });
 
     // =========================================================================
-    // 9. LOBBY DE USUARIO (SINCRONIZACIÓN AL ENTRAR Y CATÁLOGO ORDENADO)
+    // 9. LOBBY DE USUARIO (SINCRONIZACIÓN Y CATÁLOGO DE JUEGOS)
     // =========================================================================
     async function syncCurrentUserProfile() {
       if (!state.session || state.session.role !== "user") return;
@@ -2745,9 +3022,7 @@ function doPost(e) {
           switchView("viewAuth");
           setBanner("loginFeedbackBox", "err", "⛔ " + res.message);
         }
-      } catch (err) {
-        // Silencioso si no hay red temporal
-      }
+      } catch (err) {}
     }
 
     document.addEventListener("visibilitychange", () => {
@@ -2861,10 +3136,10 @@ function doPost(e) {
               <div class="game-desc" style="margin-top:4px;">${escapeHtml(game.desc)}</div>
             </div>
             <div style="margin-top:8px;">
-              <button type="button" class="btn btn-primary btn-sm" style="width:100%;">▶ Jugar Ahora</button>
+              <button type="button" class="btn btn-primary btn-sm" style="width:100%;">⚙️ Configurar y Jugar</button>
             </div>
           `;
-          card.addEventListener("click", () => startGame(game.id));
+          card.addEventListener("click", () => openGameSetupSubmenu(game.id));
           ownedGrid.appendChild(card);
         });
       }
@@ -2908,7 +3183,91 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // 10. ARENA DE JUEGO + FILTRADO INTRA-JUEGO ("TODOS LOS MODOS")
+    // 10. SUBMENÚ PREVIO DEL JUEGO (INTENSIDAD + VIDAS VERDAD O RETO)
+    // =========================================================================
+    function openGameSetupSubmenu(gameId) {
+      if (state.players.length < 2) {
+        showToast("Agrega al menos 2 jugadores en la mesa antes de entrar.");
+        return;
+      }
+
+      const game = GAMES_DB.find(g => g.id === gameId);
+      if (!game) return;
+
+      SoundFX.cardFlip();
+      state.pendingSetupGameId = gameId;
+
+      document.getElementById("setupPlayersCountPill").textContent = `👥 ${state.players.length} jugadores en mesa`;
+      document.getElementById("setupGameIcon").textContent = game.icon;
+      document.getElementById("setupGameTitle").textContent = game.name;
+      document.getElementById("setupGameDesc").textContent = game.desc;
+
+      // Sincronizar tarjeta de intensidad seleccionada
+      document.querySelectorAll("#setupIntensityGrid .intensity-choice-card").forEach(card => {
+        card.classList.toggle("active", card.dataset.level === state.intensity);
+      });
+
+      // Mostrar paso de Vidas (salvavidas de Verdad) solo si es Verdad o reto
+      const livesPanel = document.getElementById("truthLivesSetupPanel");
+      if (game.id === "verdad_reto") {
+        livesPanel.classList.remove("hidden");
+      } else {
+        livesPanel.classList.add("hidden");
+      }
+
+      switchView("viewGameSetup");
+    }
+
+    document.getElementById("setupIntensityGrid").addEventListener("click", (e) => {
+      const card = e.target.closest(".intensity-choice-card");
+      if (!card) return;
+      state.intensity = card.dataset.level;
+      SoundFX.cardFlip();
+      document.querySelectorAll("#setupIntensityGrid .intensity-choice-card").forEach(c => {
+        c.classList.toggle("active", c === card);
+      });
+    });
+
+    document.getElementById("livesPresetsGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".life-preset-btn");
+      if (!btn) return;
+      SoundFX.cardFlip();
+
+      document.querySelectorAll("#livesPresetsGrid .life-preset-btn").forEach(b => {
+        b.classList.toggle("active", b === btn);
+      });
+
+      const val = btn.dataset.lives;
+      const customWrap = document.getElementById("customLivesWrap");
+      if (val === "custom") {
+        customWrap.classList.remove("hidden");
+        const parsed = parseInt(document.getElementById("customLivesInput").value, 10);
+        state.truthLivesPerPlayer = (!isNaN(parsed) && parsed >= 1) ? Math.min(20, parsed) : 3;
+      } else {
+        customWrap.classList.add("hidden");
+        state.truthLivesPerPlayer = parseInt(val, 10) || 3;
+      }
+    });
+
+    document.getElementById("customLivesInput").addEventListener("input", (e) => {
+      const parsed = parseInt(e.target.value, 10);
+      if (!isNaN(parsed) && parsed >= 1) {
+        state.truthLivesPerPlayer = Math.min(20, parsed);
+      }
+    });
+
+    document.getElementById("btnBackFromSetup").addEventListener("click", () => {
+      state.pendingSetupGameId = null;
+      switchView("viewLobby");
+    });
+
+    document.getElementById("btnLaunchConfiguredGame").addEventListener("click", () => {
+      if (!state.pendingSetupGameId) return;
+      startGame(state.pendingSetupGameId);
+    });
+
+    // =========================================================================
+    // 11. ARENA DE JUEGO + VIDAS VERDAD O RETO + DISEÑO VS
     // =========================================================================
     function getLevelLabel(lvl) {
       return {
@@ -2950,14 +3309,15 @@ function doPost(e) {
     }
 
     function getCurrentAndOtherPlayer() {
-      if (state.players.length === 0) return { p1: "Jugador", p2: "otro jugador" };
-      const p1 = state.players[state.turnIndex % state.players.length];
+      if (state.players.length === 0) return { p1: "Jugador", p1Idx: 0, p2: "otro jugador" };
+      const p1Idx = state.turnIndex % state.players.length;
+      const p1 = state.players[p1Idx];
       let p2 = "otro jugador";
       if (state.players.length > 1) {
-        const others = state.players.filter((_, i) => i !== (state.turnIndex % state.players.length));
+        const others = state.players.filter((_, i) => i !== p1Idx);
         p2 = others[Math.floor(Math.random() * others.length)];
       }
-      return { p1, p2 };
+      return { p1, p1Idx, p2 };
     }
 
     function formatPromptText(rawText) {
@@ -2965,28 +3325,27 @@ function doPost(e) {
       return String(rawText || "").replace(/\{P\}/g, p1).replace(/\{P2\}/g, p2);
     }
 
-    function syncIntensityButtonsUI() {
-      document.querySelectorAll("#intensityGroup .level-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.level === state.intensity);
-      });
-      const hintEl = document.getElementById("activeModeHint");
-      if (hintEl) {
-        hintEl.textContent = state.intensity === "todos"
-          ? "Mezclando los 3 modos"
-          : `Solo cartas: ${getLevelLabel(state.intensity)}`;
+    function renderTruthLivesScoreboard() {
+      const board = document.getElementById("vrLivesScoreboard");
+      if (state.activeGameId !== "verdad_reto") {
+        board.classList.add("hidden");
+        return;
       }
-    }
+      board.classList.remove("hidden");
+      const currentIdx = state.turnIndex % state.players.length;
 
-    document.getElementById("intensityGroup").addEventListener("click", (e) => {
-      const btn = e.target.closest(".level-btn");
-      if (!btn) return;
-      state.intensity = btn.dataset.level;
-      syncIntensityButtonsUI();
-      SoundFX.cardFlip();
-      if (state.activeGameId) {
-        nextTurn(false);
-      }
-    });
+      board.innerHTML = state.players.map((name, idx) => {
+        const lives = state.playerLivesMap[idx] ?? 0;
+        const isCurrent = idx === currentIdx;
+        const hearts = lives > 0 ? `❤️ ×${lives}` : "💀 0 vidas (Solo Reto)";
+        return `
+          <span class="player-life-chip ${isCurrent ? "current-turn" : ""} ${lives === 0 ? "zero-lives" : ""}">
+            <span>${escapeHtml(name)}</span>
+            <span>${hearts}</span>
+          </span>
+        `;
+      }).join("");
+    }
 
     function startGame(gameId) {
       if (state.players.length < 2) {
@@ -2997,7 +3356,16 @@ function doPost(e) {
       SoundFX.welcome();
       state.activeGameId = gameId;
       state.turnIndex = 0;
-      syncIntensityButtonsUI();
+
+      // Inicializar vidas por jugador si es Verdad o reto
+      if (gameId === "verdad_reto") {
+        state.playerLivesMap = {};
+        state.players.forEach((_, idx) => {
+          state.playerLivesMap[idx] = state.truthLivesPerPlayer;
+        });
+      }
+
+      document.getElementById("activeModeBadge").textContent = getLevelLabel(state.intensity);
       switchView("viewArena");
       nextTurn(true);
     }
@@ -3005,6 +3373,7 @@ function doPost(e) {
     document.getElementById("btnBackLobby").addEventListener("click", () => {
       stopAllTimers();
       state.activeGameId = null;
+      document.getElementById("vrLivesScoreboard").classList.add("hidden");
       switchView("viewLobby");
     });
 
@@ -3020,7 +3389,7 @@ function doPost(e) {
       const game = GAMES_DB.find(g => g.id === state.activeGameId);
       if (!game) return;
 
-      const { p1 } = getCurrentAndOtherPlayer();
+      const { p1, p1Idx } = getCurrentAndOtherPlayer();
       const wrappedPool = getFilteredDeck(game);
       const poolKey = `${game.id}_${state.intensity}`;
       const { entry, usedCount, totalCount } = pickNonRepeatingFromPool(poolKey, wrappedPool);
@@ -3032,13 +3401,81 @@ function doPost(e) {
         <span class="card-level-tag">${getLevelLabel(entry.sourceLevel)}</span>
       `;
 
+      renderTruthLivesScoreboard();
+
       const body = document.getElementById("cardDynamicBody");
       const subnote = document.getElementById("cardSubnoteText");
 
-      if (game.type === "cards") {
+      // 1. VERDAD O RETO CON VIDAS POR JUGADOR
+      if (game.type === "truth_dare") {
+        const remainingLives = state.playerLivesMap[p1Idx] ?? 0;
+        const truthPrompt = escapeHtml(formatPromptText(entry.item.truth));
+        const darePrompt = escapeHtml(formatPromptText(entry.item.dare));
+
+        body.innerHTML = `
+          <div id="vrStageContainer" style="width:100%;">
+            <div class="card-prompt" style="margin-bottom:8px;">
+              <strong>${escapeHtml(p1)}</strong>, ¿eliges Verdad o Reto?
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">
+              Tienes <strong style="color:${remainingLives > 0 ? "#6ee7b7" : "#fda4af"};">${remainingLives} ${remainingLives === 1 ? "vida" : "vidas"}</strong> restantes para usar Verdad.
+            </p>
+
+            <div class="vr-choice-grid">
+              <button type="button" id="btnChooseTruth" class="vr-choice-card truth" ${remainingLives <= 0 ? "disabled" : ""}>
+                <span style="font-size:2rem;">💬</span>
+                <span style="font-weight:900; font-size:1.08rem;">VERDAD</span>
+                <span style="font-size:0.78rem; color:#a5f3fc;">
+                  ${remainingLives > 0 ? "Gasta 1 vida (❤️ -1)" : "Sin vidas — Solo Reto"}
+                </span>
+              </button>
+
+              <button type="button" id="btnChooseDare" class="vr-choice-card dare">
+                <span style="font-size:2rem;">🔥</span>
+                <span style="font-weight:900; font-size:1.08rem;">RETO</span>
+                <span style="font-size:0.78rem; color:#fbcfe8;">Conserva tus vidas</span>
+              </button>
+            </div>
+          </div>
+        `;
+        subnote.textContent = remainingLives > 0
+          ? "Elegir Verdad consume 1 salvavidas de tu partida."
+          : "¡Te quedaste sin vidas! Solo puedes cumplir Retos.";
+
+        const btnTruth = document.getElementById("btnChooseTruth");
+        if (btnTruth && remainingLives > 0) {
+          btnTruth.addEventListener("click", () => {
+            SoundFX.cardFlip();
+            state.playerLivesMap[p1Idx] = Math.max(0, (state.playerLivesMap[p1Idx] ?? 0) - 1);
+            renderTruthLivesScoreboard();
+            const leftNow = state.playerLivesMap[p1Idx];
+            document.getElementById("vrStageContainer").innerHTML = `
+              <div style="display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(0,240,255,0.16); border:1px solid #00f0ff; color:#a5f3fc; font-size:0.78rem; font-weight:900; margin-bottom:10px;">
+                💬 VERDAD (Te quedan ${leftNow} ${leftNow === 1 ? "vida" : "vidas"})
+              </div>
+              <div class="card-prompt">${truthPrompt}</div>
+            `;
+            subnote.textContent = "Responde con total honestidad o gira la Ruleta de Castigo.";
+          });
+        }
+
+        document.getElementById("btnChooseDare").addEventListener("click", () => {
+          SoundFX.cardFlip();
+          document.getElementById("vrStageContainer").innerHTML = `
+            <div style="display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(255,46,147,0.2); border:1px solid #ff2e93; color:#fbcfe8; font-size:0.78rem; font-weight:900; margin-bottom:10px;">
+              🔥 RETO EXTREMADAMENTE OBLIGATORIO
+            </div>
+            <div class="card-prompt">${darePrompt}</div>
+          `;
+          subnote.textContent = "Si arrugas en el reto, pulsa ¡Castigo Express!";
+        });
+      }
+      // 2. CARTAS NORMALES (YO NUNCA NUNCA / ¿QUIÉN ES MÁS PROBABLE?)
+      else if (game.type === "cards") {
         body.innerHTML = `<div class="card-prompt">${escapeHtml(formatPromptText(entry.item))}</div>`;
         subnote.textContent = "Si no cumples o arrugas, pulsa ¡Castigo Express!";
       }
+      // 3. RITMO EXPRESS
       else if (game.type === "speed") {
         let timeLeft = game.seconds || 10;
         body.innerHTML = `
@@ -3062,29 +3499,69 @@ function doPost(e) {
           }
         }, 1000);
       }
+      // 4. ¿QUÉ PREFIERES? (DISEÑO DUELO VS MEJORADO)
       else if (game.type === "dilemma") {
         const optA = escapeHtml(formatPromptText(entry.item.a));
         const optB = escapeHtml(formatPromptText(entry.item.b));
         body.innerHTML = `
-          <div class="dilemma-grid">
-            <button type="button" class="dilemma-option" data-opt="A"><strong>🅰️ OPCIÓN A:</strong><br>${optA}</button>
-            <button type="button" class="dilemma-option" data-opt="B"><strong>🅱️ OPCIÓN B:</strong><br>${optB}</button>
-          </div>
-          <div id="dilemmaVoteMsg" style="margin-top:12px; font-size:0.86rem; color:var(--accent-cyan); font-weight:700;">
-            A la cuenta de 3 todos señalan A (izquierda) o B (derecha).
+          <div class="dilemma-arena">
+            <div class="dilemma-vs-badge-top">⚖️ ¿Qué prefieres? Voten a la cuenta de 3</div>
+            <div class="dilemma-cards-stage">
+              <button type="button" class="dilemma-card opt-a" data-opt="A">
+                <div>
+                  <div class="dilemma-card-top">
+                    <span class="dilemma-pill">🅰️ Opción A</span>
+                    <span class="dilemma-winner-badge">👑 Mayoría</span>
+                  </div>
+                  <div class="dilemma-card-text" style="margin-top:12px;">${optA}</div>
+                </div>
+                <div class="dilemma-card-footer">
+                  <span>👈 Señalen izquierda</span>
+                  <span>Tocar si ganó A</span>
+                </div>
+              </button>
+
+              <div class="dilemma-vs-orb">VS</div>
+
+              <button type="button" class="dilemma-card opt-b" data-opt="B">
+                <div>
+                  <div class="dilemma-card-top">
+                    <span class="dilemma-pill">🅱️ Opción B</span>
+                    <span class="dilemma-winner-badge">👑 Mayoría</span>
+                  </div>
+                  <div class="dilemma-card-text" style="margin-top:12px;">${optB}</div>
+                </div>
+                <div class="dilemma-card-footer">
+                  <span>👉 Señalen derecha</span>
+                  <span>Tocar si ganó B</span>
+                </div>
+              </button>
+            </div>
+
+            <div id="dilemmaVoteMsg" class="dilemma-result-banner">
+              A la cuenta de 3 todos apuntan a su elección. Toca la tarjeta que tuvo <strong>más votos</strong>.
+            </div>
           </div>
         `;
-        subnote.textContent = "La minoría toma 2 sorbos (o gira la ruleta si hay empate).";
-        body.querySelectorAll(".dilemma-option").forEach(btn => {
+        subnote.textContent = "La minoría toma 2 sorbos • Si hay empate, toman todos.";
+        body.querySelectorAll(".dilemma-card").forEach(btn => {
           btn.addEventListener("click", () => {
             SoundFX.cardFlip();
-            body.querySelectorAll(".dilemma-option").forEach(b => b.classList.remove("selected"));
-            btn.classList.add("selected");
-            document.getElementById("dilemmaVoteMsg").textContent =
-              `Opción ${btn.dataset.opt} marcada como mayoría. ¡La minoría toma!`;
+            const chosen = btn.dataset.opt;
+            body.querySelectorAll(".dilemma-card").forEach(b => {
+              const isSelected = b === btn;
+              b.classList.toggle("selected", isSelected);
+              b.classList.toggle("dimmed", !isSelected);
+            });
+            const banner = document.getElementById("dilemmaVoteMsg");
+            banner.className = `dilemma-result-banner ${chosen === "A" ? "winner-a" : "winner-b"}`;
+            banner.innerHTML = chosen === "A"
+              ? `🏆 Ganó la <strong>Opción A</strong> — ¡Los que eligieron la <strong>B</strong> toman 2 sorbos!`
+              : `🏆 Ganó la <strong>Opción B</strong> — ¡Los que eligieron la <strong>A</strong> toman 2 sorbos!`;
           });
         });
       }
+      // 5. JUEGO DEL REY
       else if (game.type === "king") {
         const cardData = entry.item;
         body.innerHTML = `
@@ -3097,6 +3574,7 @@ function doPost(e) {
         `;
         subnote.textContent = `Carta sacada por ${p1}`;
       }
+      // 6. LA BOMBA
       else if (game.type === "bomb") {
         let hiddenSeconds = Math.floor(Math.random() * 17) + 12;
         body.innerHTML = `
@@ -3126,15 +3604,67 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // 11. RULETA DE CASTIGO EXPRESS
+    // 12. RULETA DE CASTIGO EXPRESS (RENDERIZADO SVG MULTICOLOR DE 6 SECTORES)
     // =========================================================================
+    const ROULETTE_SEGMENTS = [
+      { label: "2 SORBOS", emoji: "🍺", color: "#ff2e93" },
+      { label: "1 SHOT", emoji: "🥃", color: "#00b4d8" },
+      { label: "REPARTE", emoji: "👉", color: "#10b981" },
+      { label: "RETO", emoji: "🔥", color: "#f59e0b" },
+      { label: "VERDAD", emoji: "💬", color: "#8b5cf6" },
+      { label: "FONDO", emoji: "💀", color: "#ef4444" }
+    ];
+
+    function buildRouletteSVG() {
+      const container = document.getElementById("rouletteSpinner");
+      if (!container) return;
+
+      const size = 260;
+      const cx = size / 2;
+      const cy = size / 2;
+      const r = size / 2;
+      const count = ROULETTE_SEGMENTS.length;
+      const angleStep = 360 / count;
+
+      let paths = "";
+      ROULETTE_SEGMENTS.forEach((seg, i) => {
+        const startAngle = (i * angleStep - 90) * (Math.PI / 180);
+        const endAngle = ((i + 1) * angleStep - 90) * (Math.PI / 180);
+
+        const x1 = cx + r * Math.cos(startAngle);
+        const y1 = cy + r * Math.sin(startAngle);
+        const x2 = cx + r * Math.cos(endAngle);
+        const y2 = cy + r * Math.sin(endAngle);
+
+        const midAngleDeg = i * angleStep + angleStep / 2 - 90;
+        const midRad = midAngleDeg * (Math.PI / 180);
+        const textR = r * 0.64;
+        const tx = cx + textR * Math.cos(midRad);
+        const ty = cy + textR * Math.sin(midRad);
+        const rot = midAngleDeg + 90;
+
+        paths += `
+          <path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z"
+                fill="${seg.color}" stroke="#120d24" stroke-width="2.5" />
+          <g transform="translate(${tx}, ${ty}) rotate(${rot})">
+            <text x="0" y="-8" text-anchor="middle" font-size="18">${seg.emoji}</text>
+            <text x="0" y="10" text-anchor="middle" fill="#ffffff" font-family="sans-serif"
+                  font-weight="900" font-size="10.5" letter-spacing="0.5">${seg.label}</text>
+          </g>
+        `;
+      });
+
+      container.innerHTML = `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%">${paths}</svg>`;
+    }
+
     const rouletteModal = document.getElementById("rouletteModal");
-    const rouletteWheel = document.getElementById("rouletteWheel");
+    const rouletteSpinner = document.getElementById("rouletteSpinner");
     const rouletteResultBox = document.getElementById("rouletteResultBox");
 
     document.getElementById("btnPenaltyAction").addEventListener("click", () => {
       const { p1 } = getCurrentAndOtherPlayer();
       document.getElementById("rouletteTargetText").textContent = `Sentencia para ${p1} (o quien perdió la ronda)`;
+      rouletteResultBox.className = "roulette-result";
       rouletteResultBox.textContent = 'Toca "Girar Ruleta" para dictar sentencia';
       rouletteModal.classList.add("active");
     });
@@ -3147,7 +3677,8 @@ function doPost(e) {
       if (state.isSpinning) return;
       state.isSpinning = true;
       SoundFX.rouletteSpin();
-      rouletteResultBox.textContent = "Girando... 🎡";
+      rouletteResultBox.className = "roulette-result";
+      rouletteResultBox.textContent = "Girando la ruleta... 🎡";
 
       const effectiveLvl = state.intensity === "todos"
         ? ["previas", "picante", "vamo"][Math.floor(Math.random() * 3)]
@@ -3155,21 +3686,23 @@ function doPost(e) {
       const pool = ROULETTE_PENALTIES[effectiveLvl] || ROULETTE_PENALTIES.previas;
       const chosen = pool[Math.floor(Math.random() * pool.length)];
 
-      state.wheelRotation += 1800 + Math.floor(Math.random() * 360);
-      rouletteWheel.style.transform = `rotate(${state.wheelRotation}deg)`;
+      state.wheelRotation += 2160 + Math.floor(Math.random() * 360);
+      rouletteSpinner.style.transform = `rotate(${state.wheelRotation}deg)`;
 
       setTimeout(() => {
         state.isSpinning = false;
         SoundFX.penaltyHit();
+        rouletteResultBox.className = "roulette-result hit";
         rouletteResultBox.textContent = chosen;
         if (navigator.vibrate) navigator.vibrate(250);
-      }, 3050);
+      }, 3350);
     });
 
     // =========================================================================
-    // 12. ARRANQUE INICIAL DE LA APLICACIÓN
+    // 13. ARRANQUE INICIAL DE LA APLICACIÓN
     // =========================================================================
     (function boot() {
+      buildRouletteSVG();
       updateWhatsAppLinks();
       const savedSession = localStorage.getItem("boraxo_session");
       if (savedSession) {
