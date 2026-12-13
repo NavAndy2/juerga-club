@@ -1769,7 +1769,7 @@
       isSpinning: false
     };
 
-    const APPS_SCRIPT_CODE_GS = const SPREADSHEET_TITLE =  "Base_de_Datos_BORAXO";
+    const APPS_SCRIPT_CODE_GS = `const SPREADSHEET_TITLE = "Base_de_Datos_BORAXO";
 const SHEET_USERS = "Usuarios";
 const SHEET_CODES = "Codigos";
 const SENDER_ALIAS = "BORAXO-CLUB";
@@ -1850,7 +1850,7 @@ function parseGamesList_(raw) {
 function sendMailBoraxo_(email, username, code, senderName) {
   const alias = senderName || SENDER_ALIAS;
   const subject = "🔐 [" + alias + "] Código de verificación: " + code;
-  const htmlBody = \
+  const htmlBody = \`
     <div style="font-family:Arial,sans-serif;background:#0d0a1a;color:#ffffff;padding:24px;border-radius:16px;max-width:480px;margin:auto;">
       <h2 style="color:#ff2e93;margin-top:0;">🍻 \${alias}</h2>
       <p>Hola <strong>\${username}</strong>,</p>
@@ -2086,7 +2086,7 @@ function doPost(e) {
   } catch (err) {
     return jsonOut_({ status: "error", message: err.message });
   }
-};
+}`;
 
     // =========================================================================
     // 5. NAVEGACIÓN, LINKS WHATSAPP Y CONEXIÓN BACKEND
@@ -2671,7 +2671,7 @@ function doPost(e) {
         const row = document.createElement("div");
         row.className = "user-compact-row";
         row.dataset.openUser = u.username;
-        row.innerHTML = 
+        row.innerHTML = `
           <div class="user-compact-info">
             <div class="user-compact-title">
               <span>👤 ${escapeHtml(u.username)}</span>
@@ -2691,7 +2691,7 @@ function doPost(e) {
           <button type="button" class="btn-manage-user" data-open-user="${escapeHtml(u.username)}">
             Gestionar ›
           </button>
-        ;
+        `;
         listEl.appendChild(row);
       });
     }
@@ -2780,7 +2780,7 @@ function doPost(e) {
 
       const togglesHtml = GAMES_DB.map(g => {
         const isOn = userGames.includes(g.id);
-        return 
+        return `
           <button
             type="button"
             class="game-toggle-btn ${isOn ? "enabled" : ""}"
@@ -2790,10 +2790,10 @@ function doPost(e) {
             <span>${g.icon} ${escapeHtml(g.name)}</span>
             <span class="game-toggle-badge">${isOn ? "✓ Activo" : "+ Activar"}</span>
           </button>
-        ;
+        `;
       }).join("");
 
-      bodyEl.innerHTML = 
+      bodyEl.innerHTML = `
         <div class="detail-meta-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <div style="font-size:1.15rem; font-weight:900;">👤 ${escapeHtml(u.username)}</div>
@@ -2832,7 +2832,7 @@ function doPost(e) {
           </button>
           <button type="button" class="btn btn-secondary btn-sm" data-detail-act="delete">🗑️ Eliminar Usuario</button>
         </div>
-      ;
+      `;
     }
 
     async function persistUserGamesImmediately(username, newGames, previousGames) {
@@ -3109,16 +3109,16 @@ function doPost(e) {
       document.getElementById("lockedGamesCount").textContent = lockedGames.length;
 
       if (ownedGames.length === 0) {
-        ownedGrid.innerHTML = 
+        ownedGrid.innerHTML = `
           <div style="grid-column:1/-1; background:rgba(255,255,255,0.04); border:1px dashed var(--border-soft); border-radius:14px; padding:16px; text-align:center; color:var(--text-muted); font-size:0.88rem;">
             Aún no tienes juegos activados en tu cuenta. Solicita tu primer juego en la sección de abajo. 👇
           </div>
-        ;
+        `;
       } else {
         ownedGames.forEach(game => {
           const card = document.createElement("div");
           card.className = "game-card";
-          card.innerHTML = 
+          card.innerHTML = `
             <div>
               <div class="game-card-top">
                 <span class="game-badge">✅ Activo</span>
@@ -3130,7 +3130,7 @@ function doPost(e) {
             <div style="margin-top:8px;">
               <button type="button" class="btn btn-primary btn-sm" style="width:100%;">▶ Jugar Ahora</button>
             </div>
-          ;
+          `;
           card.addEventListener("click", () => startGame(game.id));
           ownedGrid.appendChild(card);
         });
@@ -3146,7 +3146,7 @@ function doPost(e) {
 
           const card = document.createElement("div");
           card.className = "game-card locked";
-          card.innerHTML = 
+          card.innerHTML = `
             <div>
               <div class="game-card-top">
                 <span class="game-badge">🔒 Por adquirir</span>
@@ -3160,7 +3160,7 @@ function doPost(e) {
                 💬 Adquirir por WhatsApp
               </a>
             </div>
-          ;
+          `;
           card.addEventListener("click", (e) => {
             if (e.target.closest("[data-wa-link]")) {
               e.stopPropagation();
@@ -3332,7 +3332,7 @@ function doPost(e) {
       else if (game.type === "dilemma") {
         const optA = escapeHtml(formatPromptText(entry.item.a));
         const optB = escapeHtml(formatPromptText(entry.item.b));
-        body.innerHTML = 
+        body.innerHTML = `
           <div class="dilemma-grid">
             <button type="button" class="dilemma-option" data-opt="A"><strong>🅰️ OPCIÓN A:</strong><br>${optA}</button>
             <button type="button" class="dilemma-option" data-opt="B"><strong>🅱️ OPCIÓN B:</strong><br>${optB}</button>
@@ -3340,7 +3340,7 @@ function doPost(e) {
           <div id="dilemmaVoteMsg" style="margin-top:12px; font-size:0.86rem; color:var(--accent-cyan); font-weight:700;">
             A la cuenta de 3 todos señalan A (izquierda) o B (derecha).
           </div>
-        ;
+        `;
         subnote.textContent = "La minoría toma 2 sorbos (o gira la ruleta si hay empate).";
         body.querySelectorAll(".dilemma-option").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -3354,25 +3354,25 @@ function doPost(e) {
       }
       else if (game.type === "king") {
         const cardData = entry.item;
-        body.innerHTML = 
+        body.innerHTML = `
           <div class="king-card-box ${cardData.color === "red" ? "red" : ""}">
             <div style="font-size:1.3rem;">${cardData.rank}${cardData.suit}</div>
             <div style="font-size:2.4rem;">${cardData.suit}</div>
             <div style="font-size:1.3rem; align-self:flex-end;">${cardData.rank}${cardData.suit}</div>
           </div>
           <div class="card-prompt" style="font-size:1.2rem;">${escapeHtml(formatPromptText(cardData.text))}</div>
-        ;
+        `;
         subnote.textContent = `Carta sacada por ${p1}`;
       }
       else if (game.type === "bomb") {
         let hiddenSeconds = Math.floor(Math.random() * 17) + 12;
-        body.innerHTML = 
+        body.innerHTML = `
           <div class="bomb-icon" id="bombVisual">💣</div>
           <div class="card-prompt" style="margin-bottom:8px;">${escapeHtml(entry.item)}</div>
           <div id="bombStatusText" style="color:var(--accent-gold); font-weight:700;">
             ¡Di una respuesta y pasa el celular al siguiente rápido!
           </div>
-        ;
+        `;
         subnote.textContent = "Mecha encendida... nadie sabe cuándo explota.";
         state.bombTimerId = setInterval(() => {
           hiddenSeconds--;
