@@ -1153,10 +1153,7 @@
       <div class="panel">
         <div class="catalog-section-header">
           <h3 class="catalog-section-title">🔥 Tus Juegos Activos (<span id="ownedGamesCount">0</span>)</h3>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <button type="button" id="btnSyncUserGames" class="btn btn-cyan btn-sm">🔄 Actualizar juegos</button>
-            <span class="status-pill status-ok">Listos para jugar</span>
-          </div>
+          <span class="status-pill status-ok">Listos para jugar</span>
         </div>
         <p class="panel-sub">Elige uno de tus juegos habilitados. Dentro podrás elegir entre <strong>Previas</strong>, <strong>Picante</strong>, <strong>Vamo' con todo</strong> o <strong>Todos los modos</strong>.</p>
         <div id="ownedGamesGrid" class="games-grid"></div>
@@ -2711,16 +2708,10 @@ function doPost(e) {
     });
 
     // =========================================================================
-    // 9. LOBBY DE USUARIO (SINCRONIZACIÓN EN TIEMPO REAL + CATÁLOGO ORDENADO)
+    // 9. LOBBY DE USUARIO (SINCRONIZACIÓN AL ENTRAR Y CATÁLOGO ORDENADO)
     // =========================================================================
-    async function syncCurrentUserProfile(silent = true) {
+    async function syncCurrentUserProfile() {
       if (!state.session || state.session.role !== "user") return;
-
-      const syncBtn = document.getElementById("btnSyncUserGames");
-      if (syncBtn) {
-        syncBtn.disabled = true;
-        syncBtn.textContent = "⏳ Sincronizando...";
-      }
 
       try {
         const res = await callBackend({
@@ -2736,9 +2727,7 @@ function doPost(e) {
           localStorage.setItem("boraxo_session", JSON.stringify(state.session));
           renderGamesGrid();
 
-          if (!silent) {
-            showToast(`✅ Catálogo sincronizado (${nextGames.length} juegos activos).`);
-          } else if (prevGames !== JSON.stringify(nextGames)) {
+          if (prevGames !== JSON.stringify(nextGames)) {
             showToast(`🎮 ¡Tus juegos fueron actualizados (${nextGames.length} activos)!`);
           }
         } else if (res.status === "suspended" || res.status === "device_revoked") {
@@ -2750,27 +2739,15 @@ function doPost(e) {
           document.getElementById("userBadge").textContent = "";
           switchView("viewAuth");
           setBanner("loginFeedbackBox", "err", "⛔ " + res.message);
-        } else if (!silent) {
-          showToast("❌ " + (res.message || "No se pudo sincronizar."));
         }
       } catch (err) {
-        if (!silent) showToast("⚠️ Error de conexión: " + err.message);
-      } finally {
-        if (syncBtn) {
-          syncBtn.disabled = false;
-          syncBtn.textContent = "🔄 Actualizar juegos";
-        }
+        // Silencioso si no hay red temporal
       }
     }
 
-    document.getElementById("btnSyncUserGames").addEventListener("click", () => {
-      syncCurrentUserProfile(false);
-    });
-
-    // Sincronización automática cada vez que el usuario regresa a la app o pestaña
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible" && state.session && state.session.role === "user") {
-        syncCurrentUserProfile(true);
+        syncCurrentUserProfile();
       }
     });
 
@@ -2779,14 +2756,11 @@ function doPost(e) {
       document.getElementById("btnLogout").classList.remove("hidden");
 
       const switchBtn = document.getElementById("btnSwitchViewQuick");
-      const syncBtn = document.getElementById("btnSyncUserGames");
       if (state.session.role === "superadmin") {
         switchBtn.classList.remove("hidden");
         switchBtn.textContent = "🛡️ Vista Admin";
-        if (syncBtn) syncBtn.classList.add("hidden");
       } else {
         switchBtn.classList.add("hidden");
-        if (syncBtn) syncBtn.classList.remove("hidden");
       }
 
       if (state.players.length === 0) {
@@ -2798,7 +2772,7 @@ function doPost(e) {
       switchView("viewLobby");
 
       if (state.session.role === "user") {
-        syncCurrentUserProfile(true);
+        syncCurrentUserProfile();
       }
     }
 
@@ -2865,7 +2839,7 @@ function doPost(e) {
       if (ownedGames.length === 0) {
         ownedGrid.innerHTML = `
           <div style="grid-column:1/-1; background:rgba(255,255,255,0.04); border:1px dashed var(--border-soft); border-radius:14px; padding:16px; text-align:center; color:var(--text-muted); font-size:0.88rem;">
-            Aún no tienes juegos activados en tu cuenta. Si el administrador acaba de activarte alguno, pulsa <strong>"🔄 Actualizar juegos"</strong> arriba.
+            Aún no tienes juegos activados en tu cuenta. Solicita tu primer juego por WhatsApp abajo.
           </div>
         `;
       } else {
