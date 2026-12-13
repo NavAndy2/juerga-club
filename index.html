@@ -1059,7 +1059,7 @@
 
         <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border-soft);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span style="font-size:0.82rem; font-weight:700; color:var(--accent-gold);">📜 Script Code.gs (Remitente "BORAXO-CLUB" + Dispositivo)</span>
+            <span style="font-size:0.82rem; font-weight:700; color:var(--accent-gold);">📜 Script Code.gs (Sincronización en Tiempo Real + BORAXO-CLUB)</span>
             <div style="display:flex; gap:6px;">
               <button type="button" id="btnToggleGsCode" class="btn btn-secondary btn-sm">👁️ Ver Code.gs</button>
               <button type="button" id="btnCopyGsCode" class="btn btn-cyan btn-sm">📋 Copiar Code.gs</button>
@@ -1153,7 +1153,10 @@
       <div class="panel">
         <div class="catalog-section-header">
           <h3 class="catalog-section-title">🔥 Tus Juegos Activos (<span id="ownedGamesCount">0</span>)</h3>
-          <span class="status-pill status-ok">Listos para jugar</span>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="btnSyncUserGames" class="btn btn-cyan btn-sm">🔄 Actualizar juegos</button>
+            <span class="status-pill status-ok">Listos para jugar</span>
+          </div>
         </div>
         <p class="panel-sub">Elige uno de tus juegos habilitados. Dentro podrás elegir entre <strong>Previas</strong>, <strong>Picante</strong>, <strong>Vamo' con todo</strong> o <strong>Todos los modos</strong>.</p>
         <div id="ownedGamesGrid" class="games-grid"></div>
@@ -1704,6 +1707,7 @@
       adminUsersCache: [],
       selectedAdminUsername: null,
       gamesSyncTimer: null,
+      pendingAdminSavePayload: null,
       pendingVerifyUser: "",
       pendingVerifyEmail: "",
       players: [],
@@ -1717,10 +1721,9 @@
       isSpinning: false
     };
 
-    const APPS_SCRIPT_CODE_GS = `const SPREADSHEET_TITLE = "Base_de_Datos_BORAXO";
-const SHEET_USERS = "Usuarios";
-const SHEET_CODES = "Codigos";
-const SENDER_ALIAS = "BORAXO-CLUB";
+    const APPS_SCRIPT_CODE_GS = `const SHEET_NAME = "Usuarios_BORAXO";
+const SPREADSHEET_TITLE = "Base_de_Datos_BORAXO";
+const DEFAULT_SENDER_ALIAS = "BORAXO-CLUB";
 
 const SUPERUSERS = {
   "VISION-CORP": "LAFABA",
@@ -1728,7 +1731,7 @@ const SUPERUSERS = {
   "ADMIN-SOCIO2": "BORAXO2026"
 };
 
-function getSpreadsheet_() {
+function getOrCreateSheet_() {
   const props = PropertiesService.getScriptProperties();
   let ssId = props.getProperty("BORAXO_SS_ID");
   let ss = null;
@@ -1738,14 +1741,9 @@ function getSpreadsheet_() {
     ss = files.hasNext() ? SpreadsheetApp.open(files.next()) : SpreadsheetApp.create(SPREADSHEET_TITLE);
     props.setProperty("BORAXO_SS_ID", ss.getId());
   }
-  return ss;
-}
-
-function getUsersSheet_() {
-  const ss = getSpreadsheet_();
-  let sheet = ss.getSheetByName(SHEET_USERS);
+  let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
-    sheet = ss.insertSheet(SHEET_USERS);
+    sheet = ss.insertSheet(SHEET_NAME);
     const def = ss.getSheetByName("Hoja 1") || ss.getSheetByName("Sheet1");
     if (def && ss.getSheets().length > 1) ss.deleteSheet(def);
   }
@@ -1757,228 +1755,184 @@ function getUsersSheet_() {
   return sheet;
 }
 
-function getCodesSheet_() {
-  const ss = getSpreadsheet_();
-  let sheet = ss.getSheetByName(SHEET_CODES);
-  if (!sheet) {
-    sheet = ss.insertSheet(SHEET_CODES);
-  }
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["Timestamp","Usuario","Email","Codigo5","DeviceId","Estado"]);
-    sheet.getRange(1, 1, 1, 6).setFontWeight("bold").setBackground("#1f183a").setFontColor("#ffffff");
-  }
-  return sheet;
-}
-
-function jsonOut_(obj) {
+function jsonResponse_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-function genCode5_() {
-  return String(Math.floor(10000 + Math.random() * 90000));
+function generateCode5_() { return String(Math.floor(10000 + Math.random() * 90000)); }
+
+function parseGamesArray_(rawVal) {
+  if (Array.isArray(rawVal)) return rawVal;
+  try {
+    const parsed = JSON.parse(String(rawVal || "[]"));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) { return []; }
 }
 
-function sendMailBoraxo_(email, username, code, senderName) {
-  const alias = senderName || SENDER_ALIAS;
-  const subject = "🔐 [" + alias + "] Código de verificación: " + code;
-  const htmlBody = \`
-    <div style="font-family:Arial,sans-serif;background:#0d0a1a;color:#ffffff;padding:24px;border-radius:16px;max-width:480px;margin:auto;">
-      <h2 style="color:#ff2e93;margin-top:0;">🍻 \${alias}</h2>
-      <p>Hola <strong>\${username}</strong>,</p>
-      <p>Tu código de verificación de 5 dígitos para vincular tu dispositivo es:</p>
-      <div style="background:#1f183a;border:2px solid #00f0ff;border-radius:12px;padding:16px;text-align:center;font-size:32px;font-weight:900;letter-spacing:8px;color:#00f0ff;margin:20px 0;">
-        \${code}
-      </div>
-      <p style="font-size:12px;color:#b8b5d1;">Enviado automáticamente por \${alias}.</p>
-    </div>\`;
-  try {
-    MailApp.sendEmail({
-      to: email,
-      subject: subject,
-      body: "Tu código " + alias + " es: " + code,
-      htmlBody: htmlBody,
-      name: alias
-    });
-  } catch (e) {
-    GmailApp.sendEmail(email, subject, "Tu código " + alias + " es: " + code, {
-      htmlBody: htmlBody,
-      name: alias
-    });
-  }
+function sendVerificationEmail_(email, username, code, senderName) {
+  const alias = String(senderName || DEFAULT_SENDER_ALIAS).trim() || DEFAULT_SENDER_ALIAS;
+  const subject = "🔐 [" + alias + "] Tu código de acceso BORAXO: " + code;
+  const htmlBody = \`<div style="font-family:Arial,sans-serif;background:#0d0a1a;color:#ffffff;padding:24px;border-radius:16px;max-width:480px;margin:auto;"><h2 style="color:#ff2e93;margin-top:0;">🍻 Bienvenido a \${alias}</h2><p>Hola <strong>\${username}</strong>,</p><p>Tu código de verificación de 5 dígitos es:</p><div style="background:#1f183a;border:2px solid #00f0ff;border-radius:12px;padding:16px;text-align:center;font-size:32px;font-weight:900;letter-spacing:8px;color:#00f0ff;margin:20px 0;">\${code}</div></div>\`;
+  GmailApp.sendEmail(email, subject, "Tu código " + alias + " es: " + code, { htmlBody: htmlBody, name: alias });
 }
 
 function findUserRow_(sheet, username) {
-  const last = sheet.getLastRow();
-  if (last < 2) return -1;
-  const vals = sheet.getRange(2, 1, last - 1, 1).getValues();
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return -1;
+  const data = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
   const target = String(username || "").trim().toUpperCase();
-  for (let i = 0; i < vals.length; i++) {
-    if (String(vals[i][0]).trim().toUpperCase() === target) return i + 2;
+  for (let i = 0; i < data.length; i++) {
+    if (String(data[i][0]).trim().toUpperCase() === target) return i + 2;
   }
   return -1;
 }
 
-function isSuper_(u, p) {
-  const k = String(u || "").trim().toUpperCase();
-  return SUPERUSERS[k] && SUPERUSERS[k] === String(p || "").trim();
+function isSuperuser_(user, pass) {
+  const u = String(user || "").trim().toUpperCase();
+  return SUPERUSERS[u] && SUPERUSERS[u] === String(pass || "").trim();
 }
 
 function doGet() {
-  const sheet = getUsersSheet_();
-  return jsonOut_({ status: "ok", service: SENDER_ALIAS, users: Math.max(0, sheet.getLastRow() - 1) });
+  const sheet = getOrCreateSheet_();
+  return jsonResponse_({ status: "ok", service: "BORAXO Backend Active", totalUsers: Math.max(0, sheet.getLastRow() - 1) });
 }
 
 function doPost(e) {
   try {
     const body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
     const action = body.action || "";
-    const alias = body.senderName || body.fromAlias || SENDER_ALIAS;
-    const sheet = getUsersSheet_();
-    const codesSheet = getCodesSheet_();
+    const alias = body.senderName || body.fromAlias || DEFAULT_SENDER_ALIAS;
+    const sheet = getOrCreateSheet_();
 
-    if (action === "ping") {
-      return jsonOut_({ status: "ok", message: "Conectado a Google Sheets y Gmail (" + alias + ")" });
-    }
+    if (action === "ping") return jsonResponse_({ status: "ok", message: "Conectado a Google Sheets y Gmail (" + alias + ")" });
 
     if (action === "test_email") {
-      if (!isSuper_(body.adminUser, body.adminPass)) return jsonOut_({ status: "error", message: "No autorizado." });
-      const to = String(body.email || "").trim();
-      if (!to) return jsonOut_({ status: "error", message: "Ingresa un correo destino." });
-      sendMailBoraxo_(to, "PRUEBA-ADMIN", genCode5_(), alias);
-      return jsonOut_({ status: "ok", message: "Correo enviado como " + alias + " a " + to });
+      if (!isSuperuser_(body.adminUser, body.adminPass)) return jsonResponse_({ status: "error", message: "No autorizado." });
+      const to = String(body.email || Session.getActiveUser().getEmail() || "").trim();
+      if (!to) return jsonResponse_({ status: "error", message: "Ingresa un correo destino." });
+      sendVerificationEmail_(to, "PRUEBA-ADMIN", generateCode5_(), alias);
+      return jsonResponse_({ status: "ok", message: "Correo de prueba enviado como " + alias + " a " + to });
     }
 
     if (action === "login") {
       const username = String(body.username || "").trim();
       const password = String(body.password || "").trim();
       const deviceToken = String(body.deviceToken || "").trim();
-      if (isSuper_(username, password)) {
-        return jsonOut_({ status: "ok", role: "superadmin", username: username.toUpperCase() });
-      }
+      if (isSuperuser_(username, password)) return jsonResponse_({ status: "ok", role: "superadmin", username: username.toUpperCase() });
       const row = findUserRow_(sheet, username);
-      if (row === -1) return jsonOut_({ status: "error", message: "Usuario no encontrado." });
-      const r = sheet.getRange(row, 1, 1, 11).getValues()[0];
-      if (String(r[1]).trim() !== password) return jsonOut_({ status: "error", message: "Contraseña incorrecta." });
-      if (String(r[4]).trim() === "SUSPENDIDO") return jsonOut_({ status: "error", message: "Cuenta bloqueada/suspendida." });
-
-      const email = String(r[2]).trim();
-      const verified = String(r[6]).trim();
-      const savedDev = String(r[7]).trim();
-      let games = [];
-      try { games = JSON.parse(r[8] || "[]"); } catch (err) {}
-
-      if (verified !== "SI" || !savedDev || !deviceToken || savedDev !== deviceToken) {
-        const code = genCode5_();
-        sheet.getRange(row, 6).setValue(code);
-        codesSheet.appendRow([new Date().toISOString(), r[0], email, code, deviceToken || "NUEVO", "PENDIENTE"]);
-        sendMailBoraxo_(email, r[0], code, alias);
-        return jsonOut_({
-          status: "needs_verification",
-          username: r[0],
-          email: email,
-          message: "Dispositivo nuevo. Código de 5 dígitos enviado como " + alias
-        });
+      if (row === -1) return jsonResponse_({ status: "error", message: "Usuario no encontrado." });
+      const vals = sheet.getRange(row, 1, 1, 11).getValues()[0];
+      if (String(vals[1]).trim() !== password) return jsonResponse_({ status: "error", message: "Contraseña incorrecta." });
+      if (String(vals[4]).trim() === "SUSPENDIDO") return jsonResponse_({ status: "error", message: "Cuenta suspendida." });
+      if (String(vals[6]).trim() !== "SI" || !String(vals[7]).trim()) {
+        return jsonResponse_({ status: "needs_verification", username: vals[0], email: String(vals[2]).trim(), message: "Ingresa el código de 5 dígitos enviado a tu correo." });
       }
-
+      if (String(vals[7]).trim() !== deviceToken) {
+        return jsonResponse_({ status: "device_locked", username: vals[0], email: String(vals[2]).trim(), message: "Cuenta vinculada a otro navegador." });
+      }
       sheet.getRange(row, 11).setValue(new Date().toISOString());
-      return jsonOut_({ status: "ok", role: "user", username: r[0], email: email, games: games });
+      SpreadsheetApp.flush();
+      return jsonResponse_({ status: "ok", role: "user", username: vals[0], email: String(vals[2]).trim(), games: parseGamesArray_(vals[8]) });
     }
 
-    if (action === "send_code" || action === "request_code" || action === "resend_code" || action === "sendVerificationCode") {
+    if (action === "get_user_profile" || action === "sync_user") {
       const username = String(body.username || "").trim();
+      const deviceToken = String(body.deviceToken || "").trim();
       const row = findUserRow_(sheet, username);
-      if (row === -1) return jsonOut_({ status: "error", message: "Usuario no encontrado." });
-      const r = sheet.getRange(row, 1, 1, 11).getValues()[0];
-      const code = genCode5_();
-      sheet.getRange(row, 6).setValue(code);
-      codesSheet.appendRow([new Date().toISOString(), r[0], r[2], code, body.deviceToken || "", "REENVIADO"]);
-      sendMailBoraxo_(String(r[2]).trim(), r[0], code, alias);
-      return jsonOut_({ status: "ok", message: "Código enviado como " + alias + " a " + r[2] });
+      if (row === -1) return jsonResponse_({ status: "error", message: "Usuario no encontrado." });
+      const vals = sheet.getRange(row, 1, 1, 11).getValues()[0];
+      if (String(vals[4]).trim() === "SUSPENDIDO") return jsonResponse_({ status: "suspended", message: "Tu cuenta ha sido bloqueada por el administrador." });
+      if (String(vals[6]).trim() !== "SI" || !String(vals[7]).trim() || !deviceToken || String(vals[7]).trim() !== deviceToken) {
+        return jsonResponse_({ status: "device_revoked", message: "Tu dispositivo fue desvinculado por el administrador." });
+      }
+      return jsonResponse_({ status: "ok", username: vals[0], email: String(vals[2]).trim(), userStatus: String(vals[4]).trim(), games: parseGamesArray_(vals[8]) });
     }
 
     if (action === "verify_code") {
       const username = String(body.username || "").trim();
       const code = String(body.code || "").trim();
-      const devId = String(body.deviceToken || "").trim() || ("DEV-" + Utilities.getUuid().slice(0, 12).toUpperCase());
       const row = findUserRow_(sheet, username);
-      if (row === -1) return jsonOut_({ status: "error", message: "Usuario no encontrado." });
-      const r = sheet.getRange(row, 1, 1, 11).getValues()[0];
-      if (String(r[4]).trim() === "SUSPENDIDO") return jsonOut_({ status: "error", message: "Cuenta suspendida." });
-      if (String(r[5]).trim() !== code) return jsonOut_({ status: "error", message: "Código de 5 dígitos incorrecto." });
-
-      let games = [];
-      try { games = JSON.parse(r[8] || "[]"); } catch (err) {}
+      if (row === -1) return jsonResponse_({ status: "error", message: "Usuario no encontrado." });
+      const vals = sheet.getRange(row, 1, 1, 11).getValues()[0];
+      if (String(vals[4]).trim() === "SUSPENDIDO") return jsonResponse_({ status: "error", message: "Cuenta suspendida." });
+      if (String(vals[5]).trim() !== code) return jsonResponse_({ status: "error", message: "Código de 5 dígitos incorrecto." });
+      const newToken = String(body.deviceToken || "").trim() || ("DEV-" + Utilities.getUuid().slice(0, 12).toUpperCase());
       sheet.getRange(row, 7).setValue("SI");
-      sheet.getRange(row, 8).setValue(devId);
+      sheet.getRange(row, 8).setValue(newToken);
       sheet.getRange(row, 11).setValue(new Date().toISOString());
-      codesSheet.appendRow([new Date().toISOString(), r[0], r[2], code, devId, "VERIFICADO"]);
-
-      return jsonOut_({ status: "ok", role: "user", username: r[0], email: r[2], deviceToken: devId, games: games });
+      SpreadsheetApp.flush();
+      return jsonResponse_({ status: "ok", role: "user", username: vals[0], email: vals[2], deviceToken: newToken, games: parseGamesArray_(vals[8]) });
     }
 
-    if (!isSuper_(body.adminUser, body.adminPass)) {
-      return jsonOut_({ status: "error", message: "Credenciales de administrador inválidas." });
+    if (action === "resend_code" || action === "send_code") {
+      const username = String(body.username || "").trim();
+      const row = findUserRow_(sheet, username);
+      if (row === -1) return jsonResponse_({ status: "error", message: "Usuario no encontrado." });
+      const vals = sheet.getRange(row, 1, 1, 11).getValues()[0];
+      const newCode = generateCode5_();
+      sheet.getRange(row, 6).setValue(newCode);
+      SpreadsheetApp.flush();
+      sendVerificationEmail_(String(vals[2]).trim(), vals[0], newCode, alias);
+      return jsonResponse_({ status: "ok", message: "Nuevo código enviado a " + vals[2] });
     }
 
-    if (action === "list_users" || action === "get_users") {
-      const last = sheet.getLastRow();
-      if (last < 2) return jsonOut_({ status: "ok", users: [] });
-      const rows = sheet.getRange(2, 1, last - 1, 11).getValues();
-      const users = rows.map(r => {
-        let g = []; try { g = JSON.parse(r[8] || "[]"); } catch (e) {}
-        return {
-          username: r[0], password: r[1], email: r[2], label: r[3], status: r[4],
-          code5: r[5], verified: r[6], deviceToken: r[7], games: g, createdAt: r[9], lastAccess: r[10]
-        };
-      });
-      return jsonOut_({ status: "ok", users: users });
+    if (!isSuperuser_(body.adminUser, body.adminPass)) return jsonResponse_({ status: "error", message: "Credenciales de superusuario inválidas." });
+
+    if (action === "list_users") {
+      const lastRow = sheet.getLastRow();
+      if (lastRow < 2) return jsonResponse_({ status: "ok", users: [] });
+      const rows = sheet.getRange(2, 1, lastRow - 1, 11).getValues();
+      return jsonResponse_({ status: "ok", users: rows.map(r => ({ username: r[0], password: r[1], email: r[2], label: r[3], status: r[4], code5: r[5], verified: r[6], deviceToken: r[7], games: parseGamesArray_(r[8]), createdAt: r[9], lastAccess: r[10] })) });
     }
 
-    if (action === "create_user" || action === "register_user") {
+    if (action === "create_user") {
       const username = String(body.username || "").trim().toUpperCase();
       const password = String(body.password || "").trim();
       const email = String(body.email || "").trim();
       const label = String(body.label || "Cliente BORAXO").trim();
       const games = Array.isArray(body.games) ? body.games : [];
-      if (!username || !password || !email) return jsonOut_({ status: "error", message: "Completa usuario, contraseña y correo." });
-      if (findUserRow_(sheet, username) !== -1) return jsonOut_({ status: "error", message: "Ese usuario ya existe." });
-      const code5 = genCode5_();
+      if (!username || !password || !email) return jsonResponse_({ status: "error", message: "Campos obligatorios." });
+      if (findUserRow_(sheet, username) !== -1) return jsonResponse_({ status: "error", message: "El usuario ya existe." });
+      const code5 = generateCode5_();
       sheet.appendRow([username, password, email, label, "ACTIVO", code5, "NO", "", JSON.stringify(games), new Date().toISOString(), ""]);
-      codesSheet.appendRow([new Date().toISOString(), username, email, code5, "", "CREADO"]);
-      sendMailBoraxo_(email, username, code5, alias);
-      return jsonOut_({ status: "ok", message: "Usuario creado y código enviado como " + alias, code5: code5 });
+      SpreadsheetApp.flush();
+      sendVerificationEmail_(email, username, code5, alias);
+      return jsonResponse_({ status: "ok", message: "Usuario creado y código enviado a " + email, code5 });
     }
 
     if (action === "release_device") {
       const row = findUserRow_(sheet, body.username);
-      if (row === -1) return jsonOut_({ status: "error", message: "Usuario no encontrado." });
-      const r = sheet.getRange(row, 1, 1, 11).getValues()[0];
-      const newCode = genCode5_();
+      if (row === -1) return jsonResponse_({ status: "error", message: "Usuario no encontrado." });
+      const vals = sheet.getRange(row, 1, 1, 11).getValues()[0];
+      const newCode = generateCode5_();
       sheet.getRange(row, 6).setValue(newCode);
       sheet.getRange(row, 7).setValue("NO");
       sheet.getRange(row, 8).setValue("");
-      sendMailBoraxo_(String(r[2]).trim(), r[0], newCode, alias);
-      return jsonOut_({ status: "ok", message: "Dispositivo desvinculado y nuevo código enviado como " + alias });
+      SpreadsheetApp.flush();
+      sendVerificationEmail_(vals[2], vals[0], newCode, alias);
+      return jsonResponse_({ status: "ok", message: "Navegador liberado y nuevo código enviado." });
     }
 
-    if (action === "update_user" || action === "update_games" || action === "toggle_game") {
+    if (action === "update_user") {
       const row = findUserRow_(sheet, body.username);
-      if (row === -1) return jsonOut_({ status: "error", message: "Usuario no encontrado." });
+      if (row === -1) return jsonResponse_({ status: "error", message: "Usuario no encontrado." });
       if (body.status) sheet.getRange(row, 5).setValue(body.status);
       if (Array.isArray(body.games)) sheet.getRange(row, 9).setValue(JSON.stringify(body.games));
-      return jsonOut_({ status: "ok", message: "Cambios guardados." });
+      SpreadsheetApp.flush();
+      return jsonResponse_({ status: "ok", message: "Usuario actualizado correctamente." });
     }
 
     if (action === "delete_user") {
       const row = findUserRow_(sheet, body.username);
-      if (row === -1) return jsonOut_({ status: "error", message: "Usuario no encontrado." });
+      if (row === -1) return jsonResponse_({ status: "error", message: "Usuario no encontrado." });
       sheet.deleteRow(row);
-      return jsonOut_({ status: "ok", message: "Usuario eliminado." });
+      SpreadsheetApp.flush();
+      return jsonResponse_({ status: "ok", message: "Usuario eliminado." });
     }
 
-    return jsonOut_({ status: "error", message: "Acción no soportada: " + action });
+    return jsonResponse_({ status: "error", message: "Acción no reconocida: " + action });
   } catch (err) {
-    return jsonOut_({ status: "error", message: err.message });
+    return jsonResponse_({ status: "error", message: "Error en Apps Script: " + err.message });
   }
 }`;
 
@@ -2054,9 +2008,10 @@ function doPost(e) {
       }
     });
 
-    document.getElementById("btnSwitchViewQuick").addEventListener("click", () => {
+    document.getElementById("btnSwitchViewQuick").addEventListener("click", async () => {
       if (!state.session || state.session.role !== "superadmin") return;
       stopAllTimers();
+      await flushPendingAdminSave();
       const adminActive = document.getElementById("viewAdmin").classList.contains("active");
       if (adminActive) {
         state.adminPreviewAsUser = true;
@@ -2115,7 +2070,7 @@ function doPost(e) {
             state.pendingVerifyUser = data.username || username;
             state.pendingVerifyEmail = data.email || "";
             await callBackend({
-              action: "send_code",
+              action: "resend_code",
               username: state.pendingVerifyUser,
               deviceToken: state.deviceId,
               senderName: "BORAXO-CLUB",
@@ -2149,10 +2104,10 @@ function doPost(e) {
           state.pendingVerifyEmail = data.email || "";
           clearVerifiedAccountForDevice(state.pendingVerifyUser);
           document.getElementById("verifyInfoText").innerHTML =
-            `Nuevo dispositivo detectado (<code>${escapeHtml(state.deviceId)}</code>). Enviamos un código de 5 dígitos desde <strong>BORAXO-CLUB</strong> a <strong>${escapeHtml(state.pendingVerifyEmail || "tu correo")}</strong>.`;
+            `Nuevo dispositivo detectado (<code>${escapeHtml(state.deviceId)}</code>). Ingresa el código de 5 dígitos enviado por <strong>BORAXO-CLUB</strong> a <strong>${escapeHtml(state.pendingVerifyEmail || "tu correo")}</strong>.`;
           document.getElementById("loginBox").classList.add("hidden");
           document.getElementById("verifyBox").classList.remove("hidden");
-          setBanner("verifyFeedbackBox", "info", "📩 Código de 5 dígitos enviado por BORAXO-CLUB.");
+          setBanner("verifyFeedbackBox", "info", "📩 Código de 5 dígitos requerido. Si no lo tienes, pulsa 'Reenviar código'.");
         } else {
           SoundFX.penaltyHit();
           setBanner("loginFeedbackBox", "err", "❌ " + (data.message || "Usuario o contraseña incorrectos."));
@@ -2225,7 +2180,7 @@ function doPost(e) {
       setBanner("verifyFeedbackBox", "info", "Reenviando código desde BORAXO-CLUB...");
       try {
         const data = await callBackend({
-          action: "send_code",
+          action: "resend_code",
           username: state.pendingVerifyUser,
           deviceToken: state.deviceId,
           senderName: "BORAXO-CLUB",
@@ -2283,12 +2238,13 @@ function doPost(e) {
       document.getElementById("adminWhatsappInput").value = state.whatsappNumber;
       document.getElementById("gsCodePreview").textContent = APPS_SCRIPT_CODE_GS;
       renderAdminGameCheckboxes();
-      closeAdminUserDetail(false);
+      await closeAdminUserDetail(false);
       switchView("viewAdmin");
       await testScriptConnection(true);
     }
 
-    document.getElementById("btnGoLobbyFromAdmin").addEventListener("click", () => {
+    document.getElementById("btnGoLobbyFromAdmin").addEventListener("click", async () => {
+      await flushPendingAdminSave();
       state.adminPreviewAsUser = true;
       enterUserLobby();
     });
@@ -2508,7 +2464,8 @@ function doPost(e) {
       renderUserDetailView(username);
     }
 
-    function closeAdminUserDetail(rerenderList = true) {
+    async function closeAdminUserDetail(rerenderList = true) {
+      await flushPendingAdminSave();
       state.selectedAdminUsername = null;
       document.getElementById("adminUserDetailPanel").classList.add("hidden");
       document.getElementById("adminListContainer").classList.remove("hidden");
@@ -2603,37 +2560,54 @@ function doPost(e) {
       `;
     }
 
+    async function executeAdminGamesSave(username, previousGames) {
+      const userObj = state.adminUsersCache.find(u => String(u.username).toUpperCase() === username.toUpperCase());
+      if (!userObj) return;
+
+      try {
+        const res = await callBackend({
+          action: "update_user",
+          adminUser: state.session.username,
+          adminPass: state.session.password,
+          username,
+          games: userObj.games
+        });
+
+        if (res.status === "ok") {
+          setDetailSyncStatus("saved", "Guardado ✓");
+        } else {
+          throw new Error(res.message || "Error al guardar");
+        }
+      } catch (err) {
+        userObj.games = previousGames;
+        if (state.selectedAdminUsername === username) {
+          renderUserDetailView(username);
+        }
+        setDetailSyncStatus("error", "Error — Revertido");
+        showToast("⚠️ No se pudo guardar en Sheets: " + err.message);
+      }
+    }
+
+    async function flushPendingAdminSave() {
+      if (state.gamesSyncTimer && state.pendingAdminSavePayload) {
+        clearTimeout(state.gamesSyncTimer);
+        state.gamesSyncTimer = null;
+        const { username, previousGames } = state.pendingAdminSavePayload;
+        state.pendingAdminSavePayload = null;
+        await executeAdminGamesSave(username, previousGames);
+      }
+    }
+
     function scheduleOptimisticGamesSync(username, previousGames) {
       setDetailSyncStatus("saving", "Guardando...");
       clearTimeout(state.gamesSyncTimer);
+      state.pendingAdminSavePayload = { username, previousGames };
 
       state.gamesSyncTimer = setTimeout(async () => {
-        const userObj = state.adminUsersCache.find(u => String(u.username).toUpperCase() === username.toUpperCase());
-        if (!userObj) return;
-
-        try {
-          const res = await callBackend({
-            action: "update_user",
-            adminUser: state.session.username,
-            adminPass: state.session.password,
-            username,
-            games: userObj.games
-          });
-
-          if (res.status === "ok") {
-            setDetailSyncStatus("saved", "Guardado ✓");
-          } else {
-            throw new Error(res.message || "Error al guardar");
-          }
-        } catch (err) {
-          userObj.games = previousGames;
-          if (state.selectedAdminUsername === username) {
-            renderUserDetailView(username);
-          }
-          setDetailSyncStatus("error", "Error — Revertido");
-          showToast("⚠️ No se pudo guardar en Sheets: " + err.message);
-        }
-      }, 320);
+        state.gamesSyncTimer = null;
+        state.pendingAdminSavePayload = null;
+        await executeAdminGamesSave(username, previousGames);
+      }, 280);
     }
 
     document.getElementById("adminUserDetailBody").addEventListener("click", async (e) => {
@@ -2685,7 +2659,7 @@ function doPost(e) {
           }
         } else if (act === "resend") {
           res = await callBackend({
-            action: "send_code",
+            action: "resend_code",
             username,
             senderName: "BORAXO-CLUB",
             fromAlias: "BORAXO-CLUB"
@@ -2737,18 +2711,82 @@ function doPost(e) {
     });
 
     // =========================================================================
-    // 9. LOBBY DE USUARIO (ACTIVOS ARRIBA / BLOQUEADOS ABAJO CON WHATSAPP)
+    // 9. LOBBY DE USUARIO (SINCRONIZACIÓN EN TIEMPO REAL + CATÁLOGO ORDENADO)
     // =========================================================================
+    async function syncCurrentUserProfile(silent = true) {
+      if (!state.session || state.session.role !== "user") return;
+
+      const syncBtn = document.getElementById("btnSyncUserGames");
+      if (syncBtn) {
+        syncBtn.disabled = true;
+        syncBtn.textContent = "⏳ Sincronizando...";
+      }
+
+      try {
+        const res = await callBackend({
+          action: "get_user_profile",
+          username: state.session.username,
+          deviceToken: state.deviceId
+        });
+
+        if (res.status === "ok") {
+          const prevGames = JSON.stringify(state.session.games || []);
+          const nextGames = Array.isArray(res.games) ? res.games : [];
+          state.session.games = nextGames;
+          localStorage.setItem("boraxo_session", JSON.stringify(state.session));
+          renderGamesGrid();
+
+          if (!silent) {
+            showToast(`✅ Catálogo sincronizado (${nextGames.length} juegos activos).`);
+          } else if (prevGames !== JSON.stringify(nextGames)) {
+            showToast(`🎮 ¡Tus juegos fueron actualizados (${nextGames.length} activos)!`);
+          }
+        } else if (res.status === "suspended" || res.status === "device_revoked") {
+          clearVerifiedAccountForDevice(state.session.username);
+          localStorage.removeItem("boraxo_session");
+          state.session = null;
+          stopAllTimers();
+          document.getElementById("btnLogout").classList.add("hidden");
+          document.getElementById("userBadge").textContent = "";
+          switchView("viewAuth");
+          setBanner("loginFeedbackBox", "err", "⛔ " + res.message);
+        } else if (!silent) {
+          showToast("❌ " + (res.message || "No se pudo sincronizar."));
+        }
+      } catch (err) {
+        if (!silent) showToast("⚠️ Error de conexión: " + err.message);
+      } finally {
+        if (syncBtn) {
+          syncBtn.disabled = false;
+          syncBtn.textContent = "🔄 Actualizar juegos";
+        }
+      }
+    }
+
+    document.getElementById("btnSyncUserGames").addEventListener("click", () => {
+      syncCurrentUserProfile(false);
+    });
+
+    // Sincronización automática cada vez que el usuario regresa a la app o pestaña
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && state.session && state.session.role === "user") {
+        syncCurrentUserProfile(true);
+      }
+    });
+
     function enterUserLobby() {
       document.getElementById("userBadge").textContent = "🍻 " + state.session.username;
       document.getElementById("btnLogout").classList.remove("hidden");
 
       const switchBtn = document.getElementById("btnSwitchViewQuick");
+      const syncBtn = document.getElementById("btnSyncUserGames");
       if (state.session.role === "superadmin") {
         switchBtn.classList.remove("hidden");
         switchBtn.textContent = "🛡️ Vista Admin";
+        if (syncBtn) syncBtn.classList.add("hidden");
       } else {
         switchBtn.classList.add("hidden");
+        if (syncBtn) syncBtn.classList.remove("hidden");
       }
 
       if (state.players.length === 0) {
@@ -2758,6 +2796,10 @@ function doPost(e) {
       renderPlayers();
       renderGamesGrid();
       switchView("viewLobby");
+
+      if (state.session.role === "user") {
+        syncCurrentUserProfile(true);
+      }
     }
 
     const playerInput = document.getElementById("playerNameInput");
@@ -2808,7 +2850,7 @@ function doPost(e) {
 
       let allowed = Array.isArray(state.session?.games) ? state.session.games : [];
       if (state.session?.role === "superadmin" && state.adminPreviewAsUser) {
-        allowed = ["yo_nunca", "verdad_reto"]; // Muestra 2 activos arriba y 5 por adquirir abajo en vista previa
+        allowed = GAMES_DB.map(g => g.id);
       }
 
       const ownedGames = GAMES_DB.filter(g => allowed.includes(g.id));
@@ -2823,7 +2865,7 @@ function doPost(e) {
       if (ownedGames.length === 0) {
         ownedGrid.innerHTML = `
           <div style="grid-column:1/-1; background:rgba(255,255,255,0.04); border:1px dashed var(--border-soft); border-radius:14px; padding:16px; text-align:center; color:var(--text-muted); font-size:0.88rem;">
-            Aún no tienes juegos activados en tu cuenta. Solicita tu primer juego en la sección de abajo. 👇
+            Aún no tienes juegos activados en tu cuenta. Si el administrador acaba de activarte alguno, pulsa <strong>"🔄 Actualizar juegos"</strong> arriba.
           </div>
         `;
       } else {
@@ -2956,7 +2998,6 @@ function doPost(e) {
       }
     }
 
-    // Cambio de intensidad en vivo DENTRO de la arena de juego
     document.getElementById("intensityGroup").addEventListener("click", (e) => {
       const btn = e.target.closest(".level-btn");
       if (!btn) return;
