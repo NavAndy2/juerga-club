@@ -242,7 +242,8 @@
     input[type="email"],
     input[type="password"],
     input[type="url"],
-    input[type="tel"] {
+    input[type="tel"],
+    select {
       width: 100%;
       min-height: 44px;
       padding: 10px 13px;
@@ -254,7 +255,7 @@
       outline: none;
     }
 
-    input:focus { border-color: var(--accent-cyan); }
+    input:focus, select:focus { border-color: var(--accent-cyan); }
     .hidden { display: none !important; }
 
     /* FEEDBACK BANNERS */
@@ -725,6 +726,19 @@
       flex-wrap: wrap;
     }
 
+    /* BARRA VISTA PREVIA ADMIN EN LOBBY */
+    .admin-preview-bar {
+      background: rgba(0, 240, 255, 0.1);
+      border: 1.5px solid rgba(0, 240, 255, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     /* BOTÓN FLOTANTE DE WHATSAPP EN VISTA USUARIO */
     .wa-floating-btn {
       position: fixed;
@@ -1059,7 +1073,7 @@
 
         <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border-soft);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span style="font-size:0.82rem; font-weight:700; color:var(--accent-gold);">📜 Script Code.gs (Remitente "BORAXO-CLUB" + Dispositivo)</span>
+            <span style="font-size:0.82rem; font-weight:700; color:var(--accent-gold);">📜 Script Code.gs (Remitente "BORAXO-CLUB" + Dispositivo + Sync Real)</span>
             <div style="display:flex; gap:6px;">
               <button type="button" id="btnToggleGsCode" class="btn btn-secondary btn-sm">👁️ Ver Code.gs</button>
               <button type="button" id="btnCopyGsCode" class="btn btn-cyan btn-sm">📋 Copiar Code.gs</button>
@@ -1118,7 +1132,7 @@
             <span>👥 Usuarios Registrados (<span id="totalUsersCount">0</span>)</span>
             <button type="button" id="btnRefreshUsers" class="btn btn-secondary btn-sm">🔄 Actualizar</button>
           </div>
-          <p class="panel-sub">Toca cualquier usuario para gestionar sus juegos al instante (0 ms), desvincular dispositivo o cambiar su estado.</p>
+          <p class="panel-sub">Toca cualquier usuario para gestionar sus juegos al instante, desvincular dispositivo o cambiar su estado.</p>
           <div id="adminUsersList"></div>
         </div>
       </div>
@@ -1138,6 +1152,16 @@
          VISTA 3: LOBBY DE USUARIO (JUGADORES + CATÁLOGO ORDENADO + WHATSAPP)
          ======================================================================= -->
     <section id="viewLobby" class="view">
+      <!-- SELECTOR DE VISTA PREVIA PARA SUPERUSUARIO -->
+      <div id="adminPreviewBar" class="admin-preview-bar hidden">
+        <div style="font-size:0.84rem; font-weight:800; color:var(--accent-cyan);">
+          👁️ Vista previa de Superusuario
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex:1; max-width:340px;">
+          <select id="adminPreviewUserSelect" aria-label="Seleccionar usuario para previsualizar"></select>
+        </div>
+      </div>
+
       <!-- PANEL JUGADORES -->
       <div class="panel">
         <h3 class="panel-title">👥 Jugadores en la mesa</h3>
@@ -1153,7 +1177,10 @@
       <div class="panel">
         <div class="catalog-section-header">
           <h3 class="catalog-section-title">🔥 Tus Juegos Activos (<span id="ownedGamesCount">0</span>)</h3>
-          <span class="status-pill status-ok">Listos para jugar</span>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span id="userSyncStatusPill" class="status-pill status-ok">Sincronizado</span>
+            <button type="button" id="btnManualSyncUserGames" class="btn btn-secondary btn-sm">🔄 Actualizar juegos</button>
+          </div>
         </div>
         <p class="panel-sub">Elige uno de tus juegos habilitados. Dentro podrás elegir entre <strong>Previas</strong>, <strong>Picante</strong>, <strong>Vamo' con todo</strong> o <strong>Todos los modos</strong>.</p>
         <div id="ownedGamesGrid" class="games-grid"></div>
@@ -1281,6 +1308,29 @@
     function buildWhatsAppUrl(message) {
       const cleanPhone = String(state.whatsappNumber || DEFAULT_WHATSAPP).replace(/[^0-9]/g, "") || "51999999999";
       return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+    }
+
+    // Normaliza cualquier formato de juegos (Array, JSON string o CSV) a IDs válidos
+    function normalizeGamesArray(raw) {
+      const validIds = new Set(GAMES_DB.map(g => g.id));
+      let arr = [];
+      if (Array.isArray(raw)) {
+        arr = raw;
+      } else if (typeof raw === "string") {
+        const trimmed = raw.trim();
+        if (trimmed.startsWith("[")) {
+          try {
+            const parsed = JSON.parse(trimmed);
+            if (Array.isArray(parsed)) arr = parsed;
+          } catch (e) {}
+        } else if (trimmed.length > 0) {
+          arr = trimmed.split(",");
+        }
+      }
+      const cleaned = arr
+        .map(item => String(item || "").trim().toLowerCase())
+        .filter(id => validIds.has(id));
+      return Array.from(new Set(cleaned));
     }
 
     // =========================================================================
@@ -1701,9 +1751,11 @@
       deviceId: getOrCreateDeviceId(),
       session: null,
       adminPreviewAsUser: false,
+      adminPreviewTargetUser: "",
       adminUsersCache: [],
       selectedAdminUsername: null,
-      gamesSyncTimer: null,
+      userPollTimer: null,
+      isSyncingUserGames: false,
       pendingVerifyUser: "",
       pendingVerifyEmail: "",
       players: [],
@@ -1717,7 +1769,7 @@
       isSpinning: false
     };
 
-    const APPS_SCRIPT_CODE_GS = `const SPREADSHEET_TITLE = "Base_de_Datos_BORAXO";
+    const APPS_SCRIPT_CODE_GS = const SPREADSHEET_TITLE =  "Base_de_Datos_BORAXO";
 const SHEET_USERS = "Usuarios";
 const SHEET_CODES = "Codigos";
 const SENDER_ALIAS = "BORAXO-CLUB";
@@ -1778,10 +1830,27 @@ function genCode5_() {
   return String(Math.floor(10000 + Math.random() * 90000));
 }
 
+function parseGamesList_(raw) {
+  if (Array.isArray(raw)) {
+    return raw.map(x => String(x || "").trim().toLowerCase()).filter(Boolean);
+  }
+  const str = String(raw || "").trim();
+  if (!str) return [];
+  if (str.charAt(0) === "[") {
+    try {
+      const parsed = JSON.parse(str);
+      if (Array.isArray(parsed)) {
+        return parsed.map(x => String(x || "").trim().toLowerCase()).filter(Boolean);
+      }
+    } catch (e) {}
+  }
+  return str.split(",").map(x => x.trim().toLowerCase()).filter(Boolean);
+}
+
 function sendMailBoraxo_(email, username, code, senderName) {
   const alias = senderName || SENDER_ALIAS;
   const subject = "🔐 [" + alias + "] Código de verificación: " + code;
-  const htmlBody = \`
+  const htmlBody = \
     <div style="font-family:Arial,sans-serif;background:#0d0a1a;color:#ffffff;padding:24px;border-radius:16px;max-width:480px;margin:auto;">
       <h2 style="color:#ff2e93;margin-top:0;">🍻 \${alias}</h2>
       <p>Hola <strong>\${username}</strong>,</p>
@@ -1823,8 +1892,21 @@ function isSuper_(u, p) {
   return SUPERUSERS[k] && SUPERUSERS[k] === String(p || "").trim();
 }
 
-function doGet() {
+function doGet(e) {
   const sheet = getUsersSheet_();
+  const qUser = e && e.parameter ? String(e.parameter.username || "").trim() : "";
+  if (qUser) {
+    const row = findUserRow_(sheet, qUser);
+    if (row === -1) return jsonOut_({ status: "error", message: "Usuario no encontrado." });
+    const r = sheet.getRange(row, 1, 1, 11).getValues()[0];
+    return jsonOut_({
+      status: "ok",
+      username: r[0],
+      email: r[2],
+      userStatus: r[4],
+      games: parseGamesList_(r[8])
+    });
+  }
   return jsonOut_({ status: "ok", service: SENDER_ALIAS, users: Math.max(0, sheet.getLastRow() - 1) });
 }
 
@@ -1838,6 +1920,22 @@ function doPost(e) {
 
     if (action === "ping") {
       return jsonOut_({ status: "ok", message: "Conectado a Google Sheets y Gmail (" + alias + ")" });
+    }
+
+    if (action === "get_user" || action === "sync_user" || action === "get_user_games") {
+      const username = String(body.username || "").trim();
+      const row = findUserRow_(sheet, username);
+      if (row === -1) return jsonOut_({ status: "error", message: "Usuario no encontrado." });
+      const r = sheet.getRange(row, 1, 1, 11).getValues()[0];
+      return jsonOut_({
+        status: "ok",
+        username: r[0],
+        email: r[2],
+        userStatus: String(r[4]).trim(),
+        verified: String(r[6]).trim(),
+        deviceToken: String(r[7]).trim(),
+        games: parseGamesList_(r[8])
+      });
     }
 
     if (action === "test_email") {
@@ -1864,12 +1962,12 @@ function doPost(e) {
       const email = String(r[2]).trim();
       const verified = String(r[6]).trim();
       const savedDev = String(r[7]).trim();
-      let games = [];
-      try { games = JSON.parse(r[8] || "[]"); } catch (err) {}
+      const games = parseGamesList_(r[8]);
 
       if (verified !== "SI" || !savedDev || !deviceToken || savedDev !== deviceToken) {
         const code = genCode5_();
         sheet.getRange(row, 6).setValue(code);
+        SpreadsheetApp.flush();
         codesSheet.appendRow([new Date().toISOString(), r[0], email, code, deviceToken || "NUEVO", "PENDIENTE"]);
         sendMailBoraxo_(email, r[0], code, alias);
         return jsonOut_({
@@ -1881,6 +1979,7 @@ function doPost(e) {
       }
 
       sheet.getRange(row, 11).setValue(new Date().toISOString());
+      SpreadsheetApp.flush();
       return jsonOut_({ status: "ok", role: "user", username: r[0], email: email, games: games });
     }
 
@@ -1891,6 +1990,7 @@ function doPost(e) {
       const r = sheet.getRange(row, 1, 1, 11).getValues()[0];
       const code = genCode5_();
       sheet.getRange(row, 6).setValue(code);
+      SpreadsheetApp.flush();
       codesSheet.appendRow([new Date().toISOString(), r[0], r[2], code, body.deviceToken || "", "REENVIADO"]);
       sendMailBoraxo_(String(r[2]).trim(), r[0], code, alias);
       return jsonOut_({ status: "ok", message: "Código enviado como " + alias + " a " + r[2] });
@@ -1906,11 +2006,11 @@ function doPost(e) {
       if (String(r[4]).trim() === "SUSPENDIDO") return jsonOut_({ status: "error", message: "Cuenta suspendida." });
       if (String(r[5]).trim() !== code) return jsonOut_({ status: "error", message: "Código de 5 dígitos incorrecto." });
 
-      let games = [];
-      try { games = JSON.parse(r[8] || "[]"); } catch (err) {}
+      const games = parseGamesList_(r[8]);
       sheet.getRange(row, 7).setValue("SI");
       sheet.getRange(row, 8).setValue(devId);
       sheet.getRange(row, 11).setValue(new Date().toISOString());
+      SpreadsheetApp.flush();
       codesSheet.appendRow([new Date().toISOString(), r[0], r[2], code, devId, "VERIFICADO"]);
 
       return jsonOut_({ status: "ok", role: "user", username: r[0], email: r[2], deviceToken: devId, games: games });
@@ -1924,13 +2024,11 @@ function doPost(e) {
       const last = sheet.getLastRow();
       if (last < 2) return jsonOut_({ status: "ok", users: [] });
       const rows = sheet.getRange(2, 1, last - 1, 11).getValues();
-      const users = rows.map(r => {
-        let g = []; try { g = JSON.parse(r[8] || "[]"); } catch (e) {}
-        return {
-          username: r[0], password: r[1], email: r[2], label: r[3], status: r[4],
-          code5: r[5], verified: r[6], deviceToken: r[7], games: g, createdAt: r[9], lastAccess: r[10]
-        };
-      });
+      const users = rows.map(r => ({
+        username: r[0], password: r[1], email: r[2], label: r[3], status: r[4],
+        code5: r[5], verified: r[6], deviceToken: r[7], games: parseGamesList_(r[8]),
+        createdAt: r[9], lastAccess: r[10]
+      }));
       return jsonOut_({ status: "ok", users: users });
     }
 
@@ -1939,11 +2037,12 @@ function doPost(e) {
       const password = String(body.password || "").trim();
       const email = String(body.email || "").trim();
       const label = String(body.label || "Cliente BORAXO").trim();
-      const games = Array.isArray(body.games) ? body.games : [];
+      const games = parseGamesList_(body.games || body.gamesCsv || []);
       if (!username || !password || !email) return jsonOut_({ status: "error", message: "Completa usuario, contraseña y correo." });
       if (findUserRow_(sheet, username) !== -1) return jsonOut_({ status: "error", message: "Ese usuario ya existe." });
       const code5 = genCode5_();
       sheet.appendRow([username, password, email, label, "ACTIVO", code5, "NO", "", JSON.stringify(games), new Date().toISOString(), ""]);
+      SpreadsheetApp.flush();
       codesSheet.appendRow([new Date().toISOString(), username, email, code5, "", "CREADO"]);
       sendMailBoraxo_(email, username, code5, alias);
       return jsonOut_({ status: "ok", message: "Usuario creado y código enviado como " + alias, code5: code5 });
@@ -1957,6 +2056,7 @@ function doPost(e) {
       sheet.getRange(row, 6).setValue(newCode);
       sheet.getRange(row, 7).setValue("NO");
       sheet.getRange(row, 8).setValue("");
+      SpreadsheetApp.flush();
       sendMailBoraxo_(String(r[2]).trim(), r[0], newCode, alias);
       return jsonOut_({ status: "ok", message: "Dispositivo desvinculado y nuevo código enviado como " + alias });
     }
@@ -1965,14 +2065,20 @@ function doPost(e) {
       const row = findUserRow_(sheet, body.username);
       if (row === -1) return jsonOut_({ status: "error", message: "Usuario no encontrado." });
       if (body.status) sheet.getRange(row, 5).setValue(body.status);
-      if (Array.isArray(body.games)) sheet.getRange(row, 9).setValue(JSON.stringify(body.games));
-      return jsonOut_({ status: "ok", message: "Cambios guardados." });
+      if (Array.isArray(body.games) || typeof body.gamesCsv === "string") {
+        const cleanGames = parseGamesList_(Array.isArray(body.games) ? body.games : body.gamesCsv);
+        sheet.getRange(row, 9).setValue(JSON.stringify(cleanGames));
+      }
+      SpreadsheetApp.flush();
+      const updated = parseGamesList_(sheet.getRange(row, 9).getValue());
+      return jsonOut_({ status: "ok", message: "Cambios guardados.", games: updated });
     }
 
     if (action === "delete_user") {
       const row = findUserRow_(sheet, body.username);
       if (row === -1) return jsonOut_({ status: "error", message: "Usuario no encontrado." });
       sheet.deleteRow(row);
+      SpreadsheetApp.flush();
       return jsonOut_({ status: "ok", message: "Usuario eliminado." });
     }
 
@@ -1980,7 +2086,7 @@ function doPost(e) {
   } catch (err) {
     return jsonOut_({ status: "error", message: err.message });
   }
-}`;
+};
 
     // =========================================================================
     // 5. NAVEGACIÓN, LINKS WHATSAPP Y CONEXIÓN BACKEND
@@ -2009,6 +2115,12 @@ function doPost(e) {
 
       const isUserView = (viewId === "viewLobby" || viewId === "viewArena");
       document.getElementById("waFloatingBtn").classList.toggle("hidden", !isUserView);
+
+      if (isUserView) {
+        startUserGamesPolling();
+      } else {
+        stopUserGamesPolling();
+      }
     }
 
     function stopAllTimers() {
@@ -2035,7 +2147,121 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // 6. CONTROLES SUPERIORES (SONIDO, MODO TV, ALTERNAR VISTA ADMIN/USUARIO)
+    // 6. SINCRONIZACIÓN EN TIEMPO REAL DE JUEGOS DEL USUARIO (ADMIN <-> USUARIO)
+    // =========================================================================
+    function getSyncTargetUsername() {
+      if (!state.session) return "";
+      if (state.session.role === "superadmin" && state.adminPreviewAsUser) {
+        return state.adminPreviewTargetUser || "";
+      }
+      return state.session.username || "";
+    }
+
+    async function syncUserGamesFromServer(silent = true) {
+      const targetUsername = getSyncTargetUsername();
+      if (!targetUsername || state.isSyncingUserGames) return;
+
+      const statusPill = document.getElementById("userSyncStatusPill");
+      state.isSyncingUserGames = true;
+      if (statusPill && !silent) {
+        statusPill.className = "status-pill status-warn";
+        statusPill.textContent = "Actualizando...";
+      }
+
+      try {
+        const res = await callBackend({
+          action: "get_user",
+          username: targetUsername
+        });
+
+        if (res && res.status === "ok") {
+          const freshGames = normalizeGamesArray(res.games);
+
+          if (res.userStatus === "SUSPENDIDO" && state.session.role !== "superadmin") {
+            showToast("⛔ Tu cuenta ha sido bloqueada por el administrador.");
+            document.getElementById("btnLogout").click();
+            return;
+          }
+
+          if (state.session.role === "superadmin" && state.adminPreviewAsUser) {
+            const cached = state.adminUsersCache.find(u => String(u.username).toUpperCase() === targetUsername.toUpperCase());
+            const prevGames = cached ? normalizeGamesArray(cached.games) : [];
+            if (cached) cached.games = freshGames;
+            renderGamesGrid();
+            if (!silent || JSON.stringify(prevGames) !== JSON.stringify(freshGames)) {
+              if (!silent) showToast(`✅ Juegos sincronizados (${freshGames.length}/7)`);
+            }
+          } else {
+            const prevGames = normalizeGamesArray(state.session.games);
+            const changed = JSON.stringify(prevGames) !== JSON.stringify(freshGames);
+            state.session.games = freshGames;
+            localStorage.setItem("boraxo_session", JSON.stringify(state.session));
+
+            if (changed) {
+              renderGamesGrid();
+              if (state.activeGameId && !freshGames.includes(state.activeGameId)) {
+                stopAllTimers();
+                state.activeGameId = null;
+                switchView("viewLobby");
+                showToast("🔒 El administrador actualizó tus juegos y desactivó esta sala.");
+              } else {
+                showToast(`🔄 ¡Tus juegos se actualizaron! (${freshGames.length} activos)`);
+              }
+            } else if (!silent) {
+              renderGamesGrid();
+              showToast(`✅ Catálogo al día (${freshGames.length} juegos activos)`);
+            }
+          }
+
+          if (statusPill) {
+            statusPill.className = "status-pill status-ok";
+            statusPill.textContent = "Sincronizado ✓";
+          }
+        } else if (statusPill && !silent) {
+          statusPill.className = "status-pill status-warn";
+          statusPill.textContent = "Sin cambios";
+        }
+      } catch (err) {
+        if (statusPill) {
+          statusPill.className = "status-pill status-warn";
+          statusPill.textContent = "Modo local";
+        }
+        if (!silent) showToast("⚠️ " + err.message);
+      } finally {
+        state.isSyncingUserGames = false;
+      }
+    }
+
+    function startUserGamesPolling() {
+      stopUserGamesPolling();
+      state.userPollTimer = setInterval(() => {
+        if (!document.hidden && state.session) {
+          syncUserGamesFromServer(true);
+        }
+      }, 6000);
+    }
+
+    function stopUserGamesPolling() {
+      if (state.userPollTimer) {
+        clearInterval(state.userPollTimer);
+        state.userPollTimer = null;
+      }
+    }
+
+    window.addEventListener("focus", () => {
+      if (state.session && (document.getElementById("viewLobby").classList.contains("active") || document.getElementById("viewArena").classList.contains("active"))) {
+        syncUserGamesFromServer(true);
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && state.session && (document.getElementById("viewLobby").classList.contains("active") || document.getElementById("viewArena").classList.contains("active"))) {
+        syncUserGamesFromServer(true);
+      }
+    });
+
+    // =========================================================================
+    // 7. CONTROLES SUPERIORES (SONIDO, MODO TV, ALTERNAR VISTA ADMIN/USUARIO)
     // =========================================================================
     document.getElementById("btnSoundToggle").addEventListener("click", () => {
       SoundFX.enabled = !SoundFX.enabled;
@@ -2068,7 +2294,7 @@ function doPost(e) {
     });
 
     // =========================================================================
-    // 7. AUTENTICACIÓN Y VERIFICACIÓN DE DISPOSITIVO (BORAXO-CLUB)
+    // 8. AUTENTICACIÓN Y VERIFICACIÓN DE DISPOSITIVO (BORAXO-CLUB)
     // =========================================================================
     document.getElementById("formLogin").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -2135,7 +2361,7 @@ function doPost(e) {
             password: data.role === "superadmin" ? password : "",
             email: data.email || "",
             deviceId: state.deviceId,
-            games: Array.isArray(data.games) ? data.games : []
+            games: normalizeGamesArray(data.games)
           };
           localStorage.setItem("boraxo_session", JSON.stringify(state.session));
           SoundFX.welcome();
@@ -2199,7 +2425,7 @@ function doPost(e) {
             username: data.username,
             email: data.email || state.pendingVerifyEmail || "",
             deviceId: boundDevice,
-            games: Array.isArray(data.games) ? data.games : []
+            games: normalizeGamesArray(data.games)
           };
           localStorage.setItem("boraxo_session", JSON.stringify(state.session));
           document.getElementById("verifyBox").classList.add("hidden");
@@ -2249,6 +2475,7 @@ function doPost(e) {
 
     document.getElementById("btnLogout").addEventListener("click", () => {
       stopAllTimers();
+      stopUserGamesPolling();
       state.session = null;
       state.adminPreviewAsUser = false;
       localStorage.removeItem("boraxo_session");
@@ -2259,7 +2486,7 @@ function doPost(e) {
     });
 
     // =========================================================================
-    // 8. PANEL DE SUPERUSUARIO (CONFIGURACIÓN, LISTA COMPACTA Y DETALLE 1-A-1)
+    // 9. PANEL DE SUPERUSUARIO (CONFIGURACIÓN, LISTA COMPACTA Y DETALLE 1-A-1)
     // =========================================================================
     function renderAdminGameCheckboxes() {
       const container = document.getElementById("newUserGamesChecks");
@@ -2400,6 +2627,7 @@ function doPost(e) {
           email,
           label,
           games: checkedGames,
+          gamesCsv: checkedGames.join(","),
           senderName: "BORAXO-CLUB",
           fromAlias: "BORAXO-CLUB"
         });
@@ -2438,12 +2666,12 @@ function doPost(e) {
       users.forEach(u => {
         const isVerified = u.verified === "SI" && u.deviceToken;
         const isSuspended = u.status === "SUSPENDIDO";
-        const gamesCount = Array.isArray(u.games) ? u.games.length : 0;
+        const gamesCount = normalizeGamesArray(u.games).length;
 
         const row = document.createElement("div");
         row.className = "user-compact-row";
         row.dataset.openUser = u.username;
-        row.innerHTML = `
+        row.innerHTML = 
           <div class="user-compact-info">
             <div class="user-compact-title">
               <span>👤 ${escapeHtml(u.username)}</span>
@@ -2463,7 +2691,7 @@ function doPost(e) {
           <button type="button" class="btn-manage-user" data-open-user="${escapeHtml(u.username)}">
             Gestionar ›
           </button>
-        `;
+        ;
         listEl.appendChild(row);
       });
     }
@@ -2483,7 +2711,10 @@ function doPost(e) {
           return;
         }
 
-        state.adminUsersCache = res.users || [];
+        state.adminUsersCache = (res.users || []).map(u => ({
+          ...u,
+          games: normalizeGamesArray(u.games)
+        }));
         renderCompactUsersList();
 
         if (state.selectedAdminUsername) {
@@ -2544,11 +2775,12 @@ function doPost(e) {
 
       const isVerified = u.verified === "SI" && u.deviceToken;
       const isSuspended = u.status === "SUSPENDIDO";
-      const userGames = Array.isArray(u.games) ? u.games : [];
+      const userGames = normalizeGamesArray(u.games);
+      u.games = userGames;
 
       const togglesHtml = GAMES_DB.map(g => {
         const isOn = userGames.includes(g.id);
-        return `
+        return 
           <button
             type="button"
             class="game-toggle-btn ${isOn ? "enabled" : ""}"
@@ -2558,10 +2790,10 @@ function doPost(e) {
             <span>${g.icon} ${escapeHtml(g.name)}</span>
             <span class="game-toggle-badge">${isOn ? "✓ Activo" : "+ Activar"}</span>
           </button>
-        `;
+        ;
       }).join("");
 
-      bodyEl.innerHTML = `
+      bodyEl.innerHTML = 
         <div class="detail-meta-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <div style="font-size:1.15rem; font-weight:900;">👤 ${escapeHtml(u.username)}</div>
@@ -2600,40 +2832,42 @@ function doPost(e) {
           </button>
           <button type="button" class="btn btn-secondary btn-sm" data-detail-act="delete">🗑️ Eliminar Usuario</button>
         </div>
-      `;
+      ;
     }
 
-    function scheduleOptimisticGamesSync(username, previousGames) {
-      setDetailSyncStatus("saving", "Guardando...");
-      clearTimeout(state.gamesSyncTimer);
+    async function persistUserGamesImmediately(username, newGames, previousGames) {
+      setDetailSyncStatus("saving", "Guardando en Sheets...");
+      const userObj = state.adminUsersCache.find(u => String(u.username).toUpperCase() === username.toUpperCase());
+      if (!userObj) return;
 
-      state.gamesSyncTimer = setTimeout(async () => {
-        const userObj = state.adminUsersCache.find(u => String(u.username).toUpperCase() === username.toUpperCase());
-        if (!userObj) return;
+      try {
+        const res = await callBackend({
+          action: "update_user",
+          adminUser: state.session.username,
+          adminPass: state.session.password,
+          username,
+          games: newGames,
+          gamesCsv: newGames.join(",")
+        });
 
-        try {
-          const res = await callBackend({
-            action: "update_user",
-            adminUser: state.session.username,
-            adminPass: state.session.password,
-            username,
-            games: userObj.games
-          });
-
-          if (res.status === "ok") {
-            setDetailSyncStatus("saved", "Guardado ✓");
-          } else {
-            throw new Error(res.message || "Error al guardar");
+        if (res && res.status === "ok") {
+          if (Array.isArray(res.games)) {
+            userObj.games = normalizeGamesArray(res.games);
           }
-        } catch (err) {
-          userObj.games = previousGames;
-          if (state.selectedAdminUsername === username) {
-            renderUserDetailView(username);
-          }
-          setDetailSyncStatus("error", "Error — Revertido");
-          showToast("⚠️ No se pudo guardar en Sheets: " + err.message);
+          setDetailSyncStatus("saved", "Guardado en Sheets ✓");
+          renderCompactUsersList();
+        } else {
+          throw new Error(res?.message || "No se pudo guardar en Google Sheets.");
         }
-      }, 320);
+      } catch (err) {
+        userObj.games = previousGames;
+        if (state.selectedAdminUsername === username) {
+          renderUserDetailView(username);
+        }
+        renderCompactUsersList();
+        setDetailSyncStatus("error", "Error — Revertido");
+        showToast("⚠️ Error al guardar juegos: " + err.message);
+      }
     }
 
     document.getElementById("adminUserDetailBody").addEventListener("click", async (e) => {
@@ -2646,21 +2880,23 @@ function doPost(e) {
       if (!userObj) return;
 
       if (act === "toggle_game" || act === "enable_all" || act === "disable_all") {
-        const previousGames = [...(userObj.games || [])];
+        const previousGames = [...normalizeGamesArray(userObj.games)];
+        let nextGames = [...previousGames];
 
         if (act === "toggle_game") {
           const gameId = btn.dataset.game;
-          const exists = userObj.games.includes(gameId);
-          userObj.games = exists ? userObj.games.filter(id => id !== gameId) : [...userObj.games, gameId];
+          const exists = nextGames.includes(gameId);
+          nextGames = exists ? nextGames.filter(id => id !== gameId) : [...nextGames, gameId];
         } else if (act === "enable_all") {
-          userObj.games = GAMES_DB.map(g => g.id);
+          nextGames = GAMES_DB.map(g => g.id);
         } else if (act === "disable_all") {
-          userObj.games = [];
+          nextGames = [];
         }
 
+        userObj.games = nextGames;
         SoundFX.cardFlip();
         renderUserDetailView(username);
-        scheduleOptimisticGamesSync(username, previousGames);
+        await persistUserGamesImmediately(username, nextGames, previousGames);
         return;
       }
 
@@ -2724,6 +2960,7 @@ function doPost(e) {
           setDetailSyncStatus("saved", "Guardado ✓");
           showToast("✅ " + res.message);
           renderUserDetailView(username);
+          renderCompactUsersList();
         } else {
           setDetailSyncStatus("error", "Error");
           showToast("❌ " + (res?.message || "No se pudo completar."));
@@ -2737,9 +2974,46 @@ function doPost(e) {
     });
 
     // =========================================================================
-    // 9. LOBBY DE USUARIO (ACTIVOS ARRIBA / BLOQUEADOS ABAJO CON WHATSAPP)
+    // 10. LOBBY DE USUARIO (ACTIVOS ARRIBA / BLOQUEADOS ABAJO CON WHATSAPP)
     // =========================================================================
-    function enterUserLobby() {
+    function populateAdminPreviewSelector() {
+      const bar = document.getElementById("adminPreviewBar");
+      const sel = document.getElementById("adminPreviewUserSelect");
+      if (!bar || !sel) return;
+
+      if (state.session?.role === "superadmin" && state.adminPreviewAsUser) {
+        bar.classList.remove("hidden");
+        const users = state.adminUsersCache || [];
+        let html = `<option value="">Demo Superusuario (2 activos / 5 bloqueados)</option>`;
+        users.forEach(u => {
+          const gCount = normalizeGamesArray(u.games).length;
+          html += `<option value="${escapeHtml(u.username)}">👤 ${escapeHtml(u.username)} (${gCount}/7 juegos)</option>`;
+        });
+        sel.innerHTML = html;
+        if (state.adminPreviewTargetUser && users.some(u => u.username === state.adminPreviewTargetUser)) {
+          sel.value = state.adminPreviewTargetUser;
+        } else {
+          state.adminPreviewTargetUser = "";
+          sel.value = "";
+        }
+      } else {
+        bar.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("adminPreviewUserSelect").addEventListener("change", async (e) => {
+      state.adminPreviewTargetUser = e.target.value;
+      renderGamesGrid();
+      if (state.adminPreviewTargetUser) {
+        await syncUserGamesFromServer(false);
+      }
+    });
+
+    document.getElementById("btnManualSyncUserGames").addEventListener("click", () => {
+      syncUserGamesFromServer(false);
+    });
+
+    async function enterUserLobby() {
       document.getElementById("userBadge").textContent = "🍻 " + state.session.username;
       document.getElementById("btnLogout").classList.remove("hidden");
 
@@ -2747,8 +3021,10 @@ function doPost(e) {
       if (state.session.role === "superadmin") {
         switchBtn.classList.remove("hidden");
         switchBtn.textContent = "🛡️ Vista Admin";
+        populateAdminPreviewSelector();
       } else {
         switchBtn.classList.add("hidden");
+        document.getElementById("adminPreviewBar").classList.add("hidden");
       }
 
       if (state.players.length === 0) {
@@ -2758,6 +3034,9 @@ function doPost(e) {
       renderPlayers();
       renderGamesGrid();
       switchView("viewLobby");
+
+      // Sincroniza inmediatamente con Google Sheets para traer cambios recientes del Admin
+      await syncUserGamesFromServer(true);
     }
 
     const playerInput = document.getElementById("playerNameInput");
@@ -2806,9 +3085,21 @@ function doPost(e) {
       ownedGrid.innerHTML = "";
       lockedGrid.innerHTML = "";
 
-      let allowed = Array.isArray(state.session?.games) ? state.session.games : [];
+      let allowed = normalizeGamesArray(state.session?.games);
+      let displayUser = state.session?.username || "Jugador";
+      let displayEmail = state.session?.email || "sin correo";
+
       if (state.session?.role === "superadmin" && state.adminPreviewAsUser) {
-        allowed = ["yo_nunca", "verdad_reto"]; // Muestra 2 activos arriba y 5 por adquirir abajo en vista previa
+        if (state.adminPreviewTargetUser) {
+          const targetObj = state.adminUsersCache.find(u => u.username === state.adminPreviewTargetUser);
+          if (targetObj) {
+            allowed = normalizeGamesArray(targetObj.games);
+            displayUser = targetObj.username;
+            displayEmail = targetObj.email || "sin correo";
+          }
+        } else {
+          allowed = ["yo_nunca", "verdad_reto"];
+        }
       }
 
       const ownedGames = GAMES_DB.filter(g => allowed.includes(g.id));
@@ -2817,20 +3108,17 @@ function doPost(e) {
       document.getElementById("ownedGamesCount").textContent = ownedGames.length;
       document.getElementById("lockedGamesCount").textContent = lockedGames.length;
 
-      const uName = state.session?.username || "Jugador";
-      const uEmail = state.session?.email || "sin correo";
-
       if (ownedGames.length === 0) {
-        ownedGrid.innerHTML = `
+        ownedGrid.innerHTML = 
           <div style="grid-column:1/-1; background:rgba(255,255,255,0.04); border:1px dashed var(--border-soft); border-radius:14px; padding:16px; text-align:center; color:var(--text-muted); font-size:0.88rem;">
             Aún no tienes juegos activados en tu cuenta. Solicita tu primer juego en la sección de abajo. 👇
           </div>
-        `;
+        ;
       } else {
         ownedGames.forEach(game => {
           const card = document.createElement("div");
           card.className = "game-card";
-          card.innerHTML = `
+          card.innerHTML = 
             <div>
               <div class="game-card-top">
                 <span class="game-badge">✅ Activo</span>
@@ -2842,7 +3130,7 @@ function doPost(e) {
             <div style="margin-top:8px;">
               <button type="button" class="btn btn-primary btn-sm" style="width:100%;">▶ Jugar Ahora</button>
             </div>
-          `;
+          ;
           card.addEventListener("click", () => startGame(game.id));
           ownedGrid.appendChild(card);
         });
@@ -2853,12 +3141,12 @@ function doPost(e) {
       } else {
         lockedSection.classList.remove("hidden");
         lockedGames.forEach(game => {
-          const waGameMsg = `Hola! Soy el usuario *${uName}* (${uEmail}) en BORAXO y quiero adquirir/desbloquear el juego *${game.name}*.`;
+          const waGameMsg = `Hola! Soy el usuario *${displayUser}* (${displayEmail}) en BORAXO y quiero adquirir/desbloquear el juego *${game.name}*.`;
           const waUrl = buildWhatsAppUrl(waGameMsg);
 
           const card = document.createElement("div");
           card.className = "game-card locked";
-          card.innerHTML = `
+          card.innerHTML = 
             <div>
               <div class="game-card-top">
                 <span class="game-badge">🔒 Por adquirir</span>
@@ -2872,7 +3160,7 @@ function doPost(e) {
                 💬 Adquirir por WhatsApp
               </a>
             </div>
-          `;
+          ;
           card.addEventListener("click", (e) => {
             if (e.target.closest("[data-wa-link]")) {
               e.stopPropagation();
@@ -2887,7 +3175,7 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // 10. ARENA DE JUEGO + FILTRADO INTRA-JUEGO ("TODOS LOS MODOS")
+    // 11. ARENA DE JUEGO + FILTRADO INTRA-JUEGO ("TODOS LOS MODOS")
     // =========================================================================
     function getLevelLabel(lvl) {
       return {
@@ -2956,7 +3244,6 @@ function doPost(e) {
       }
     }
 
-    // Cambio de intensidad en vivo DENTRO de la arena de juego
     document.getElementById("intensityGroup").addEventListener("click", (e) => {
       const btn = e.target.closest(".level-btn");
       if (!btn) return;
@@ -3045,7 +3332,7 @@ function doPost(e) {
       else if (game.type === "dilemma") {
         const optA = escapeHtml(formatPromptText(entry.item.a));
         const optB = escapeHtml(formatPromptText(entry.item.b));
-        body.innerHTML = `
+        body.innerHTML = 
           <div class="dilemma-grid">
             <button type="button" class="dilemma-option" data-opt="A"><strong>🅰️ OPCIÓN A:</strong><br>${optA}</button>
             <button type="button" class="dilemma-option" data-opt="B"><strong>🅱️ OPCIÓN B:</strong><br>${optB}</button>
@@ -3053,7 +3340,7 @@ function doPost(e) {
           <div id="dilemmaVoteMsg" style="margin-top:12px; font-size:0.86rem; color:var(--accent-cyan); font-weight:700;">
             A la cuenta de 3 todos señalan A (izquierda) o B (derecha).
           </div>
-        `;
+        ;
         subnote.textContent = "La minoría toma 2 sorbos (o gira la ruleta si hay empate).";
         body.querySelectorAll(".dilemma-option").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -3067,25 +3354,25 @@ function doPost(e) {
       }
       else if (game.type === "king") {
         const cardData = entry.item;
-        body.innerHTML = `
+        body.innerHTML = 
           <div class="king-card-box ${cardData.color === "red" ? "red" : ""}">
             <div style="font-size:1.3rem;">${cardData.rank}${cardData.suit}</div>
             <div style="font-size:2.4rem;">${cardData.suit}</div>
             <div style="font-size:1.3rem; align-self:flex-end;">${cardData.rank}${cardData.suit}</div>
           </div>
           <div class="card-prompt" style="font-size:1.2rem;">${escapeHtml(formatPromptText(cardData.text))}</div>
-        `;
+        ;
         subnote.textContent = `Carta sacada por ${p1}`;
       }
       else if (game.type === "bomb") {
         let hiddenSeconds = Math.floor(Math.random() * 17) + 12;
-        body.innerHTML = `
+        body.innerHTML = 
           <div class="bomb-icon" id="bombVisual">💣</div>
           <div class="card-prompt" style="margin-bottom:8px;">${escapeHtml(entry.item)}</div>
           <div id="bombStatusText" style="color:var(--accent-gold); font-weight:700;">
             ¡Di una respuesta y pasa el celular al siguiente rápido!
           </div>
-        `;
+        ;
         subnote.textContent = "Mecha encendida... nadie sabe cuándo explota.";
         state.bombTimerId = setInterval(() => {
           hiddenSeconds--;
@@ -3106,7 +3393,7 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // 11. RULETA DE CASTIGO EXPRESS
+    // 12. RULETA DE CASTIGO EXPRESS
     // =========================================================================
     const rouletteModal = document.getElementById("rouletteModal");
     const rouletteWheel = document.getElementById("rouletteWheel");
@@ -3147,7 +3434,7 @@ function doPost(e) {
     });
 
     // =========================================================================
-    // 12. ARRANQUE INICIAL DE LA APLICACIÓN
+    // 13. ARRANQUE INICIAL DE LA APLICACIÓN
     // =========================================================================
     (function boot() {
       updateWhatsAppLinks();
@@ -3164,6 +3451,7 @@ function doPost(e) {
             const verifiedMap = getVerifiedAccountsMap();
             const entry = verifiedMap[String(parsed.username).toUpperCase()];
             if (entry && entry.deviceId === state.deviceId) {
+              parsed.games = normalizeGamesArray(parsed.games);
               state.session = parsed;
               enterUserLobby();
               return;
