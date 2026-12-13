@@ -431,7 +431,7 @@
     }
 
     .detail-meta-card {
-      background: rgba(11, 11, 20, 0.85);
+      background: rgba(13, 10, 26, 0.85);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
       padding: 12px;
@@ -440,6 +440,99 @@
       gap: 8px;
       margin-bottom: 14px;
       font-size: 0.84rem;
+    }
+
+    /* SECCIONES ORDENADAS EN VISTA USUARIO (ACTIVOS ARRIBA, POR ADQUIRIR ABAJO) */
+    .user-catalog-section {
+      margin-top: 14px;
+    }
+
+    .catalog-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .wa-promo-banner {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.16), rgba(18, 140, 126, 0.22));
+      border: 1.5px solid rgba(37, 211, 102, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* SELECTOR INTRA-JUEGO DE NIVELES DE INTENSIDAD */
+    .intra-intensity-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: rgba(13, 10, 26, 0.78);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 10px;
+    }
+    @media (min-width: 560px) {
+      .intra-intensity-bar { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .intra-level-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .intra-level-btn.active {
+      background: linear-gradient(135deg, rgba(255, 46, 147, 0.25), rgba(0, 240, 255, 0.18));
+      border-color: var(--accent-pink);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(255, 46, 147, 0.35);
+    }
+
+    .inline-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      line-height: 1.4;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: #e0f2fe;
+    }
+    .inline-feedback.err {
+      background: rgba(255, 59, 92, 0.15);
+      border-color: var(--accent-danger);
+      color: #fecdd3;
+    }
+    .inline-feedback.ok {
+      background: rgba(6, 214, 160, 0.15);
+      border-color: var(--accent-green);
+      color: #a7f3d0;
     }
 
     .user-games-1on1-box {
@@ -942,9 +1035,9 @@
           </button>
         </form>
 
-        <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-soft); display:flex; flex-direction:column; gap:8px;">
-          <button type="button" id="btnDemoUserAccess" class="btn btn-cyan" style="width:100%;">
-            🎮 Entrar en Modo Demo (Vista Usuario)
+        <div id="loginFeedbackBox" class="inline-feedback hidden"></div>
+
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-soft); display:flex; flex-direction:column; gap:8px;">
           </button>
           <a id="btnWhatsAppRequest" href="https://wa.me/51999999999?text=Hola,%20quiero%20solicitar%20mi%20acceso%20a%20BORAXO" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
             💬 Solicitar Cuenta / Acceso por WhatsApp
@@ -965,13 +1058,15 @@
             <input type="text" id="verifyCodeInput" placeholder="12345" maxlength="5" inputmode="numeric" style="text-align:center; font-size:1.5rem; letter-spacing:8px; font-weight:900;" required />
           </div>
           <button type="submit" id="btnVerifySubmit" class="btn btn-primary" style="width:100%;">
-            ✅ Verificar y Vincular Dispositivo
+            ✅ Verificar y Vincular Navegador
           </button>
         </form>
 
+        <div id="verifyFeedbackBox" class="inline-feedback hidden"></div>
+
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
           <a href="https://mail.google.com/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">📧 Abrir Gmail</a>
-          <button type="button" id="btnUserResendCode" class="btn btn-cyan btn-sm">🔄 Reenviar código</button>
+          <button type="button" id="btnUserResendCode" class="btn btn-cyan btn-sm">🔄 Enviar / Reenviar código</button>
         </div>
 
         <button type="button" id="btnCancelVerify" class="btn btn-secondary btn-sm" style="width:100%; margin-top:10px;">
@@ -1001,14 +1096,14 @@
             <label for="adminWhatsappInput">WhatsApp Ventas (ej. 51987654321)</label>
             <input type="tel" id="adminWhatsappInput" placeholder="51987654321" />
           </div>
-        </div>
-
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:8px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:8px;">
           <button type="button" id="btnSaveConfig" class="btn btn-primary btn-sm">💾 Guardar Config</button>
           <button type="button" id="btnTestConn" class="btn btn-cyan btn-sm">🔌 Probar Conexión</button>
           <button type="button" id="btnTestEmail" class="btn btn-secondary btn-sm">📧 Correo Prueba</button>
-          <button type="button" id="btnGoLobbyFromAdmin" class="btn btn-green btn-sm">🎮 Vista Usuario</button>
+          <button type="button" id="btnGoLobbyFromAdmin" class="btn btn-green btn-sm">🎮 Probar Vista Usuario</button>
         </div>
+
+        <div id="adminConnFeedback" class="inline-feedback hidden"></div>
 
         <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border-soft);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -1057,9 +1152,11 @@
             </div>
 
             <button type="submit" id="btnCreateUserSubmit" class="btn btn-primary" style="width:100%; margin-top:6px;">
-              📩 Crear Usuario y Enviar Código como BORAXO-CLUB
+              📩 Crear Usuario y Enviar Correo como BORAXO-CLUB
             </button>
           </form>
+
+          <div id="createUserFeedback" class="inline-feedback hidden"></div>
         </div>
 
         <div class="panel">
@@ -1086,139 +1183,552 @@
          VISTA 3: LOBBY DE USUARIO (JUGADORES + JUEGOS ACTIVOS + POR ADQUIRIR)
          ======================================================================= -->
     <section id="viewLobby" class="view">
-      <!-- PANEL DE JUGADORES -->
       <div class="panel">
         <h3 class="panel-title">👥 Jugadores en la mesa</h3>
-        <p class="panel-sub">Agrega a todos los que están jugando (mínimo 2 personas) o toca un nombre rápido.</p>
+        <p class="panel-sub">Agrega a todos los que están jugando (mínimo 2 personas).</p>
         <div class="player-input-row">
           <input type="text" id="playerNameInput" placeholder="Nombre del jugador..." maxlength="20" />
           <button type="button" id="btnAddPlayer" class="btn btn-primary">+ Agregar</button>
         </div>
-        <div class="quick-presets" id="presetNamesRow">
-          <button type="button" class="preset-chip" data-preset="Andy">+ Andy</button>
-          <button type="button" class="preset-chip" data-preset="Yasahiro">+ Yasahiro</button>
-          <button type="button" class="preset-chip" data-preset="Fer">+ Fer</button>
-          <button type="button" class="preset-chip" data-preset="Majo">+ Majo</button>
-          <button type="button" class="preset-chip" data-preset="Samuel">+ Samuel</button>
-          <button type="button" class="preset-chip" data-preset="Gabi">+ Gabi</button>
-        </div>
         <div id="playersList" class="players-chips"></div>
       </div>
 
-      <!-- SECCIÓN 1: TUS JUEGOS ACTIVOS (PRIMERO) -->
-      <div class="panel" id="ownedGamesPanel">
-        <div class="catalog-section-header">
-          <h3 class="panel-title" style="margin-bottom:0;">🔥 Tus Juegos Activos</h3>
-          <span id="ownedGamesCountPill" class="catalog-section-badge status-ok">0 activos</span>
-        </div>
-        <p class="panel-sub">Toca cualquiera de tus juegos desbloqueados para entrar y elegir la intensidad.</p>
-        <div id="ownedGamesGrid" class="games-grid"></div>
-      </div>
+      <div class="panel">
+        <h3 class="panel-title">🎮 Tus Juegos BORAXO (7 Modos)</h3>
+        <p class="panel-sub">Selecciona uno de tus juegos activos para elegir la intensidad dentro de la partida, o solicita nuevos modos por WhatsApp.</p>
 
-      <!-- SECCIÓN 2: CATÁLOGO DISPONIBLE / POR ADQUIRIR (AL FINAL) -->
-      <div class="panel" id="lockedGamesPanel">
-        <div class="catalog-section-header">
-          <h3 class="panel-title" style="margin-bottom:0;">🔒 Catálogo Disponible / Por Adquirir</h3>
-          <span id="lockedGamesCountPill" class="catalog-section-badge status-warn">0 disponibles</span>
-        </div>
-        <p class="panel-sub">Desbloquea nuevos modos de fiesta al instante escribiendo por WhatsApp.</p>
-
-        <div class="wa-promo-banner">
+        <!-- BARRA DESTACADA PARA ADQUIRIR NUEVO JUEGO POR WHATSAPP -->
+        <div id="userAcquireBanner" class="wa-promo-banner">
           <div>
-            <div style="font-weight:800; font-size:0.95rem; color:#fff;">🚀 ¿Quieres el pack completo de 7 juegos?</div>
-            <div style="font-size:0.81rem; color:#d1fae5; margin-top:2px;">Solicita la activación inmediata con tu usuario y correo.</div>
+            <div style="font-weight:800; font-size:0.96rem; color:#fff;">🔓 ¿Quieres desbloquear más juegos?</div>
+            <div style="font-size:0.82rem; color:#d1fae5; margin-top:2px;">Pide la activación instantánea de cualquier modo al administrador.</div>
           </div>
           <a id="btnBannerAcquireWa" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
-            💬 Solicitar Pack por WhatsApp
+            💬 Adquirir juego por WhatsApp
           </a>
         </div>
 
-        <div id="lockedGamesGrid" class="games-grid"></div>
+        <!-- SECCIÓN 1: JUEGOS QUE EL USUARIO YA TIENE -->
+        <div class="user-catalog-section">
+          <div class="catalog-section-header">
+            <span style="color:var(--accent-green);">🔥 Tus Juegos Activos (<span id="ownedGamesCount">0</span>)</span>
+            <span style="font-size:0.75rem; color:var(--text-muted);">Listos para jugar</span>
+          </div>
+          <div id="ownedGamesGrid" class="games-grid"></div>
+        </div>
+
+        <!-- SECCIÓN 2: JUEGOS DISPONIBLES / POR ADQUIRIR -->
+        <div id="lockedGamesSection" class="user-catalog-section">
+          <div class="catalog-section-header">
+            <span style="color:var(--accent-gold);">🔒 Juegos Disponibles / Por Adquirir (<span id="lockedGamesCount">0</span>)</span>
+            <span style="font-size:0.75rem; color:var(--text-muted);">Solicita por WhatsApp</span>
+          </div>
+          <div id="lockedGamesGrid" class="games-grid"></div>
+        </div>
       </div>
     </section>
 
     <!-- =======================================================================
-         VISTA 4: ARENA DE JUEGO ACTIVO (CON SELECTOR DE INTENSIDAD INTRA-JUEGO)
+         VISTA 4: ARENA DE JUEGO ACTIVO (SELECTOR INTRA-JUEGO DE INTENSIDAD)
          ======================================================================= -->
     <section id="viewArena" class="view">
       <div class="arena-header">
         <button type="button" id="btnBackLobby" class="btn btn-secondary btn-sm">← Juegos</button>
         <span id="activeTurnBadge" class="turn-pill">Turno: Todos</span>
-        <span id="activeCounterBadge" class="turn-pill" style="border-color: var(--accent-gold); color: var(--accent-gold);">1 / 21</span>
+        <span id="activeCounterBadge" class="turn-pill" style="border-color: var(--accent-gold); color: var(--accent-gold);">1 / 105</span>
+        <span id="activeLevelBadge" class="turn-pill" style="border-color: var(--accent-pink);">🍻 Previas</span>
       </div>
 
-      <!-- BARRA DE MODO DE INTENSIDAD DENTRO DEL JUEGO -->
-      <div class="arena-intensity-panel">
-        <div class="arena-intensity-label">
-          <span>🌡️ Modo de Intensidad del Mazo</span>
-          <span id="arenaDeckInfoBadge" style="color:var(--accent-gold);">Previas</span>
-        </div>
-        <div id="arenaIntensityGroup" class="intensity-grid">
-          <button type="button" class="level-btn active" data-level="previas">🍻 Previas</button>
-          <button type="button" class="level-btn" data-level="picante">🌶️ Picante</button>
-          <button type="button" class="level-btn" data-level="vamo_con_todo">🔥 Vamo' con todo</button>
-          <button type="button" class="level-btn" data-level="todos_los_modos">🎲 Todos los modos</button>
-        </div>
+      <!-- SELECTOR DE MODO DE JUEGO DENTRO DE LA PARTIDA -->
+      <div id="intraIntensityGroup" class="intra-intensity-bar">
+        <button type="button" class="intra-level-btn active" data-level="previas">🍻 Previas</button>
+        <button type="button" class="intra-level-btn" data-level="picante">🌶️ Picante</button>
+        <button type="button" class="intra-level-btn" data-level="extremo">🔥 Vamo' con todo</button>
+        <button type="button" class="intra-level-btn" data-level="todos_modos">🎲 Todos los modos</button>
       </div>
 
       <div class="play-card" id="playCardContainer">
-        <div>
-          <div id="cardLevelTag" class="card-level-tag">🍻 PREVIAS</div>
-          <div class="card-category" id="cardCategoryLabel">CATEGORÍA</div>
-        </div>
-        <div id="cardDynamicBody">
-          <div class="card-prompt" id="cardPromptText">Pulsa "Siguiente" para comenzar</div>
-        </div>
-        <div class="card-subnote" id="cardSubnoteText">Nivel activo aplicado</div>
+    // Código actualizado y blindado Code.gs con soporte multi-acción, MailApp + fallback GmailApp,
+    // remitente forzado "BORAXO-CLUB", creación automática de pestañas Usuarios y Codigos, y device_id.
+    const APPS_SCRIPT_CODE_GS = `const USERS_SHEET_NAME = "Usuarios";
+const CODES_SHEET_NAME = "Codigos";
+const SPREADSHEET_TITLE = "Base_de_Datos_BORAXO";
+const SENDER_ALIAS_NAME = "BORAXO-CLUB";
+const SUPERUSERS = {
+  "VISION-CORP": "LAFABA",
+  "ADMIN-SOCIO1": "BORAXO2026",
+  "ADMIN-SOCIO2": "BORAXO2026"
+};
+
+function getSpreadsheet_() {
+  const props = PropertiesService.getScriptProperties();
+  let ssId = props.getProperty("BORAXO_SS_ID");
+  let ss = null;
+  if (ssId) {
+    try { ss = SpreadsheetApp.openById(ssId); } catch (e) { ss = null; }
+  }
+  if (!ss) {
+    const files = DriveApp.getFilesByName(SPREADSHEET_TITLE);
+    ss = files.hasNext() ? SpreadsheetApp.open(files.next()) : SpreadsheetApp.create(SPREADSHEET_TITLE);
+    props.setProperty("BORAXO_SS_ID", ss.getId());
+  }
+  return ss;
+}
+
+function getOrCreateSheets_() {
+  const ss = getSpreadsheet_();
+
+  // 1. Pestaña "Usuarios" (compatibilidad también si existía "Usuarios_BORAXO")
+  let usersSheet = ss.getSheetByName(USERS_SHEET_NAME) || ss.getSheetByName("Usuarios_BORAXO");
+  if (!usersSheet) {
+    usersSheet = ss.insertSheet(USERS_SHEET_NAME);
+  } else if (usersSheet.getName() !== USERS_SHEET_NAME) {
+    usersSheet.setName(USERS_SHEET_NAME);
+  }
+  if (usersSheet.getLastRow() === 0) {
+    usersSheet.appendRow(["Usuario","Password","Email","Etiqueta","Estado","Codigo5","Verificado","DeviceToken","JuegosHabilitados","FechaCreacion","UltimoAcceso"]);
+    usersSheet.getRange(1, 1, 1, 11).setFontWeight("bold").setBackground("#1f183a").setFontColor("#ffffff");
+    usersSheet.setFrozenRows(1);
+  }
+
+  // 2. Pestaña "Codigos" para auditoría y expiración de códigos de 5 dígitos
+  let codesSheet = ss.getSheetByName(CODES_SHEET_NAME);
+  if (!codesSheet) {
+    codesSheet = ss.insertSheet(CODES_SHEET_NAME);
+  }
+  if (codesSheet.getLastRow() === 0) {
+    codesSheet.appendRow(["Fecha","Usuario","Email","Codigo5","DeviceId","Estado","Remitente"]);
+    codesSheet.getRange(1, 1, 1, 7).setFontWeight("bold").setBackground("#1f183a").setFontColor("#ffffff");
+    codesSheet.setFrozenRows(1);
+  }
+
+  const def = ss.getSheetByName("Hoja 1") || ss.getSheetByName("Sheet1");
+  if (def && ss.getSheets().length > 2) {
+    try { ss.deleteSheet(def); } catch (e) {}
+  }
+
+  return { ss, usersSheet, codesSheet };
+}
+
+function jsonResponse_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function generateCode5_() {
+  return String(Math.floor(10000 + Math.random() * 90000));
+}
+
+function sendBrandedEmail_(toEmail, subject, plainText, htmlBody, senderName) {
+  const displaySender = String(senderName || SENDER_ALIAS_NAME).trim() || SENDER_ALIAS_NAME;
+  const cleanTo = String(toEmail || "").trim();
+  if (!cleanTo || cleanTo.indexOf("@") === -1) {
+    throw new Error("Correo destino inválido: " + cleanTo);
+  }
+
+  // Intento 1: MailApp con alias "BORAXO-CLUB"
+  try {
+    MailApp.sendEmail({
+      to: cleanTo,
+      subject: subject,
+      body: plainText,
+      htmlBody: htmlBody,
+      name: displaySender
+    });
+    return { sent: true, provider: "MailApp", sender: displaySender };
+  } catch (errMailApp) {
+    // Intento 2: Fallback automático a GmailApp con alias "BORAXO-CLUB"
+    try {
+      GmailApp.sendEmail(cleanTo, subject, plainText, {
+        htmlBody: htmlBody,
+        name: displaySender
+      });
+      return { sent: true, provider: "GmailApp", sender: displaySender };
+    } catch (errGmailApp) {
+      throw new Error("No se pudo enviar el correo (" + errMailApp.message + " / " + errGmailApp.message + ")");
+    }
+  }
+}
+
+function sendVerificationCodeEmail_(email, username, code, senderName) {
+  const displaySender = senderName || SENDER_ALIAS_NAME;
+  const subject = "🔐 [" + displaySender + "] Tu código de verificación: " + code;
+  const plainText = "Hola " + username + ". Tu código de verificación " + displaySender + " es: " + code;
+  const htmlBody = \`
+    <div style="font-family:Arial,sans-serif;background:#0d0a1a;color:#ffffff;padding:24px;border-radius:16px;max-width:480px;margin:auto;border:1px solid #2e2459;">
+      <h2 style="color:#ff2e93;margin-top:0;">🍻 \${displaySender} — Verificación de Seguridad</h2>
+      <p>Hola <strong>\${username}</strong>,</p>
+      <p>Ingresa el siguiente código de <strong>5 dígitos</strong> para autorizar este dispositivo en tu cuenta:</p>
+      <div style="background:#1f183a;border:2px solid #00f0ff;border-radius:12px;padding:16px;text-align:center;font-size:32px;font-weight:900;letter-spacing:8px;color:#00f0ff;margin:20px 0;">
+        \${code}
       </div>
+      <p style="font-size:12px;color:#b8b5d1;">Enviado oficialmente por <strong>\${displaySender}</strong>. Si no solicitaste este acceso, ignora este mensaje.</p>
+    </div>\`;
+  return sendBrandedEmail_(email, subject, plainText, htmlBody, displaySender);
+}
 
-      <div class="arena-controls">
-        <button type="button" id="btnPenaltyAction" class="btn btn-danger">🎡 ¡Castigo Express!</button>
-        <button type="button" id="btnNextCard" class="btn btn-primary">Siguiente →</button>
+function sendWelcomeCredentialsEmail_(email, username, password, code, gamesList, senderName) {
+  const displaySender = senderName || SENDER_ALIAS_NAME;
+  const gamesCount = Array.isArray(gamesList) ? gamesList.length : 0;
+  const subject = "🎉 [" + displaySender + "] Tu cuenta BORAXO está lista (Código: " + code + ")";
+  const plainText = "Bienvenido a " + displaySender + ". Usuario: " + username + " | Contraseña: " + password + " | Código de verificación: " + code;
+  const htmlBody = \`
+    <div style="font-family:Arial,sans-serif;background:#0d0a1a;color:#ffffff;padding:24px;border-radius:16px;max-width:500px;margin:auto;border:1px solid #2e2459;">
+      <h2 style="color:#ff2e93;margin-top:0;">🎉 ¡Bienvenido a \${displaySender}!</h2>
+      <p>Tu cuenta ha sido creada con éxito. Aquí tienes tus credenciales de acceso:</p>
+      <div style="background:#17122b;border:1px solid #3a2d6b;border-radius:12px;padding:14px;margin:14px 0;font-size:14px;line-height:1.7;">
+        <div>👤 <strong>Usuario:</strong> <span style="color:#00f0ff;">\${username}</span></div>
+        <div>🔑 <strong>Contraseña:</strong> <span style="color:#ffd166;">\${password}</span></div>
+        <div>🎮 <strong>Juegos habilitados:</strong> \${gamesCount} modo(s)</div>
       </div>
-    </section>
-  </div>
-
-  <!-- BOTÓN FLOTANTE DE WHATSAPP EN VISTA USUARIO -->
-  <a id="waFloatingBtn" href="#" target="_blank" rel="noopener" class="wa-floating-btn hidden">
-    💬 Adquirir juegos
-  </a>
-
-  <!-- MODAL: RULETA DE CASTIGO EXPRESS -->
-  <div id="rouletteModal" class="modal-backdrop">
-    <div class="modal-card">
-      <h3 class="panel-title" style="justify-content:center;">🎡 Ruleta de Castigo Express</h3>
-      <p class="panel-sub" id="rouletteTargetText" style="margin-bottom:8px;">¿Quién no cumplió o perdió?</p>
-
-      <div class="roulette-wheel-wrap">
-        <div class="roulette-pointer"></div>
-        <div id="rouletteWheel" class="roulette-wheel"></div>
+      <p>Al ingresar por primera vez desde tu navegador/celular, te pedirá este <strong>código de verificación de 5 dígitos</strong>:</p>
+      <div style="background:#1f183a;border:2px solid #06d6a0;border-radius:12px;padding:14px;text-align:center;font-size:30px;font-weight:900;letter-spacing:8px;color:#06d6a0;margin:16px 0;">
+        \${code}
       </div>
+      <p style="font-size:12px;color:#b8b5d1;">Atentamente, el equipo de <strong>\${displaySender}</strong>.</p>
+    </div>\`;
+  return sendBrandedEmail_(email, subject, plainText, htmlBody, displaySender);
+}
 
-      <div id="rouletteResultBox" class="roulette-result">Toca "Girar Ruleta" para dictar sentencia</div>
+function findUserRow_(sheet, username) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return -1;
+  const data = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+  const target = String(username || "").trim().toUpperCase();
+  for (let i = 0; i < data.length; i++) {
+    if (String(data[i][0]).trim().toUpperCase() === target) return i + 2;
+  }
+  return -1;
+}
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <button type="button" id="btnCloseRoulette" class="btn btn-secondary">Cerrar</button>
-        <button type="button" id="btnSpinRoulette" class="btn btn-primary">Girar Ruleta</button>
-      </div>
-    </div>
-  </div>
+function findUserRowByEmail_(sheet, email) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return -1;
+  const data = sheet.getRange(2, 3, lastRow - 1, 1).getValues();
+  const target = String(email || "").trim().toLowerCase();
+  for (let i = 0; i < data.length; i++) {
+    if (String(data[i][0]).trim().toLowerCase() === target) return i + 2;
+  }
+  return -1;
+}
 
-  <!-- TOAST -->
-  <div id="toastBox" class="toast"></div>
+function isSuperuser_(u, p) {
+  const key = String(u || "").trim().toUpperCase();
+  return SUPERUSERS[key] && SUPERUSERS[key] === String(p || "").trim();
+}
 
-  <script>
+function doGet() {
+  const { usersSheet } = getOrCreateSheets_();
+  return jsonResponse_({
+    status: "ok",
+    success: true,
+    service: SENDER_ALIAS_NAME,
+    totalUsers: Math.max(0, usersSheet.getLastRow() - 1)
+  });
+}
+
+function doPost(e) {
+  try {
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
+    const body = JSON.parse(raw);
+    const action = String(body.action || "").trim();
+    const senderName = String(body.senderName || body.fromAlias || SENDER_ALIAS_NAME).trim() || SENDER_ALIAS_NAME;
+    const { usersSheet, codesSheet } = getOrCreateSheets_();
+
+    // 1. PING / DIAGNÓSTICO DE CONEXIÓN
+    if (action === "ping") {
+      return jsonResponse_({
+        status: "ok",
+        success: true,
+        message: "Conectado a Google Sheets (Usuarios & Codigos) y Gmail (" + SENDER_ALIAS_NAME + ")"
+      });
+    }
+
+    // 2. CORREO DE PRUEBA DESDE PANEL ADMIN
+    if (action === "test_email") {
+      if (!isSuperuser_(body.adminUser, body.adminPass)) {
+        return jsonResponse_({ status: "error", success: false, message: "Credenciales de administrador inválidas." });
+      }
+      const to = String(body.email || "").trim();
+      if (!to) return jsonResponse_({ status: "error", success: false, message: "Ingresa un correo destino." });
+      const testCode = generateCode5_();
+      const mailInfo = sendVerificationCodeEmail_(to, "PRUEBA-ADMIN", testCode, senderName);
+      codesSheet.appendRow([new Date().toISOString(), "PRUEBA-ADMIN", to, testCode, "TEST", "ENVIADO (" + mailInfo.provider + ")", senderName]);
+      return jsonResponse_({
+        status: "ok",
+        success: true,
+        message: "Correo enviado vía " + mailInfo.provider + " como '" + senderName + "' a " + to
+      });
+    }
+
+    // 3. LOGIN DE USUARIO O SUPERADMINISTRADOR
+    if (action === "login") {
+      const username = String(body.username || "").trim();
+      const password = String(body.password || "").trim();
+      const deviceToken = String(body.deviceToken || body.device_id || "").trim();
+
+      if (isSuperuser_(username, password)) {
+        return jsonResponse_({ status: "ok", success: true, role: "superadmin", username: username.toUpperCase() });
+      }
+
+      let row = findUserRow_(usersSheet, username);
+      if (row === -1 && username.indexOf("@") !== -1) {
+        row = findUserRowByEmail_(usersSheet, username);
+      }
+      if (row === -1) {
+        return jsonResponse_({ status: "error", success: false, message: "Usuario no encontrado." });
+      }
+
+      const vals = usersSheet.getRange(row, 1, 1, 11).getValues()[0];
+      if (String(vals[1]).trim() !== password) {
+        return jsonResponse_({ status: "error", success: false, message: "Contraseña incorrecta." });
+      }
+      if (String(vals[4]).trim() === "SUSPENDIDO") {
+        return jsonResponse_({ status: "error", success: false, message: "Tu cuenta está bloqueada/suspendida." });
+      }
+
+      const dbUser = String(vals[0]).trim();
+      const dbEmail = String(vals[2]).trim();
+      const dbVerified = String(vals[6]).trim();
+      const dbDevice = String(vals[7]).trim();
+      let dbGames = [];
+      try { dbGames = JSON.parse(vals[8] || "[]"); } catch (err) {}
+
+      // Verificar coincidencia estricta por dispositivo
+      if (dbVerified !== "SI" || !dbDevice || !deviceToken || dbDevice !== deviceToken) {
+        const freshCode = generateCode5_();
+        usersSheet.getRange(row, 6).setValue(freshCode);
+        const mailInfo = sendVerificationCodeEmail_(dbEmail, dbUser, freshCode, senderName);
+        codesSheet.appendRow([new Date().toISOString(), dbUser, dbEmail, freshCode, deviceToken || "PENDIENTE", "ENVIADO (" + mailInfo.provider + ")", senderName]);
+        return jsonResponse_({
+          status: "needs_verification",
+          success: true,
+          username: dbUser,
+          email: dbEmail,
+          message: "Nuevo dispositivo detectado. Código enviado desde " + senderName + " a " + dbEmail
+        });
+      }
+
+      usersSheet.getRange(row, 11).setValue(new Date().toISOString());
+      return jsonResponse_({ status: "ok", success: true, role: "user", username: dbUser, email: dbEmail, games: dbGames });
+    }
+
+    // 4. SOLICITAR / REENVIAR CÓDIGO DE 5 DÍGITOS (SOPORTA TODOS LOS ALIAS DE ACCIÓN)
+    if (action === "send_code" || action === "request_code" || action === "resend_code" || action === "sendVerificationCode" || action === "requestCode") {
+      const username = String(body.username || "").trim();
+      const emailInput = String(body.email || "").trim();
+      const deviceToken = String(body.deviceToken || body.device_id || "").trim();
+
+      let row = username ? findUserRow_(usersSheet, username) : -1;
+      if (row === -1 && emailInput) {
+        row = findUserRowByEmail_(usersSheet, emailInput);
+      }
+      if (row === -1) {
+        return jsonResponse_({ status: "error", success: false, message: "No se encontró ninguna cuenta asociada a ese usuario/correo." });
+      }
+
+      const vals = usersSheet.getRange(row, 1, 1, 11).getValues()[0];
+      const dbUser = String(vals[0]).trim();
+      const dbEmail = String(vals[2]).trim();
+      const newCode = generateCode5_();
+
+      usersSheet.getRange(row, 6).setValue(newCode);
+      const mailInfo = sendVerificationCodeEmail_(dbEmail, dbUser, newCode, senderName);
+      codesSheet.appendRow([new Date().toISOString(), dbUser, dbEmail, newCode, deviceToken || "SOLICITADO", "REENVIADO (" + mailInfo.provider + ")", senderName]);
+
+      return jsonResponse_({
+        status: "ok",
+        success: true,
+        email: dbEmail,
+        message: "Código de 5 dígitos enviado como " + senderName + " a " + dbEmail
+      });
+    }
+
+    // 5. VERIFICAR CÓDIGO DE 5 DÍGITOS Y VINCULAR DISPOSITIVO
+    if (action === "verify_code") {
+      const username = String(body.username || "").trim();
+      const code = String(body.code || "").trim();
+      const clientDeviceId = String(body.deviceToken || body.device_id || "").trim() || ("DEV-" + Utilities.getUuid().slice(0, 12).toUpperCase());
+
+      const row = findUserRow_(usersSheet, username);
+      if (row === -1) {
+        return jsonResponse_({ status: "error", success: false, message: "Usuario no encontrado." });
+      }
+
+      const vals = usersSheet.getRange(row, 1, 1, 11).getValues()[0];
+      if (String(vals[4]).trim() === "SUSPENDIDO") {
+        return jsonResponse_({ status: "error", success: false, message: "Cuenta suspendida." });
+      }
+      if (String(vals[5]).trim() !== code) {
+        return jsonResponse_({ status: "error", success: false, message: "El código de 5 dígitos es incorrecto." });
+      }
+
+      let dbGames = [];
+      try { dbGames = JSON.parse(vals[8] || "[]"); } catch (err) {}
+
+      usersSheet.getRange(row, 7).setValue("SI");
+      usersSheet.getRange(row, 8).setValue(clientDeviceId);
+      usersSheet.getRange(row, 11).setValue(new Date().toISOString());
+      codesSheet.appendRow([new Date().toISOString(), vals[0], vals[2], code, clientDeviceId, "VERIFICADO", senderName]);
+
+      return jsonResponse_({
+        status: "ok",
+        success: true,
+        role: "user",
+        username: vals[0],
+        email: vals[2],
+        deviceToken: clientDeviceId,
+        games: dbGames
+      });
+    }
+
     // =========================================================================
-    // 1. UTILIDADES GENERALES (escapeHtml, buildWhatsAppUrl, showToast)
+    // ACCIONES PROTEGIDAS DE SUPERADMINISTRADOR
     // =========================================================================
+    if (!isSuperuser_(body.adminUser, body.adminPass)) {
+      return jsonResponse_({ status: "error", success: false, message: "Acceso denegado: credenciales de administrador inválidas." });
+    }
+
+    // 6. LISTAR USUARIOS (SOPORTA list_users Y get_users)
+    if (action === "list_users" || action === "get_users") {
+      const lastRow = usersSheet.getLastRow();
+      if (lastRow < 2) return jsonResponse_({ status: "ok", success: true, users: [] });
+      const rows = usersSheet.getRange(2, 1, lastRow - 1, 11).getValues();
+      const users = rows.map(r => {
+        let g = []; try { g = JSON.parse(r[8] || "[]"); } catch (e) {}
+        return {
+          username: r[0],
+          password: r[1],
+          email: r[2],
+          label: r[3],
+          status: r[4],
+          code5: r[5],
+          verified: r[6],
+          deviceToken: r[7],
+          games: g,
+          createdAt: r[9],
+          lastAccess: r[10]
+        };
+      });
+      return jsonResponse_({ status: "ok", success: true, users });
+    }
+
+    // 7. CREAR USUARIO + ENVÍO DE CORREO DE BIENVENIDA Y CÓDIGO (create_user / register_user)
+    if (action === "create_user" || action === "register_user") {
+      const username = String(body.username || "").trim().toUpperCase();
+      const password = String(body.password || "").trim();
+      const email = String(body.email || "").trim();
+      const label = String(body.label || "Cliente BORAXO").trim();
+      const games = Array.isArray(body.games) ? body.games : [];
+      const shouldSendWelcome = body.sendWelcomeEmail !== false;
+
+      if (!username || !password || !email) {
+        return jsonResponse_({ status: "error", success: false, message: "Completa usuario, contraseña y correo." });
+      }
+      if (findUserRow_(usersSheet, username) !== -1) {
+        return jsonResponse_({ status: "error", success: false, message: "El usuario '" + username + "' ya existe." });
+      }
+
+      const code5 = generateCode5_();
+      usersSheet.appendRow([
+        username,
+        password,
+        email,
+        label,
+        "ACTIVO",
+        code5,
+        "NO",
+        "",
+        JSON.stringify(games),
+        new Date().toISOString(),
+        ""
+      ]);
+
+      let emailStatusMsg = "Usuario guardado en Google Sheets.";
+      if (shouldSendWelcome) {
+        const mailInfo = sendWelcomeCredentialsEmail_(email, username, password, code5, games, senderName);
+        codesSheet.appendRow([new Date().toISOString(), username, email, code5, "NUEVA_CUENTA", "BIENVENIDA (" + mailInfo.provider + ")", senderName]);
+        emailStatusMsg = "Usuario creado y correo enviado vía " + mailInfo.provider + " como '" + senderName + "' a " + email;
+      }
+
+      return jsonResponse_({
+        status: "ok",
+        success: true,
+        message: emailStatusMsg,
+        code5: code5
+      });
+    }
+
+    // 8. DESVINCULAR DISPOSITIVO
+    if (action === "release_device") {
+      const row = findUserRow_(usersSheet, body.username);
+      if (row === -1) return jsonResponse_({ status: "error", success: false, message: "Usuario no encontrado." });
+      const vals = usersSheet.getRange(row, 1, 1, 11).getValues()[0];
+      const newCode = generateCode5_();
+      usersSheet.getRange(row, 6).setValue(newCode);
+      usersSheet.getRange(row, 7).setValue("NO");
+      usersSheet.getRange(row, 8).setValue("");
+      const mailInfo = sendVerificationCodeEmail_(vals[2], vals[0], newCode, senderName);
+      codesSheet.appendRow([new Date().toISOString(), vals[0], vals[2], newCode, "DESVINCULADO", "ENVIADO (" + mailInfo.provider + ")", senderName]);
+      return jsonResponse_({ status: "ok", success: true, message: "Dispositivo desvinculado y nuevo código enviado como " + senderName });
+    }
+
+    // 9. ACTUALIZAR JUEGOS O ESTADO (SOPORTA update_user, update_games Y toggle_game)
+    if (action === "update_user" || action === "update_games" || action === "toggle_game") {
+      const row = findUserRow_(usersSheet, body.username);
+      if (row === -1) return jsonResponse_({ status: "error", success: false, message: "Usuario no encontrado." });
+      if (body.status) {
+        usersSheet.getRange(row, 5).setValue(body.status);
+      }
+      if (Array.isArray(body.games)) {
+        usersSheet.getRange(row, 9).setValue(JSON.stringify(body.games));
+      } else if (action === "toggle_game" && body.gameId) {
+        let currentGames = [];
+        try { currentGames = JSON.parse(usersSheet.getRange(row, 9).getValue() || "[]"); } catch (e) {}
+        const idx = currentGames.indexOf(body.gameId);
+        if (idx >= 0) currentGames.splice(idx, 1);
+        else currentGames.push(body.gameId);
+        usersSheet.getRange(row, 9).setValue(JSON.stringify(currentGames));
+      }
+      return jsonResponse_({ status: "ok", success: true, message: "Cambios guardados en Google Sheets." });
+    }
+
+    // 10. ELIMINAR USUARIO
+    if (action === "delete_user") {
+      const row = findUserRow_(usersSheet, body.username);
+      if (row === -1) return jsonResponse_({ status: "error", success: false, message: "Usuario no encontrado." });
+      usersSheet.deleteRow(row);
+      return jsonResponse_({ status: "ok", success: true, message: "Usuario eliminado." });
+    }
+
+    return jsonResponse_({ status: "error", success: false, message: "Acción desconocida: " + action });
+  } catch (err) {
+    return jsonResponse_({ status: "error", success: false, message: "Error en Apps Script: " + err.message });
+  }
+}`;
+
+    function setBoxFeedback(boxId, msg, type = "info") {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      if (!msg) {
+        box.classList.add("hidden");
+        box.textContent = "";
+        return;
+      }
+      box.classList.remove("hidden", "err", "ok");
+      if (type === "err") box.classList.add("err");
+      if (type === "ok") box.classList.add("ok");
+      box.textContent = msg;
+    }
+
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
+    }
+
+    function buildWhatsAppUrl(message) {
+      const num = (state.whatsappNumber || DEFAULT_WHATSAPP).replace(/[^0-9]/g, "") || DEFAULT_WHATSAPP;
+      return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
     }
 
     function buildWhatsAppUrl(message) {
@@ -1608,8 +2118,8 @@
     // =========================================================================
     // 4. ESTADO GLOBAL, DEVICE_ID Y SCRIPT DE GOOGLE APPS SCRIPT (BORAXO-CLUB)
     // =========================================================================
-    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwUIfNXZweogmJeNS5N0WdrGZnAbyB0Q4tMv968DMU_QWIWfYANyxjZEcj9SQs00TTe/exec";
-    const DEFAULT_WHATSAPP = "51942858768";
+    const DEFAULT_SCRIPT_URL = "";
+    const DEFAULT_WHATSAPP = "51999999999";
 
     function getOrCreateDeviceId() {
       let devId = localStorage.getItem("boraxo_device_id");
@@ -1932,35 +2442,236 @@ function doPost(e) {
     async function callBackend(payload) {
       const url = (state.scriptUrl || "").trim();
       if (!url || !url.startsWith("https://script.google.com/")) {
-        throw new Error("Configura la URL /exec de Google Apps Script en el Panel Admin.");
+        throw new Error("URL de Google Apps Script (/exec) no configurada. Inicia sesión como Administrador (VISION-CORP) y guarda tu URL /exec.");
       }
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      const text = await res.text();
+
+      let res;
       try {
-        return JSON.parse(text);
-      } catch (e) {
-        throw new Error("Respuesta inválida del servidor Apps Script.");
+        res = await fetch(url, {
+          method: "POST",
+          mode: "cors",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      } catch (networkErr) {
+        throw new Error("No se pudo conectar con Google Apps Script (revisa tu internet o que la implementación Web App tenga acceso para 'Cualquier persona').");
       }
+
+      const text = await res.text();
+      let parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch (e) {
+        if (text.includes("accounts.google.com") || text.includes("ServiceLogin")) {
+          throw new Error("Google Apps Script pidió iniciar sesión. Vuelve a implementar la Web App con 'Quién tiene acceso: Cualquier persona'.");
+        }
+        throw new Error("Respuesta inesperada del servidor Google Apps Script. Asegúrate de haber pegado el nuevo Code.gs.");
+      }
+
+      if (parsed && (parsed.status === "error" || parsed.success === false)) {
+        throw new Error(parsed.message || "El servidor reportó un error al procesar la solicitud.");
+      }
+
+      return parsed;
     }
 
-    document.getElementById("btnSoundToggle").addEventListener("click", () => {
-      SoundFX.enabled = !SoundFX.enabled;
-      document.getElementById("btnSoundToggle").textContent = SoundFX.enabled ? "🔊 Sonido ON" : "🔇 Mute";
-      if (SoundFX.enabled) SoundFX.cardFlip();
+    // =========================================================================
+    // AUTENTICACIÓN (SUPERUSUARIO Y USUARIOS VINCULADOS POR DISPOSITIVO)
+    // =========================================================================
+    document.getElementById("formLogin").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      SoundFX.init();
+      setBoxFeedback("loginFeedbackBox", "");
+      const username = document.getElementById("loginUser").value.trim().toUpperCase();
+      const password = document.getElementById("loginPass").value.trim();
+
+      if (username === "VISION-CORP" && password === "LAFABA") {
+        state.session = {
+          role: "superadmin",
+          username: "VISION-CORP",
+          password: password,
+          email: "admin@boraxo.app",
+          games: GAMES_DB.map(g => g.id)
+        };
+        localStorage.setItem("boraxo_session", JSON.stringify(state.session));
+        SoundFX.welcome();
+        enterAdminPanel();
+        return;
+      }
+
+      const btn = document.getElementById("btnLoginSubmit");
+      btn.disabled = true;
+      btn.textContent = "Verificando dispositivo...";
+      setBoxFeedback("loginFeedbackBox", "⏳ Conectando con BORAXO-CLUB para validar tu usuario y dispositivo...", "info");
+
+      try {
+        const verifiedMap = getVerifiedAccountsMap();
+        const localVerifiedEntry = verifiedMap[username];
+        const isLocallyVerifiedOnThisDevice = localVerifiedEntry && localVerifiedEntry.deviceId === state.deviceId;
+
+        const data = await callBackend({
+          action: "login",
+          username,
+          password,
+          deviceToken: isLocallyVerifiedOnThisDevice ? state.deviceId : "",
+          device_id: isLocallyVerifiedOnThisDevice ? state.deviceId : "",
+          senderName: "BORAXO-CLUB",
+          fromAlias: "BORAXO-CLUB"
+        });
+
+        if (data.status === "ok" && data.role === "superadmin") {
+          setBoxFeedback("loginFeedbackBox", "");
+          state.session = {
+            role: "superadmin",
+            username: data.username,
+            password,
+            email: "admin@boraxo.app",
+            games: GAMES_DB.map(g => g.id)
+          };
+          localStorage.setItem("boraxo_session", JSON.stringify(state.session));
+          SoundFX.welcome();
+          enterAdminPanel();
+          return;
+        }
+
+        if (data.status === "needs_verification" || data.status === "device_locked" || (data.status === "ok" && !isLocallyVerifiedOnThisDevice)) {
+          state.pendingVerifyUser = data.username || username;
+          state.pendingVerifyEmail = data.email || "";
+          clearVerifiedAccountForDevice(state.pendingVerifyUser);
+
+          if (data.status === "ok") {
+            await callBackend({
+              action: "send_code",
+              username: state.pendingVerifyUser,
+              email: state.pendingVerifyEmail,
+              deviceToken: state.deviceId,
+              device_id: state.deviceId,
+              senderName: "BORAXO-CLUB",
+              fromAlias: "BORAXO-CLUB"
+            });
+          }
+
+          setBoxFeedback("loginFeedbackBox", "");
+          document.getElementById("verifyInfoText").innerHTML =
+            `Nuevo dispositivo detectado (<code>${escapeHtml(state.deviceId)}</code>). Enviamos un código de 5 dígitos desde <strong>BORAXO-CLUB</strong> a <strong>${escapeHtml(state.pendingVerifyEmail || "tu correo")}</strong>.`;
+          setBoxFeedback("verifyFeedbackBox", "✅ Código de 5 dígitos enviado a " + (state.pendingVerifyEmail || "tu correo") + ". Revisa también Spam.", "ok");
+          document.getElementById("loginBox").classList.add("hidden");
+          document.getElementById("verifyBox").classList.remove("hidden");
+          showToast("📩 Revisa tu correo (remitente: BORAXO-CLUB).");
+          return;
+        }
+
+        if (data.status === "ok") {
+          setBoxFeedback("loginFeedbackBox", "");
+          state.session = {
+            role: "user",
+            username: data.username,
+            email: data.email || "",
+            deviceId: state.deviceId,
+            games: Array.isArray(data.games) ? data.games : []
+          };
+          localStorage.setItem("boraxo_session", JSON.stringify(state.session));
+          SoundFX.welcome();
+          enterUserLobby();
+        }
+      } catch (err) {
+        SoundFX.penaltyHit();
+        setBoxFeedback("loginFeedbackBox", "❌ " + err.message, "err");
+        showToast("⚠️ " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Iniciar Sesión";
+      }
     });
 
-    document.getElementById("btnTvMode").addEventListener("click", () => {
-      document.body.classList.toggle("tv-mode");
-      const isTv = document.body.classList.contains("tv-mode");
-      document.getElementById("btnTvMode").textContent = isTv ? "📱 Salir TV" : "📺 TV";
-      if (isTv && document.documentElement.requestFullscreen && !document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else if (!isTv && document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
+    document.getElementById("formVerifyCode").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = document.getElementById("verifyCodeInput").value.trim();
+      if (code.length !== 5) {
+        setBoxFeedback("verifyFeedbackBox", "❌ El código debe tener exactamente 5 dígitos.", "err");
+        showToast("El código debe tener exactamente 5 dígitos.");
+        return;
+      }
+
+      const btn = document.getElementById("btnVerifySubmit");
+      btn.disabled = true;
+      btn.textContent = "Vinculando dispositivo...";
+      setBoxFeedback("verifyFeedbackBox", "⏳ Validando código de 5 dígitos con Google Sheets...", "info");
+
+      try {
+        const data = await callBackend({
+          action: "verify_code",
+          username: state.pendingVerifyUser,
+          code,
+          deviceToken: state.deviceId,
+          device_id: state.deviceId,
+          senderName: "BORAXO-CLUB",
+          fromAlias: "BORAXO-CLUB"
+        });
+
+        if (data.status === "ok") {
+          const boundDevice = data.deviceToken || state.deviceId;
+          state.deviceId = boundDevice;
+          localStorage.setItem("boraxo_device_id", boundDevice);
+          saveVerifiedAccountForDevice(data.username, data.email || state.pendingVerifyEmail, boundDevice);
+
+          state.session = {
+            role: "user",
+            username: data.username,
+            email: data.email || state.pendingVerifyEmail || "",
+            deviceId: boundDevice,
+            games: Array.isArray(data.games) ? data.games : []
+          };
+          localStorage.setItem("boraxo_session", JSON.stringify(state.session));
+          setBoxFeedback("verifyFeedbackBox", "");
+          document.getElementById("verifyBox").classList.add("hidden");
+          document.getElementById("loginBox").classList.remove("hidden");
+          document.getElementById("verifyCodeInput").value = "";
+          SoundFX.welcome();
+          showToast("✅ ¡Dispositivo vinculado con éxito!");
+          enterUserLobby();
+        }
+      } catch (err) {
+        SoundFX.penaltyHit();
+        setBoxFeedback("verifyFeedbackBox", "❌ " + err.message, "err");
+        showToast("❌ " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ Verificar y Vincular Navegador";
+      }
+    });
+
+    document.getElementById("btnUserResendCode").addEventListener("click", async () => {
+      if (!state.pendingVerifyUser) {
+        setBoxFeedback("verifyFeedbackBox", "❌ No hay un usuario pendiente de verificación.", "err");
+        return;
+      }
+      const btn = document.getElementById("btnUserResendCode");
+      btn.disabled = true;
+      btn.textContent = "⏳ Enviando...";
+      setBoxFeedback("verifyFeedbackBox", "⏳ Enviando nuevo código desde BORAXO-CLUB...", "info");
+
+      try {
+        const data = await callBackend({
+          action: "send_code",
+          username: state.pendingVerifyUser,
+          email: state.pendingVerifyEmail,
+          deviceToken: state.deviceId,
+          device_id: state.deviceId,
+          senderName: "BORAXO-CLUB",
+          fromAlias: "BORAXO-CLUB"
+        });
+        const okMsg = data.message || "Nuevo código enviado como BORAXO-CLUB.";
+        setBoxFeedback("verifyFeedbackBox", "✅ " + okMsg, "ok");
+        showToast("📩 " + okMsg);
+      } catch (err) {
+        SoundFX.penaltyHit();
+        setBoxFeedback("verifyFeedbackBox", "❌ " + err.message, "err");
+        showToast("⚠️ " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔄 Enviar / Reenviar código";
       }
     });
 
@@ -2209,11 +2920,14 @@ function doPost(e) {
     });
 
     document.getElementById("btnSaveConfig").addEventListener("click", async () => {
-      state.scriptUrl = document.getElementById("adminScriptUrl").value.trim();
-      state.whatsappNumber = document.getElementById("adminWhatsappInput").value.trim() || DEFAULT_WHATSAPP;
+      const urlVal = document.getElementById("adminScriptUrl").value.trim();
+      const waVal = document.getElementById("adminWhatsappInput").value.trim();
+      state.scriptUrl = urlVal;
+      state.whatsappNumber = waVal || DEFAULT_WHATSAPP;
       localStorage.setItem("boraxo_script_url", state.scriptUrl);
       localStorage.setItem("boraxo_whatsapp", state.whatsappNumber);
       updateWhatsAppLinks();
+      setBoxFeedback("adminConnFeedback", "💾 Configuración guardada. Probando conexión con Google Apps Script...", "info");
       showToast("💾 Configuración guardada.");
       await testScriptConnection(false);
     });
@@ -2221,9 +2935,11 @@ function doPost(e) {
     async function testScriptConnection(silent = false) {
       const pill = document.getElementById("connStatusPill");
       if (!state.scriptUrl) {
-        pill.className = "status-pill status-warn";
-        pill.textContent = "Modo Local / Sin URL";
-        loadLocalDemoUsersIfEmpty();
+        pill.className = "status-pill status-err";
+        pill.textContent = "Sin URL /exec";
+        if (!silent) {
+          setBoxFeedback("adminConnFeedback", "⚠️ Pega tu URL Web App (/exec) de Google Apps Script y haz clic en Guardar Config.", "err");
+        }
         return;
       }
       try {
@@ -2231,58 +2947,28 @@ function doPost(e) {
         if (res.status === "ok") {
           pill.className = "status-pill status-ok";
           pill.textContent = "Conectado (BORAXO-CLUB)";
-          if (!silent) showToast("✅ " + res.message);
+          if (!silent) {
+            setBoxFeedback("adminConnFeedback", "✅ " + (res.message || "Conexión exitosa con Google Sheets y Gmail."), "ok");
+            showToast("✅ " + res.message);
+          }
           await loadAdminUsers();
-        } else {
-          pill.className = "status-pill status-err";
-          pill.textContent = "Error de respuesta";
         }
       } catch (err) {
         pill.className = "status-pill status-err";
         pill.textContent = "Desconectado";
-        if (!silent) showToast("⚠️ " + err.message);
+        if (!silent) {
+          setBoxFeedback("adminConnFeedback", "❌ " + err.message, "err");
+          showToast("⚠️ " + err.message);
+        }
       }
-    }
-
-    function loadLocalDemoUsersIfEmpty() {
-      if (state.adminUsersCache.length === 0) {
-        state.adminUsersCache = [
-          {
-            username: "DEMO-PARTY",
-            password: "123",
-            email: "demo@boraxo.club",
-            label: "Cuenta Demo Local",
-            status: "ACTIVO",
-            code5: "48291",
-            verified: "SI",
-            deviceToken: state.deviceId,
-            games: ["yo_nunca_nunca", "quien_es_mas_probable", "verdad_o_reto_extremo"]
-          }
-        ];
-      }
-      renderCompactUsersList();
     }
 
     document.getElementById("btnTestConn").addEventListener("click", () => testScriptConnection(false));
 
-    document.getElementById("btnToggleGsCode").addEventListener("click", () => {
-      document.getElementById("gsCodePreview").classList.toggle("hidden");
-    });
-
-    document.getElementById("btnCopyGsCode").addEventListener("click", () => {
-      const text = APPS_SCRIPT_CODE_GS;
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast("📋 Code.gs (BORAXO-CLUB) copiado al portapapeles.");
-    });
-
     document.getElementById("btnTestEmail").addEventListener("click", async () => {
       const targetEmail = prompt("¿A qué correo deseas enviar el correo de prueba como BORAXO-CLUB?", "andynavarro59@gmail.com");
       if (!targetEmail) return;
+      setBoxFeedback("adminConnFeedback", "⏳ Enviando correo de diagnóstico como BORAXO-CLUB a " + targetEmail.trim() + "...", "info");
       try {
         const res = await callBackend({
           action: "test_email",
@@ -2292,9 +2978,57 @@ function doPost(e) {
           senderName: "BORAXO-CLUB",
           fromAlias: "BORAXO-CLUB"
         });
-        showToast(res.status === "ok" ? "📧 " + res.message : "❌ " + res.message);
+        setBoxFeedback("adminConnFeedback", "✅ " + res.message, "ok");
+        showToast("📧 " + res.message);
       } catch (err) {
+        SoundFX.penaltyHit();
+        setBoxFeedback("adminConnFeedback", "❌ " + err.message, "err");
         showToast("⚠️ " + err.message);
+      }
+    });
+
+    document.getElementById("formCreateUser").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("newUsername").value.trim().toUpperCase();
+      const password = document.getElementById("newPassword").value.trim();
+      const email = document.getElementById("newUserEmail").value.trim();
+      const label = document.getElementById("newUserLabel").value.trim();
+      const checkedGames = Array.from(document.querySelectorAll("#newUserGamesChecks input:checked")).map(c => c.value);
+
+      const btn = document.getElementById("btnCreateUserSubmit");
+      btn.disabled = true;
+      btn.textContent = "⏳ Creando cuenta y enviando correo...";
+      setBoxFeedback("createUserFeedback", "⏳ Registrando usuario en Google Sheets y enviando correo de bienvenida/verificación desde BORAXO-CLUB...", "info");
+
+      try {
+        const res = await callBackend({
+          action: "create_user",
+          adminUser: state.session.username,
+          adminPass: state.session.password,
+          username,
+          password,
+          email,
+          label,
+          games: checkedGames,
+          sendWelcomeEmail: true,
+          senderName: "BORAXO-CLUB",
+          fromAlias: "BORAXO-CLUB"
+        });
+
+        SoundFX.welcome();
+        const successMsg = `${res.message} (Código inicial: ${res.code5})`;
+        setBoxFeedback("createUserFeedback", "✅ " + successMsg, "ok");
+        showToast("🎉 " + successMsg);
+        document.getElementById("formCreateUser").reset();
+        document.querySelectorAll("#newUserGamesChecks input").forEach(c => c.checked = false);
+        await loadAdminUsers();
+      } catch (err) {
+        SoundFX.penaltyHit();
+        setBoxFeedback("createUserFeedback", "❌ " + err.message, "err");
+        showToast("⚠️ " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📩 Crear Usuario y Enviar Correo como BORAXO-CLUB";
       }
     });
 
@@ -2648,176 +3382,75 @@ function doPost(e) {
           }
         } else if (act === "resend") {
           res = await callBackend({
-            action: "sendVerificationCode",
+            action: "send_code",
             username,
+            email: userObj.email,
             senderName: "BORAXO-CLUB",
             fromAlias: "BORAXO-CLUB"
           });
         } else if (act === "toggle_status") {
-          const newStatus = btn.dataset.status;
-          res = await callBackend({
-            action: "update_user",
-            adminUser: state.session.username,
-            adminPass: state.session.password,
-            username,
-            status: newStatus
-          });
-          if (res.status === "ok") userObj.status = newStatus;
-        } else if (act === "delete") {
-          res = await callBackend({
-            action: "delete_user",
-            adminUser: state.session.username,
-            adminPass: state.session.password,
-            username
-          });
-          if (res.status === "ok") {
-            state.adminUsersCache = state.adminUsersCache.filter(u => u.username !== username);
-            showToast("🗑️ Usuario eliminado.");
-            closeAdminUserDetail(true);
-            return;
-          }
-        }
-
-        if (res && res.status === "ok") {
-          setDetailSyncStatus("saved", "Guardado ✓");
-          showToast("✅ " + res.message);
-          renderUserDetailView(username);
-        } else {
-          setDetailSyncStatus("error", "Error");
-          showToast("❌ " + (res?.message || "No se pudo completar."));
-        }
-      } catch (err) {
-        setDetailSyncStatus("error", "Error");
-        showToast("⚠️ " + err.message);
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    // =========================================================================
-    // 8. VISTA USUARIO: JUGADORES + ORDENAMIENTO (ACTIVOS PRIMERO, BLOQUEADOS AL FINAL)
-    // =========================================================================
-    function enterUserLobby() {
-      document.getElementById("userBadge").textContent = "🍻 " + state.session.username;
-      document.getElementById("btnLogout").classList.remove("hidden");
-
-      const switchBtn = document.getElementById("btnSwitchViewQuick");
-      if (state.session.role === "superadmin") {
-        switchBtn.classList.remove("hidden");
-        switchBtn.textContent = "🛡️ Vista Admin";
+    document.getElementById("btnSwitchViewQuick").addEventListener("click", () => {
+      if (!state.session || state.session.role !== "superadmin") return;
+      stopAllTimers();
+      const isAdminActive = document.getElementById("viewAdmin").classList.contains("active");
+      if (isAdminActive) {
+        state.adminPreviewAsUser = true;
+        enterUserLobby();
       } else {
-        switchBtn.classList.add("hidden");
-      }
-
-      if (state.players.length === 0) {
-        state.players = ["Andy", "Yasahiro", "Fer", "Majo"];
-      }
-      updateWhatsAppLinks();
-      renderPlayers();
-      renderCategorizedGamesCatalog();
-      switchView("viewLobby");
-    }
-
-    const playerInput = document.getElementById("playerNameInput");
-    const playersListEl = document.getElementById("playersList");
-
-    function renderPlayers() {
-      playersListEl.innerHTML = "";
-      state.players.forEach((name, idx) => {
-        const chip = document.createElement("span");
-        chip.className = "player-chip";
-        chip.innerHTML = `${escapeHtml(name)} <button type="button" data-idx="${idx}">×</button>`;
-        playersListEl.appendChild(chip);
-      });
-    }
-
-    function addPlayerByName(rawName) {
-      const val = String(rawName || "").trim();
-      if (!val) return;
-      if (state.players.length >= 16) {
-        showToast("Máximo 16 jugadores por mesa.");
-        return;
-      }
-      if (state.players.some(p => p.toLowerCase() === val.toLowerCase())) {
-        showToast(`"${val}" ya está en la mesa.`);
-        return;
-      }
-      state.players.push(val);
-      SoundFX.cardFlip();
-      renderPlayers();
-    }
-
-    document.getElementById("btnAddPlayer").addEventListener("click", () => {
-      addPlayerByName(playerInput.value);
-      playerInput.value = "";
-    });
-
-    playerInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        addPlayerByName(playerInput.value);
-        playerInput.value = "";
+        state.adminPreviewAsUser = false;
+        enterAdminPanel();
       }
     });
 
-    document.getElementById("presetNamesRow").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-preset]");
-      if (!btn) return;
-      addPlayerByName(btn.dataset.preset);
+    document.getElementById("btnGoLobbyFromAdmin").addEventListener("click", () => {
+      state.adminPreviewAsUser = true;
+      enterUserLobby();
     });
 
-    playersListEl.addEventListener("click", (e) => {
-      if (e.target.tagName === "BUTTON") {
-        state.players.splice(Number(e.target.dataset.idx), 1);
-        renderPlayers();
-      }
-    });
-
-    function renderCategorizedGamesCatalog() {
+    function renderGamesGrid() {
       const ownedGrid = document.getElementById("ownedGamesGrid");
       const lockedGrid = document.getElementById("lockedGamesGrid");
-      const ownedPanel = document.getElementById("ownedGamesPanel");
-      const lockedPanel = document.getElementById("lockedGamesPanel");
-
+      const lockedSection = document.getElementById("lockedGamesSection");
       ownedGrid.innerHTML = "";
       lockedGrid.innerHTML = "";
 
       let allowed = Array.isArray(state.session?.games) ? state.session.games : [];
       if (state.session?.role === "superadmin" && state.adminPreviewAsUser) {
-        const firstUser = state.adminUsersCache[0];
-        allowed = firstUser ? firstUser.games : ["yo_nunca_nunca", "quien_es_mas_probable", "verdad_o_reto_extremo"];
+        allowed = ["juerga_hot", "yo_nunca"];
       }
-
-      const ownedGames = GAMES_DB.filter(g => allowed.includes(g.id));
-      const lockedGames = GAMES_DB.filter(g => !allowed.includes(g.id));
-
-      document.getElementById("ownedGamesCountPill").textContent = `${ownedGames.length} activo${ownedGames.length === 1 ? "" : "s"}`;
-      document.getElementById("lockedGamesCountPill").textContent = `${lockedGames.length} por adquirir`;
 
       const uName = state.session?.username || "Jugador";
       const uEmail = state.session?.email || "sin correo";
 
-      // 1. Renderizar PRIMERO los juegos que el usuario SÍ tiene
-      if (ownedGames.length === 0) {
-        ownedGrid.innerHTML = `<p class="panel-sub" style="grid-column:1/-1; margin-bottom:0;">Aún no tienes juegos activos en tu cuenta. Solicita tu primer juego abajo por WhatsApp 👇</p>`;
-      } else {
-        ownedGames.forEach((game, idx) => {
-          const totalCardsCount =
-            (game.cards.previas?.length || 0) +
-            (game.cards.picante?.length || 0) +
-            (game.cards.vamo_con_todo?.length || 0);
+      const ownedGames = [];
+      const lockedGames = [];
 
+      GAMES_DB.forEach((game, idx) => {
+        if (allowed.includes(game.id)) {
+          ownedGames.push({ game, idx });
+        } else {
+          lockedGames.push({ game, idx });
+        }
+      });
+
+      document.getElementById("ownedGamesCount").textContent = ownedGames.length;
+      document.getElementById("lockedGamesCount").textContent = lockedGames.length;
+
+      if (ownedGames.length === 0) {
+        ownedGrid.innerHTML = `<p class="panel-sub" style="grid-column:1/-1;">Aún no tienes juegos activos en tu cuenta. Solicita uno abajo por WhatsApp.</p>`;
+      } else {
+        ownedGames.forEach(({ game, idx }) => {
           const card = document.createElement("div");
           card.className = "game-card";
           card.innerHTML = `
             <div>
               <div class="game-card-top">
                 <span class="game-badge">✅ Desbloqueado</span>
-                <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">${totalCardsCount} cartas</span>
+                <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">#${idx + 1}</span>
               </div>
               <div class="game-icon" style="margin-top:8px;">${game.icon}</div>
-              <div class="game-title" style="margin-top:4px;">${escapeHtml(game.name)}</div>
-              <div class="game-desc" style="margin-top:4px;">${escapeHtml(game.desc)}</div>
+              <div class="game-title" style="margin-top:4px;">${game.name}</div>
+              <div class="game-desc" style="margin-top:4px;">${game.desc}</div>
             </div>
             <div style="margin-top:8px;">
               <button type="button" class="btn btn-primary btn-sm" style="width:100%;">▶ Jugar Ahora</button>
@@ -2828,31 +3461,28 @@ function doPost(e) {
         });
       }
 
-      // 2. Renderizar AL FINAL los juegos que NO tiene acceso para solicitarlos por WhatsApp
       if (lockedGames.length === 0) {
-        lockedPanel.classList.add("hidden");
+        lockedSection.classList.add("hidden");
       } else {
-        lockedPanel.classList.remove("hidden");
-        lockedGames.forEach(game => {
+        lockedSection.classList.remove("hidden");
+        lockedGames.forEach(({ game, idx }) => {
+          const card = document.createElement("div");
+          card.className = "game-card locked";
           const waGameMsg = `Hola! Soy el usuario *${uName}* (${uEmail}) en BORAXO y quiero adquirir/desbloquear el juego *${game.name}*.`;
           const waUrl = buildWhatsAppUrl(waGameMsg);
 
-          const card = document.createElement("div");
-          card.className = "game-card locked";
           card.innerHTML = `
             <div>
               <div class="game-card-top">
                 <span class="game-badge">🔒 Por adquirir</span>
-                <span style="font-size:0.74rem; color:var(--accent-gold); font-weight:700;">Acceso inmediato</span>
+                <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">#${idx + 1}</span>
               </div>
               <div class="game-icon" style="margin-top:8px;">${game.icon}</div>
-              <div class="game-title" style="margin-top:4px;">${escapeHtml(game.name)}</div>
-              <div class="game-desc" style="margin-top:4px;">${escapeHtml(game.desc)}</div>
+              <div class="game-title" style="margin-top:4px;">${game.name}</div>
+              <div class="game-desc" style="margin-top:4px;">${game.desc}</div>
             </div>
             <div style="margin-top:8px;">
-              <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="width:100%;" data-wa-link="1">
-                💬 Adquirir por WhatsApp
-              </a>
+              <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="width:100%;" data-wa-link="1">💬 Adquirir por WhatsApp</a>
             </div>
           `;
 
@@ -2862,11 +3492,240 @@ function doPost(e) {
               return;
             }
             SoundFX.penaltyHit();
-            showToast(`🔒 "${game.name}" no está activo aún. Toca "Adquirir por WhatsApp" para pedirlo.`);
+            showToast(`🔒 "${game.name}" está disponible para adquirir. Toca el botón verde de WhatsApp.`);
           });
 
           lockedGrid.appendChild(card);
         });
+      }
+    }
+
+    // =========================================================================
+    // MOTOR DE LA ARENA DE JUEGO (SELECTOR INTRA-JUEGO DE NIVELES + "TODOS LOS MODOS")
+    // =========================================================================
+    document.getElementById("intraIntensityGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".intra-level-btn");
+      if (!btn) return;
+      document.querySelectorAll(".intra-level-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.intensity = btn.dataset.level;
+      SoundFX.cardFlip();
+      nextTurn(false);
+    });
+
+    function getSelectedLevelKey() {
+      return state.intensity || "previas";
+    }
+
+    function getPenaltyLevelKey() {
+      if (state.intensity !== "todos_modos") return state.intensity;
+      const levels = ["previas", "picante", "extremo"];
+      return levels[Math.floor(Math.random() * levels.length)];
+    }
+
+    function getLevelLabel(lvl) {
+      return {
+        previas: "🍻 Previas",
+        picante: "🌶️ Picante",
+        extremo: "🔥 Vamo' con todo",
+        todos_modos: "🎲 Todos los modos"
+      }[lvl] || lvl;
+    }
+
+    function getCardsPoolForGame(game, lvl) {
+      if (!game || !game.cards) return [];
+      if (lvl === "todos_modos") {
+        return [
+          ...(game.cards.previas || []),
+          ...(game.cards.picante || []),
+          ...(game.cards.extremo || [])
+        ];
+      }
+      return game.cards[lvl] || [];
+    }
+
+    function getCurrentAndOtherPlayer() {
+      if (state.players.length === 0) return { p1: "Jugador", p2: "otro jugador" };
+      const p1 = state.players[state.turnIndex % state.players.length];
+      let p2 = "otro jugador";
+      if (state.players.length > 1) {
+        const others = state.players.filter((_, i) => i !== (state.turnIndex % state.players.length));
+        p2 = others[Math.floor(Math.random() * others.length)];
+      }
+      return { p1, p2 };
+    }
+
+    function formatPromptText(rawText) {
+      const { p1, p2 } = getCurrentAndOtherPlayer();
+      return rawText.replace(/\{P\}/g, p1).replace(/\{P2\}/g, p2);
+    }
+
+    function pickNonRepeating(key, arr) {
+      if (!arr || arr.length === 0) return { item: "Sin cartas en este nivel", usedCount: 0, totalCount: 0 };
+      if (!state.usedIndices[key] || state.usedIndices[key].length >= arr.length) {
+        state.usedIndices[key] = [];
+      }
+      const available = arr.map((_, i) => i).filter(i => !state.usedIndices[key].includes(i));
+      const chosenIdx = available[Math.floor(Math.random() * available.length)];
+      state.usedIndices[key].push(chosenIdx);
+      return { item: arr[chosenIdx], usedCount: state.usedIndices[key].length, totalCount: arr.length };
+    }
+
+    function startGame(gameId) {
+      if (state.players.length < 2) {
+        showToast("Agrega al menos 2 jugadores para iniciar.");
+        return;
+      }
+      stopAllTimers();
+      SoundFX.welcome();
+      state.activeGameId = gameId;
+      state.turnIndex = 0;
+
+      // Sincronizar visualmente la barra intra-juego con la intensidad actual
+      document.querySelectorAll(".intra-level-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.level === state.intensity);
+      });
+
+      switchView("viewArena");
+      nextTurn(true);
+    }
+
+    document.getElementById("btnBackLobby").addEventListener("click", () => {
+      stopAllTimers();
+      switchView("viewLobby");
+    });
+
+    document.getElementById("btnNextCard").addEventListener("click", () => {
+      state.turnIndex++;
+      nextTurn(false);
+    });
+
+    function nextTurn(isFirst = false) {
+      stopAllTimers();
+      if (!isFirst) SoundFX.cardFlip();
+
+      const game = GAMES_DB.find(g => g.id === state.activeGameId);
+      if (!game) return;
+
+      const lvl = getSelectedLevelKey();
+      const { p1 } = getCurrentAndOtherPlayer();
+
+      document.getElementById("activeTurnBadge").textContent = "Turno: " + p1;
+      document.getElementById("activeLevelBadge").textContent = getLevelLabel(lvl);
+      document.getElementById("cardCategoryLabel").textContent = `${game.icon} ${game.name.toUpperCase()}`;
+
+      const body = document.getElementById("cardDynamicBody");
+      const subnote = document.getElementById("cardSubnoteText");
+      const counterBadge = document.getElementById("activeCounterBadge");
+
+      if (game.type === "cards") {
+        const pool = getCardsPoolForGame(game, lvl);
+        const { item, usedCount, totalCount } = pickNonRepeating(`${game.id}_${lvl}`, pool);
+        counterBadge.textContent = `${usedCount} / ${totalCount}`;
+        body.innerHTML = `<div class="card-prompt">${escapeHtml(formatPromptText(item))}</div>`;
+        subnote.textContent = `Modo activo: ${getLevelLabel(lvl)} • Si no cumples, pulsa ¡Castigo Express!`;
+      }
+      else if (game.type === "speed") {
+        const pool = getCardsPoolForGame(game, lvl);
+        const { item, usedCount, totalCount } = pickNonRepeating(`${game.id}_${lvl}`, pool);
+        counterBadge.textContent = `${usedCount} / ${totalCount}`;
+        let timeLeft = game.seconds || 10;
+        body.innerHTML = `
+          <div class="card-prompt">${escapeHtml(formatPromptText(item))}</div>
+          <div class="timer-display" id="speedCounter">${timeLeft}s</div>
+        `;
+        subnote.textContent = `Modo activo: ${getLevelLabel(lvl)} • ¡Responde antes de 0!`;
+        state.speedTimerId = setInterval(() => {
+          timeLeft--;
+          const el = document.getElementById("speedCounter");
+          if (timeLeft > 0) {
+            SoundFX.tick(timeLeft <= 3);
+            if (el) el.textContent = `${timeLeft}s`;
+          } else {
+            clearInterval(state.speedTimerId);
+            state.speedTimerId = null;
+            SoundFX.boom();
+            if (el) el.textContent = "💥 ¡TIEMPO!";
+            if (navigator.vibrate) navigator.vibrate([250, 100, 250]);
+            showToast(`⏰ ¡Tiempo agotado para ${p1}!`);
+          }
+        }, 1000);
+      }
+      else if (game.type === "dilemma") {
+        const pool = getCardsPoolForGame(game, lvl);
+        const { item, usedCount, totalCount } = pickNonRepeating(`${game.id}_${lvl}`, pool);
+        counterBadge.textContent = `${usedCount} / ${totalCount}`;
+        const optA = escapeHtml(formatPromptText(item.a));
+        const optB = escapeHtml(formatPromptText(item.b));
+        body.innerHTML = `
+          <div class="dilemma-grid">
+            <button type="button" class="dilemma-option" data-opt="A"><strong>🅰️ OPCIÓN A:</strong><br>${optA}</button>
+            <button type="button" class="dilemma-option" data-opt="B"><strong>🅱️ OPCIÓN B:</strong><br>${optB}</button>
+          </div>
+          <div id="dilemmaVoteMsg" style="margin-top:12px; font-size:0.86rem; color:var(--accent-cyan); font-weight:700;">
+            A la cuenta de 3 todos señalan A (izquierda) o B (derecha).
+          </div>
+        `;
+        subnote.textContent = `Modo activo: ${getLevelLabel(lvl)} • La minoría toma 2 sorbos.`;
+        body.querySelectorAll(".dilemma-option").forEach(btn => {
+          btn.addEventListener("click", () => {
+            SoundFX.cardFlip();
+            body.querySelectorAll(".dilemma-option").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            document.getElementById("dilemmaVoteMsg").textContent =
+              `Opción ${btn.dataset.opt} marcada como mayoría. ¡La minoría toma!`;
+          });
+        });
+      }
+      else if (game.type === "king") {
+        const filteredDeck = lvl === "todos_modos"
+          ? game.deck
+          : (lvl === "previas"
+              ? game.deck.filter(c => c.deck === 1)
+              : (lvl === "picante"
+                  ? game.deck.filter(c => c.deck === 2)
+                  : game.deck.filter(c => ["A", "8", "10", "J", "Q", "K"].includes(c.rank))));
+        const activeDeck = filteredDeck.length ? filteredDeck : game.deck;
+        const { item, usedCount, totalCount } = pickNonRepeating(`copa_rey_${lvl}`, activeDeck);
+        counterBadge.textContent = `Carta ${usedCount} / ${totalCount}`;
+        body.innerHTML = `
+          <div class="king-card-box ${item.color === "red" ? "red" : ""}">
+            <div style="font-size:1.3rem;">${item.rank}${item.suit}</div>
+            <div style="font-size:2.4rem;">${item.suit}</div>
+            <div style="font-size:1.3rem; align-self:flex-end;">${item.rank}${item.suit}</div>
+          </div>
+          <div class="card-prompt" style="font-size:1.2rem;">${escapeHtml(formatPromptText(item.text))}</div>
+        `;
+        subnote.textContent = `Modo: ${getLevelLabel(lvl)} • Mazo #${item.deck} • Sacada por ${p1}`;
+      }
+      else if (game.type === "bomb") {
+        const pool = getCardsPoolForGame(game, lvl);
+        const { item, usedCount, totalCount } = pickNonRepeating(`${game.id}_${lvl}`, pool);
+        counterBadge.textContent = `${usedCount} / ${totalCount}`;
+        let hiddenSeconds = Math.floor(Math.random() * 17) + 12;
+        body.innerHTML = `
+          <div class="bomb-icon" id="bombVisual">💣</div>
+          <div class="card-prompt" style="margin-bottom:8px;">${escapeHtml(item)}</div>
+          <div id="bombStatusText" style="color:var(--accent-gold); font-weight:700;">
+            ¡Di una respuesta y pasa el celular al siguiente rápido!
+          </div>
+        `;
+        subnote.textContent = `Modo activo: ${getLevelLabel(lvl)} • Mecha encendida...`;
+        state.bombTimerId = setInterval(() => {
+          hiddenSeconds--;
+          SoundFX.tick(hiddenSeconds <= 4);
+          if (hiddenSeconds <= 0) {
+            clearInterval(state.bombTimerId);
+            state.bombTimerId = null;
+            SoundFX.boom();
+            const bombEl = document.getElementById("bombVisual");
+            const statusEl = document.getElementById("bombStatusText");
+            if (bombEl) { bombEl.textContent = "💥"; bombEl.classList.add("bomb-exploded"); }
+            if (statusEl) statusEl.innerHTML = `<span style="color:#ff5577; font-size:1.2rem;">¡BOOM! Explotó en tus manos.</span>`;
+            if (navigator.vibrate) navigator.vibrate([450, 150, 450]);
+            showToast("💥 ¡BOOM! Quien tenga el celular gira la Ruleta Express.");
+          }
+        }, 1000);
       }
     }
 
@@ -3066,11 +3925,8 @@ function doPost(e) {
       SoundFX.rouletteSpin();
       rouletteResultBox.textContent = "Girando... 🎡";
 
-      const effectivePenaltyLevel = state.intensity === "todos_los_modos"
-        ? ["previas", "picante", "vamo_con_todo"][Math.floor(Math.random() * 3)]
-        : state.intensity;
-
-      const pool = ROULETTE_PENALTIES[effectivePenaltyLevel] || ROULETTE_PENALTIES.previas;
+      const lvl = getPenaltyLevelKey();
+      const pool = ROULETTE_PENALTIES[lvl] || ROULETTE_PENALTIES.previas;
       const chosen = pool[Math.floor(Math.random() * pool.length)];
 
       state.wheelRotation += 1800 + Math.floor(Math.random() * 360);
