@@ -50,13 +50,13 @@
     body.tv-mode .card-prompt { font-size: clamp(1.8rem, 3.2vw, 2.4rem); }
     body.tv-mode .play-card { min-height: 430px; padding: 34px 28px; }
 
-    /* ================= TOPBAR ================= */
+    /* ================= TOPBAR COMPACTA Y ALINEADA ================= */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 16px;
-      background: rgba(11, 8, 22, 0.88);
+      padding: 8px 14px;
+      background: rgba(11, 8, 22, 0.9);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-soft);
@@ -64,46 +64,63 @@
       top: 0;
       z-index: 60;
       gap: 8px;
+      flex-wrap: nowrap;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-weight: 900;
-      font-size: 1.22rem;
-      letter-spacing: 1.2px;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .brand-text {
       background: linear-gradient(90deg, #ff2e93, #00f0ff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      flex-shrink: 0;
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       justify-content: flex-end;
+      min-width: 0;
     }
 
     .pill-btn {
-      background: rgba(27, 21, 51, 0.9);
+      background: rgba(27, 21, 51, 0.92);
       color: var(--text-main);
       border: 1px solid var(--border-soft);
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 4px;
       transition: transform 0.15s, border-color 0.2s, background 0.2s;
       min-height: 34px;
+      flex-shrink: 0;
+    }
+    .pill-btn.icon-only {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      font-size: 1rem;
     }
     .pill-btn:hover { border-color: var(--accent-cyan); transform: translateY(-1px); }
-    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn:active { transform: scale(0.95); }
     .pill-btn.switch-view {
       background: rgba(0, 240, 255, 0.14);
       border-color: rgba(0, 240, 255, 0.45);
@@ -118,17 +135,20 @@
       background: rgba(255, 209, 102, 0.12);
       border-radius: 999px;
       border: 1px solid rgba(255, 209, 102, 0.3);
-      max-width: 130px;
+      max-width: 135px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .user-badge:empty { display: none; }
 
     @media (max-width: 480px) {
-      .topbar { padding: 9px 12px; }
-      .brand { font-size: 1.08rem; }
-      .pill-btn { padding: 6px 9px; font-size: 0.74rem; }
-      .user-badge { max-width: 95px; padding: 4px 8px; font-size: 0.72rem; }
+      .topbar { padding: 7px 10px; gap: 6px; }
+      .brand { font-size: 1.02rem; gap: 5px; }
+      .brand-icon { font-size: 1.12rem; }
+      .pill-btn { padding: 5px 8px; font-size: 0.74rem; min-height: 32px; }
+      .pill-btn.icon-only { width: 32px; height: 32px; font-size: 0.95rem; }
+      .user-badge { max-width: 96px; padding: 4px 8px; font-size: 0.72rem; }
     }
 
     /* ================= LAYOUT ================= */
@@ -201,7 +221,7 @@
       border: 1px solid var(--border-soft);
       background: var(--bg-input);
       color: var(--text-main);
-      font-size: 16px; /* Evita zoom automático en iOS */
+      font-size: 16px;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
@@ -464,7 +484,7 @@
       margin-top: 8px;
     }
 
-    /* ================= LOBBY DE USUARIO (MEJORADO MÓVIL + DESKTOP) ================= */
+    /* ================= LOBBY DE USUARIO ================= */
     .player-input-row {
       display: flex;
       gap: 8px;
@@ -613,23 +633,82 @@
       margin-bottom: 14px;
     }
 
+    /* ================= BOTÓN FLOTANTE WHATSAPP Y RULETA REDONDA ================= */
     .wa-floating-btn {
       position: fixed;
-      right: 16px;
-      bottom: calc(16px + var(--safe-bottom));
+      right: 14px;
+      bottom: calc(14px + var(--safe-bottom));
       z-index: 80;
       background: linear-gradient(135deg, #25d366, #128c7e);
       color: #fff;
-      padding: 11px 16px;
+      padding: 10px 15px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .roulette-floating-btn {
+      position: fixed;
+      right: 16px;
+      bottom: calc(66px + var(--safe-bottom));
+      z-index: 82;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 3px solid #ffd166;
+      background: conic-gradient(
+        from 0deg,
+        #ff2e93 0deg 60deg,
+        #00b4d8 60deg 120deg,
+        #10b981 120deg 180deg,
+        #f59e0b 180deg 240deg,
+        #8b5cf6 240deg 300deg,
+        #ef4444 300deg 360deg
+      );
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72), 0 0 22px rgba(255, 46, 147, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .roulette-floating-btn::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 10px solid #ffd166;
+    }
+    .roulette-floating-inner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #120d24;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+    .roulette-floating-btn:hover {
+      transform: scale(1.08) rotate(12deg);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 28px rgba(0, 240, 255, 0.55);
+    }
+    .roulette-floating-btn:active {
+      transform: scale(0.94);
     }
 
     /* ================= VISTA SUBMENÚ PREVIO DEL JUEGO ================= */
@@ -694,58 +773,18 @@
     }
     .intensity-choice-sub { font-size: 0.8rem; color: var(--text-muted); line-height: 1.38; }
 
-    /* Selector de Vidas (Verdades) en Submenú de Verdad o Reto */
-    .lives-presets-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-top: 8px;
-    }
-    @media (max-width: 540px) { .lives-presets-grid { grid-template-columns: repeat(3, 1fr); } }
-
-    .life-preset-btn {
-      background: var(--bg-card);
-      border: 2px solid var(--border-soft);
-      color: var(--text-main);
-      padding: 12px 8px;
-      border-radius: 13px;
-      font-weight: 900;
-      font-size: 0.92rem;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      transition: all 0.15s ease;
-    }
-    .life-preset-btn.active {
-      background: linear-gradient(135deg, rgba(255, 59, 92, 0.25), rgba(255, 209, 102, 0.18));
-      border-color: #ff3b5c;
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(255, 59, 92, 0.28);
-    }
-
-    /* ================= ARENA DE JUEGO ACTIVO (OPTIMIZADA MÓVIL + DESKTOP) ================= */
+    /* ================= ARENA DE JUEGO ACTIVO LIMPIA ================= */
     #viewArena {
       flex: 1;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .arena-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .arena-badges-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      gap: 10px;
     }
 
     .turn-pill {
@@ -765,48 +804,10 @@
       background: rgba(255, 46, 147, 0.16);
       border: 1px solid rgba(255, 46, 147, 0.5);
       color: #fbcfe8;
-      padding: 6px 11px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.78rem;
-    }
-
-    /* Barra de Vidas en Verdad o Reto */
-    .lives-scoreboard {
-      display: flex;
-      gap: 7px;
-      background: rgba(14, 11, 28, 0.85);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 9px 11px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .lives-scoreboard::-webkit-scrollbar { display: none; }
-
-    .player-life-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .player-life-chip.current-turn {
-      border-color: var(--accent-cyan);
-      color: #fff;
-      background: rgba(0, 240, 255, 0.16);
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.22);
-    }
-    .player-life-chip.zero-lives {
-      border-color: rgba(255, 59, 92, 0.45);
-      color: #fda4af;
+      font-size: 0.8rem;
     }
 
     /* Carta Principal de Juego */
@@ -850,6 +851,14 @@
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
+    .card-header-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
     .card-category {
       font-size: 0.78rem;
       text-transform: uppercase;
@@ -872,6 +881,22 @@
       border-radius: 999px;
       font-size: 0.7rem;
       font-weight: 800;
+    }
+
+    .in-card-turn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      color: #a5f3fc;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: none;
+      letter-spacing: 0.2px;
     }
 
     .card-center-stage {
@@ -908,22 +933,17 @@
     }
 
     .card-subnote { font-size: 0.82rem; color: var(--text-muted); }
-    .swipe-hint {
-      font-size: 0.72rem;
-      color: rgba(148, 163, 184, 0.65);
-      font-weight: 600;
-    }
 
     /* Verdad o Reto Elección */
     .vr-choice-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 14px;
       width: 100%;
       max-width: 580px;
-      margin: 10px auto 0;
+      margin: 18px auto 0;
     }
-    @media (max-width: 520px) { .vr-choice-grid { grid-template-columns: 1fr; gap: 10px; } }
+    @media (max-width: 520px) { .vr-choice-grid { grid-template-columns: 1fr; gap: 12px; } }
 
     .vr-choice-card {
       border-radius: 18px;
@@ -952,12 +972,12 @@
       box-shadow: 0 10px 24px rgba(255, 46, 147, 0.18);
     }
 
-    /* ================= REDISEÑO PREMIUM: ¿QUÉ PREFIERES? ================= */
+    /* ================= ¿QUÉ PREFIERES? ================= */
     .dilemma-arena {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       margin: 4px 0;
     }
 
@@ -966,13 +986,13 @@
       align-items: center;
       gap: 8px;
       margin: 0 auto;
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.86rem;
       font-weight: 800;
-      color: #e2e8f0;
+      color: var(--accent-gold);
     }
 
     .dilemma-cards-stage {
@@ -1112,11 +1132,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.68);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #e2e8f0;
       padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .dilemma-result-banner {
@@ -1139,43 +1159,43 @@
       color: #fbcfe8;
     }
 
-    /* Naipe realista para Juego del Rey */
+    /* Naipe realista más grande y espaciado para Juego del Rey */
     .king-card-box {
       background: linear-gradient(145deg, #ffffff, #f1f5f9);
       color: #0f172a;
-      border-radius: 18px;
-      padding: 14px 18px;
-      width: 148px;
-      height: 196px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(255, 209, 102, 0.45);
+      border-radius: 20px;
+      padding: 16px 20px;
+      width: 168px;
+      height: 222px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 0 3px rgba(255, 209, 102, 0.5);
       display: inline-flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       font-weight: 900;
-      margin-bottom: 10px;
+      margin: 14px 0 24px;
     }
     .king-card-box.red { color: #dc2626; }
-    .king-corner-top { align-self: flex-start; font-size: 1.25rem; line-height: 1; }
-    .king-center-suit { font-size: 3rem; line-height: 1; }
-    .king-corner-bot { align-self: flex-end; font-size: 1.25rem; line-height: 1; transform: rotate(180deg); }
+    .king-corner-top { align-self: flex-start; font-size: 1.4rem; line-height: 1; }
+    .king-center-suit { font-size: 3.5rem; line-height: 1; }
+    .king-corner-bot { align-self: flex-end; font-size: 1.4rem; line-height: 1; transform: rotate(180deg); }
 
     /* Temporizador y Barra de Progreso Ritmo Express */
     .speed-timer-wrap {
       width: 100%;
       max-width: 340px;
-      margin: 8px auto 0;
+      margin: 12px auto 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
     .timer-display {
-      font-size: 2.8rem;
+      font-size: 2.6rem;
       font-weight: 900;
       color: var(--accent-gold);
       font-variant-numeric: tabular-nums;
-      line-height: 1;
+      line-height: 1.1;
     }
     .timer-display.urgent { color: var(--accent-danger); animation: pulseBomb 0.35s infinite alternate; }
     .speed-bar-track {
@@ -1199,46 +1219,36 @@
       filter: drop-shadow(0 0 18px rgba(255, 59, 92, 0.45));
     }
     @keyframes pulseBomb { from { transform: scale(1); } to { transform: scale(1.16); } }
-    .bomb-exploded { animation: none; transform: scale(1.32); }
+    .bomb-exploded { animation: none; transform: scale(1.3); }
 
-    /* Controles inferiores de la Arena (Sticky en móvil en zona del pulgar) */
+    /* Botón Siguiente Centrado debajo de la Carta */
     .arena-controls {
-      display: grid;
-      grid-template-columns: 1fr 1.45fr;
-      gap: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       width: 100%;
+      padding-top: 4px;
     }
     .arena-controls .btn {
-      min-height: 54px;
-      font-size: 0.98rem;
+      width: 100%;
+      max-width: 320px;
+      min-height: 52px;
+      font-size: 1rem;
       border-radius: 16px;
     }
 
     @media (max-width: 640px) {
       .app-shell.in-arena {
-        padding: 10px 12px calc(86px + var(--safe-bottom));
+        padding: 10px 12px calc(126px + var(--safe-bottom));
       }
       .play-card {
-        min-height: calc(100dvh - 220px);
+        min-height: calc(100dvh - 235px);
         padding: 18px 16px;
         border-radius: 22px;
       }
-      .arena-controls {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 75;
-        padding: 10px 12px calc(10px + var(--safe-bottom));
-        background: rgba(11, 8, 22, 0.94);
-        backdrop-filter: blur(14px);
-        border-top: 1px solid var(--border-soft);
-      }
-      /* En arena móvil ocultamos el botón flotante de WhatsApp para no tapar "Siguiente" */
-      body.arena-active .wa-floating-btn { display: none !important; }
     }
 
-    /* ================= MODAL RULETA DE CASTIGO EXPRESS MEJORADA ================= */
+    /* ================= MODAL RULETA DE CASTIGO EXPRESS ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1354,7 +1364,7 @@
     /* ================= TOAST ================= */
     .toast {
       position: fixed;
-      top: 66px;
+      top: 60px;
       left: 50%;
       transform: translateX(-50%) translateY(-90px);
       background: rgba(31, 24, 58, 0.96);
@@ -1377,15 +1387,18 @@
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR -->
+  <!-- BARRA SUPERIOR COMPACTA: ICONO Y NOMBRE LADO A LADO + ICONOS EN CELULAR -->
   <header class="topbar">
-    <div class="brand">🍻 BORAXO</div>
+    <div class="brand">
+      <span class="brand-icon">🍻</span>
+      <span class="brand-text">BORAXO</span>
+    </div>
     <div class="topbar-actions">
       <span id="userBadge" class="user-badge"></span>
-      <button type="button" id="btnSwitchViewQuick" class="pill-btn switch-view hidden">🎮 Usuario</button>
-      <button type="button" id="btnSoundToggle" class="pill-btn" aria-label="Alternar sonido">🔊 ON</button>
-      <button type="button" id="btnTvMode" class="pill-btn" aria-label="Modo pantalla grande">📺 TV</button>
-      <button type="button" id="btnLogout" class="pill-btn hidden">Salir</button>
+      <button type="button" id="btnSwitchViewQuick" class="pill-btn switch-view hidden">🎮</button>
+      <button type="button" id="btnSoundToggle" class="pill-btn icon-only" aria-label="Alternar sonido" title="Sonido">🔊</button>
+      <button type="button" id="btnTvMode" class="pill-btn icon-only" aria-label="Modo pantalla grande" title="Modo TV">📺</button>
+      <button type="button" id="btnLogout" class="pill-btn icon-only hidden" aria-label="Cerrar sesión" title="Salir">🚪</button>
     </div>
   </header>
 
@@ -1585,7 +1598,7 @@
           <h3 class="catalog-section-title">🔥 Tus Juegos Activos (<span id="ownedGamesCount">0</span>)</h3>
           <span class="status-pill status-ok">Listos para jugar</span>
         </div>
-        <p class="panel-sub">Elige un juego para configurar su intensidad y reglas antes de empezar.</p>
+        <p class="panel-sub">Elige un juego para escoger su intensidad y reglas antes de empezar.</p>
         <div id="ownedGamesGrid" class="games-grid"></div>
       </div>
 
@@ -1624,9 +1637,30 @@
         <p class="submenu-hero-desc" id="setupGameDesc">Descripción del juego.</p>
       </div>
 
+      <!-- APARTADO DE VIDAS SOLO PARA VERDAD O RETO (DEBAJO DE LA TARJETA DEL JUEGO) -->
+      <div id="truthLivesSetupPanel" class="panel hidden">
+        <h3 class="panel-title">❤️ Cantidad de Vidas (Salvavidas de Verdad)</h3>
+        <p class="panel-sub">
+          Digita cuántas vidas tendrá cada jugador para elegir <strong>Verdad</strong>. Al quedarse en 0, solo podrán hacer Retos.
+        </p>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="truthLivesInput">Vidas por jugador (1 a 20):</label>
+          <input
+            type="number"
+            id="truthLivesInput"
+            min="1"
+            max="20"
+            value="3"
+            inputmode="numeric"
+            placeholder="Ej. 3"
+            style="font-weight:900; font-size:1.15rem; text-align:center;"
+          />
+        </div>
+      </div>
+
       <!-- CONFIGURACIÓN DE INTENSIDAD ANTES DE INICIAR -->
       <div class="panel">
-        <h3 class="panel-title">🌡️ Paso 1: Elige la Intensidad de la Partida</h3>
+        <h3 class="panel-title">🌡️ Elige la Intensidad de la Partida</h3>
         <p class="panel-sub">Este nivel definirá las cartas que aparecerán durante todo el juego.</p>
 
         <div id="setupIntensityGrid" class="intensity-cards-grid">
@@ -1664,67 +1698,25 @@
         </div>
       </div>
 
-      <!-- PASO 2 EXCLUSIVO PARA VERDAD O RETO: VIDAS / SALVAVIDAS DE VERDAD -->
-      <div id="truthLivesSetupPanel" class="panel hidden">
-        <h3 class="panel-title">❤️ Paso 2: Vidas (Salvavidas de Verdad por Jugador)</h3>
-        <p class="panel-sub">
-          Cada vida permite elegir <strong>Verdad</strong> en lugar de Reto. Cuando un jugador gasta todas sus vidas en la partida, <strong>solo podrá hacer Retos</strong>.
-        </p>
-
-        <div id="livesPresetsGrid" class="lives-presets-grid">
-          <button type="button" class="life-preset-btn" data-lives="1">
-            <span>❤️ 1</span>
-            <span style="font-size:0.72rem; color:var(--text-muted);">1 Verdad</span>
-          </button>
-          <button type="button" class="life-preset-btn" data-lives="2">
-            <span>❤️❤️ 2</span>
-            <span style="font-size:0.72rem; color:var(--text-muted);">2 Verdades</span>
-          </button>
-          <button type="button" class="life-preset-btn active" data-lives="3">
-            <span>❤️❤️❤️ 3</span>
-            <span style="font-size:0.72rem; color:var(--text-muted);">Clásico</span>
-          </button>
-          <button type="button" class="life-preset-btn" data-lives="5">
-            <span>🔥 5</span>
-            <span style="font-size:0.72rem; color:var(--text-muted);">5 Verdades</span>
-          </button>
-          <button type="button" class="life-preset-btn" data-lives="custom">
-            <span>✏️ Otro</span>
-            <span style="font-size:0.72rem; color:var(--text-muted);">Elegir</span>
-          </button>
-        </div>
-
-        <div id="customLivesWrap" class="hidden" style="margin-top:12px;">
-          <label for="customLivesInput" style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px; font-weight:700;">
-            Cantidad personalizada de vidas (1 a 20):
-          </label>
-          <input type="number" id="customLivesInput" min="1" max="20" value="4" />
-        </div>
-      </div>
-
       <button type="button" id="btnLaunchConfiguredGame" class="btn btn-primary" style="width:100%; padding:15px; font-size:1.05rem;">
         🚀 ¡Comenzar Partida!
       </button>
     </section>
 
     <!-- =======================================================================
-         VISTA 5: ARENA DE JUEGO ACTIVO
+         VISTA 5: ARENA DE JUEGO ACTIVO (LIMPIA: REGRESAR + MODO + CARTA + SIGUIENTE)
          ======================================================================= -->
     <section id="viewArena" class="view">
       <div class="arena-top-bar">
         <button type="button" id="btnBackLobby" class="btn btn-secondary btn-sm">← Juegos</button>
-        <div class="arena-badges-group">
-          <span id="activeTurnBadge" class="turn-pill">🎯 Turno: Todos</span>
-          <span id="activeModeBadge" class="mode-pill-readonly">🍻 Previas</span>
-          <span id="activeCounterBadge" class="turn-pill" style="border-color: rgba(255,209,102,0.55); color: var(--accent-gold);">1 / 10</span>
-        </div>
+        <span id="activeModeBadge" class="mode-pill-readonly">🍻 Previas</span>
       </div>
 
-      <!-- MARCADOR DE VIDAS (SOLO EN VERDAD O RETO) -->
-      <div id="vrLivesScoreboard" class="lives-scoreboard hidden"></div>
-
       <div class="play-card" id="playCardContainer">
-        <div class="card-category" id="cardCategoryLabel">CATEGORÍA</div>
+        <div class="card-header-stack" id="cardHeaderStack">
+          <div class="card-category" id="cardCategoryLabel">CATEGORÍA</div>
+          <div id="inCardTurnContainer"></div>
+        </div>
 
         <div class="card-center-stage" id="cardDynamicBody">
           <div class="card-prompt" id="cardPromptText">Pulsa "Siguiente" para comenzar</div>
@@ -1732,23 +1724,26 @@
 
         <div class="card-footer-hint">
           <div class="card-subnote" id="cardSubnoteText">Nivel activo aplicado</div>
-          <div class="swipe-hint" id="swipeHintText">Desliza ← o pulsa Siguiente para avanzar</div>
         </div>
       </div>
 
       <div class="arena-controls">
-        <button type="button" id="btnPenaltyAction" class="btn btn-danger">🎡 ¡Castigo!</button>
         <button type="button" id="btnNextCard" class="btn btn-primary">Siguiente →</button>
       </div>
     </section>
   </div>
+
+  <!-- BOTÓN FLOTANTE REDONDO EN FORMA DE RULETA (ARRIBA DE PEDIR MÁS JUEGOS) -->
+  <button type="button" id="btnPenaltyAction" class="roulette-floating-btn hidden" aria-label="Ruleta de Castigo Express" title="Ruleta de Castigo Express">
+    <span class="roulette-floating-inner">🎡</span>
+  </button>
 
   <!-- BOTÓN FLOTANTE DE WHATSAPP EN VISTA USUARIO -->
   <a id="waFloatingBtn" href="#" target="_blank" rel="noopener" class="wa-floating-btn hidden">
     💬 Pedir más juegos
   </a>
 
-  <!-- MODAL: RULETA DE CASTIGO EXPRESS (SVG MULTICOLOR MEJORADA) -->
+  <!-- MODAL: RULETA DE CASTIGO EXPRESS (SVG MULTICOLOR) -->
   <div id="rouletteModal" class="modal-backdrop">
     <div class="modal-card">
       <h3 class="panel-title" style="justify-content:center; font-size:1.2rem;">🎡 Ruleta de Castigo Express</h3>
@@ -1811,7 +1806,7 @@
     }
 
     // =========================================================================
-    // 2. MOTOR DE AUDIO SINTETIZADO (WEB AUDIO API)
+    // 2. MOTOR DE AUDIO SINTETIZADO (WEB AUDIO API + TIC TAC CLÁSICO)
     // =========================================================================
     const SoundFX = {
       ctx: null,
@@ -1860,6 +1855,30 @@
         this.playTone(urgent ? 980 : 720, "square", 0.06, urgent ? 0.16 : 0.10, 0);
       },
 
+      // Sonido clásico Tic-Tac de reloj mecánico para La Bomba
+      ticTac(isTac = false, intensity = 0) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "triangle";
+        // Alterna entre "Tic" agudo y "Tac" más grave, subiendo ligeramente con la tensión
+        const baseFreq = isTac ? (680 + intensity * 120) : (940 + intensity * 150);
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.45, now + 0.045);
+
+        const vol = 0.2 + intensity * 0.14;
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      },
+
       boom() {
         this.playTone(130, "sawtooth", 0.55, 0.35, 0);
         this.playTone(75, "square", 0.65, 0.35, 0.05);
@@ -1878,7 +1897,7 @@
     };
 
     // =========================================================================
-    // 3. BASE DE DATOS DE LOS 7 JUEGOS Y CASTIGOS DE RULETA (ORIGINALES)
+    // 3. BASE DE DATOS DE LOS 7 JUEGOS Y CASTIGOS DE RULETA
     // =========================================================================
     const GAMES_DB = [
       {
@@ -2236,10 +2255,10 @@
       pendingVerifyEmail: "",
       players: [],
       turnIndex: 0,
-      intensity: "previas", // previas | picante | vamo | todos
+      intensity: "previas",
       pendingSetupGameId: null,
       truthLivesPerPlayer: 3,
-      playerLivesMap: {}, // { playerIndex: remainingLives }
+      playerLivesMap: {},
       activeGameId: null,
       usedIndices: {},
       bombTimerId: null,
@@ -2494,12 +2513,20 @@ function doPost(e) {
       document.body.classList.toggle("arena-active", isArena);
       document.getElementById("appShell").classList.toggle("in-arena", isArena);
       document.getElementById("waFloatingBtn").classList.toggle("hidden", !isUserView);
+      document.getElementById("btnPenaltyAction").classList.toggle("hidden", !isArena);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function stopAllTimers() {
-      if (state.bombTimerId) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
-      if (state.speedTimerId) { clearInterval(state.speedTimerId); state.speedTimerId = null; }
+      if (state.bombTimerId) {
+        clearInterval(state.bombTimerId);
+        clearTimeout(state.bombTimerId);
+        state.bombTimerId = null;
+      }
+      if (state.speedTimerId) {
+        clearInterval(state.speedTimerId);
+        state.speedTimerId = null;
+      }
     }
 
     async function callBackend(payload) {
@@ -2521,18 +2548,18 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // 6. CONTROLES SUPERIORES (SONIDO, MODO TV, ALTERNAR VISTA ADMIN/USUARIO)
+    // 6. CONTROLES SUPERIORES (SONIDO ICONO, MODO TV, SALIR ICONO)
     // =========================================================================
     document.getElementById("btnSoundToggle").addEventListener("click", () => {
       SoundFX.enabled = !SoundFX.enabled;
-      document.getElementById("btnSoundToggle").textContent = SoundFX.enabled ? "🔊 ON" : "🔇 Mute";
+      document.getElementById("btnSoundToggle").textContent = SoundFX.enabled ? "🔊" : "🔇";
       if (SoundFX.enabled) SoundFX.cardFlip();
     });
 
     document.getElementById("btnTvMode").addEventListener("click", () => {
       document.body.classList.toggle("tv-mode");
       const isTv = document.body.classList.contains("tv-mode");
-      document.getElementById("btnTvMode").textContent = isTv ? "📱 Normal" : "📺 TV";
+      document.getElementById("btnTvMode").textContent = isTv ? "📱" : "📺";
       if (isTv && document.documentElement.requestFullscreen && !document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
       } else if (!isTv && document.fullscreenElement) {
@@ -2760,11 +2787,12 @@ function doPost(e) {
     }
 
     async function enterAdminPanel() {
-      document.getElementById("userBadge").textContent = "👑 " + state.session.username;
+      document.getElementById("userBadge").textContent = state.session.username;
       document.getElementById("btnLogout").classList.remove("hidden");
       const switchBtn = document.getElementById("btnSwitchViewQuick");
       switchBtn.classList.remove("hidden");
-      switchBtn.textContent = "🎮 Usuario";
+      switchBtn.textContent = "🎮";
+      switchBtn.title = "Probar vista usuario";
 
       document.getElementById("adminScriptUrl").value = state.scriptUrl;
       document.getElementById("adminWhatsappInput").value = state.whatsappNumber;
@@ -3285,13 +3313,14 @@ function doPost(e) {
     });
 
     function enterUserLobby() {
-      document.getElementById("userBadge").textContent = "🍻 " + state.session.username;
+      document.getElementById("userBadge").textContent = state.session.username;
       document.getElementById("btnLogout").classList.remove("hidden");
 
       const switchBtn = document.getElementById("btnSwitchViewQuick");
       if (state.session.role === "superadmin") {
         switchBtn.classList.remove("hidden");
-        switchBtn.textContent = "🛡️ Admin";
+        switchBtn.textContent = "🛡️";
+        switchBtn.title = "Volver a Admin";
       } else {
         switchBtn.classList.add("hidden");
       }
@@ -3395,7 +3424,7 @@ function doPost(e) {
               <div class="game-desc" style="margin-top:10px;">${escapeHtml(game.desc)}</div>
             </div>
             <div>
-              <button type="button" class="btn btn-primary btn-sm" style="width:100%;">⚙️ Configurar y Jugar</button>
+              <button type="button" class="btn btn-primary btn-sm" style="width:100%;">🎯 Escoger modo</button>
             </div>
           `;
           card.addEventListener("click", () => openGameSetupSubmenu(game.id));
@@ -3470,6 +3499,7 @@ function doPost(e) {
       const livesPanel = document.getElementById("truthLivesSetupPanel");
       if (game.id === "verdad_reto") {
         livesPanel.classList.remove("hidden");
+        document.getElementById("truthLivesInput").value = state.truthLivesPerPlayer || 3;
       } else {
         livesPanel.classList.add("hidden");
       }
@@ -3487,28 +3517,7 @@ function doPost(e) {
       });
     });
 
-    document.getElementById("livesPresetsGrid").addEventListener("click", (e) => {
-      const btn = e.target.closest(".life-preset-btn");
-      if (!btn) return;
-      SoundFX.cardFlip();
-
-      document.querySelectorAll("#livesPresetsGrid .life-preset-btn").forEach(b => {
-        b.classList.toggle("active", b === btn);
-      });
-
-      const val = btn.dataset.lives;
-      const customWrap = document.getElementById("customLivesWrap");
-      if (val === "custom") {
-        customWrap.classList.remove("hidden");
-        const parsed = parseInt(document.getElementById("customLivesInput").value, 10);
-        state.truthLivesPerPlayer = (!isNaN(parsed) && parsed >= 1) ? Math.min(20, parsed) : 3;
-      } else {
-        customWrap.classList.add("hidden");
-        state.truthLivesPerPlayer = parseInt(val, 10) || 3;
-      }
-    });
-
-    document.getElementById("customLivesInput").addEventListener("input", (e) => {
+    document.getElementById("truthLivesInput").addEventListener("input", (e) => {
       const parsed = parseInt(e.target.value, 10);
       if (!isNaN(parsed) && parsed >= 1) {
         state.truthLivesPerPlayer = Math.min(20, parsed);
@@ -3522,6 +3531,10 @@ function doPost(e) {
 
     document.getElementById("btnLaunchConfiguredGame").addEventListener("click", () => {
       if (!state.pendingSetupGameId) return;
+      if (state.pendingSetupGameId === "verdad_reto") {
+        const parsed = parseInt(document.getElementById("truthLivesInput").value, 10);
+        state.truthLivesPerPlayer = (!isNaN(parsed) && parsed >= 1) ? Math.min(20, parsed) : 3;
+      }
       startGame(state.pendingSetupGameId);
     });
 
@@ -3587,28 +3600,6 @@ function doPost(e) {
         .replace(/\{P2\}/g, `<span class="player-highlight">${escapeHtml(p2)}</span>`);
     }
 
-    function renderTruthLivesScoreboard() {
-      const board = document.getElementById("vrLivesScoreboard");
-      if (state.activeGameId !== "verdad_reto") {
-        board.classList.add("hidden");
-        return;
-      }
-      board.classList.remove("hidden");
-      const currentIdx = state.turnIndex % state.players.length;
-
-      board.innerHTML = state.players.map((name, idx) => {
-        const lives = state.playerLivesMap[idx] ?? 0;
-        const isCurrent = idx === currentIdx;
-        const hearts = lives > 0 ? `❤️ ×${lives}` : "💀 0 (Solo Reto)";
-        return `
-          <span class="player-life-chip ${isCurrent ? "current-turn" : ""} ${lives === 0 ? "zero-lives" : ""}">
-            <span>${escapeHtml(name)}</span>
-            <span>${hearts}</span>
-          </span>
-        `;
-      }).join("");
-    }
-
     function startGame(gameId) {
       if (state.players.length < 2) {
         showToast("Agrega al menos 2 jugadores para iniciar.");
@@ -3634,7 +3625,6 @@ function doPost(e) {
     document.getElementById("btnBackLobby").addEventListener("click", () => {
       stopAllTimers();
       state.activeGameId = null;
-      document.getElementById("vrLivesScoreboard").classList.add("hidden");
       switchView("viewLobby");
     });
 
@@ -3667,7 +3657,7 @@ function doPost(e) {
       }, { passive: true });
     })();
 
-    // Atajos de teclado en navegador (Espacio / Flecha derecha / C / 1 / 2)
+    // Atajos de teclado en navegador
     document.addEventListener("keydown", (e) => {
       const arenaActive = document.getElementById("viewArena").classList.contains("active");
       const rouletteOpen = document.getElementById("rouletteModal").classList.contains("active");
@@ -3695,7 +3685,7 @@ function doPost(e) {
     function animatePlayCard(sourceLevel) {
       const cardEl = document.getElementById("playCardContainer");
       cardEl.classList.remove("card-enter", "level-previas", "level-picante", "level-vamo");
-      void cardEl.offsetWidth; // reflow para reiniciar animación
+      void cardEl.offsetWidth;
       cardEl.classList.add("card-enter", `level-${sourceLevel || "previas"}`);
     }
 
@@ -3709,25 +3699,26 @@ function doPost(e) {
       const { p1, p1Idx } = getCurrentAndOtherPlayer();
       const wrappedPool = getFilteredDeck(game);
       const poolKey = `${game.id}_${state.intensity}`;
-      const { entry, usedCount, totalCount } = pickNonRepeatingFromPool(poolKey, wrappedPool);
+      const { entry } = pickNonRepeatingFromPool(poolKey, wrappedPool);
 
       animatePlayCard(entry.sourceLevel);
 
-      document.getElementById("activeTurnBadge").textContent = "🎯 " + p1;
-      document.getElementById("activeCounterBadge").textContent = `${usedCount} / ${totalCount}`;
       document.getElementById("cardCategoryLabel").innerHTML = `
         <span>${game.icon} ${escapeHtml(game.name.toUpperCase())}</span>
         <span class="card-level-tag">${getLevelLabel(entry.sourceLevel)}</span>
       `;
 
-      renderTruthLivesScoreboard();
+      const inCardTurnEl = document.getElementById("inCardTurnContainer");
+      const gamesWithTurnInCard = ["yo_nunca", "verdad_reto", "tomanji_caos", "parame_mano"];
+      if (gamesWithTurnInCard.includes(game.id)) {
+        inCardTurnEl.innerHTML = `<div class="in-card-turn-pill">🎯 Turno: <strong>${escapeHtml(p1)}</strong></div>`;
+      } else {
+        inCardTurnEl.innerHTML = "";
+      }
 
       const body = document.getElementById("cardDynamicBody");
       const subnote = document.getElementById("cardSubnoteText");
-      const swipeHint = document.getElementById("swipeHintText");
-      swipeHint.textContent = window.innerWidth <= 640
-        ? "Desliza ← sobre la carta o pulsa Siguiente"
-        : "Atajo PC: [Espacio] o [→] para Siguiente • [C] para Castigo";
+      subnote.style.display = "block";
 
       // 1. VERDAD O RETO CON VIDAS POR JUGADOR
       if (game.type === "truth_dare") {
@@ -3737,14 +3728,14 @@ function doPost(e) {
 
         body.innerHTML = `
           <div id="vrStageContainer" style="width:100%;">
-            <div class="card-prompt" style="margin-bottom:6px;">
+            <div class="card-prompt" style="margin-bottom:8px;">
               <span class="player-highlight">${escapeHtml(p1)}</span>, ¿eliges Verdad o Reto?
             </div>
-            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:22px;">
               Tienes <strong style="color:${remainingLives > 0 ? "#6ee7b7" : "#fda4af"};">${remainingLives} ${remainingLives === 1 ? "vida" : "vidas"}</strong> restantes para usar Verdad.
             </p>
 
-            <div class="vr-choice-grid">
+            <div class="vr-choice-grid" style="margin-top:16px;">
               <button type="button" id="btnChooseTruth" class="vr-choice-card truth" ${remainingLives <= 0 ? "disabled" : ""}>
                 <span style="font-size:2rem;">💬</span>
                 <span style="font-weight:900; font-size:1.08rem;">VERDAD</span>
@@ -3770,10 +3761,9 @@ function doPost(e) {
           btnTruth.addEventListener("click", () => {
             SoundFX.cardFlip();
             state.playerLivesMap[p1Idx] = Math.max(0, (state.playerLivesMap[p1Idx] ?? 0) - 1);
-            renderTruthLivesScoreboard();
             const leftNow = state.playerLivesMap[p1Idx];
             document.getElementById("vrStageContainer").innerHTML = `
-              <div style="display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(0,240,255,0.16); border:1px solid #00f0ff; color:#a5f3fc; font-size:0.78rem; font-weight:900; margin-bottom:10px;">
+              <div style="display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(0,240,255,0.16); border:1px solid #00f0ff; color:#a5f3fc; font-size:0.78rem; font-weight:900; margin-bottom:12px;">
                 💬 VERDAD (Te quedan ${leftNow} ${leftNow === 1 ? "vida" : "vidas"})
               </div>
               <div class="card-prompt">${truthPromptHtml}</div>
@@ -3785,70 +3775,86 @@ function doPost(e) {
         document.getElementById("btnChooseDare").addEventListener("click", () => {
           SoundFX.cardFlip();
           document.getElementById("vrStageContainer").innerHTML = `
-            <div style="display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(255,46,147,0.2); border:1px solid #ff2e93; color:#fbcfe8; font-size:0.78rem; font-weight:900; margin-bottom:10px;">
+            <div style="display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(255,46,147,0.2); border:1px solid #ff2e93; color:#fbcfe8; font-size:0.78rem; font-weight:900; margin-bottom:12px;">
               🔥 RETO OBLIGATORIO
             </div>
             <div class="card-prompt">${darePromptHtml}</div>
           `;
-          subnote.textContent = "Si arrugas en el reto, pulsa ¡Castigo!";
+          subnote.textContent = "Si arrugas en el reto, gira la Ruleta de Castigo.";
         });
       }
       // 2. CARTAS NORMALES (YO NUNCA NUNCA / ¿QUIÉN ES MÁS PROBABLE?)
       else if (game.type === "cards") {
         body.innerHTML = `<div class="card-prompt">${formatPromptHtml(entry.item)}</div>`;
-        subnote.textContent = "Si no cumples o arrugas, pulsa ¡Castigo!";
+        subnote.textContent = "Si no cumples o arrugas, gira la Ruleta de Castigo.";
       }
-      // 3. RITMO EXPRESS CON BARRA DE TIEMPO
+      // 3. RITMO EXPRESS (BOTÓN INICIAR + RELOJ AL ACABAR + SIN TOAST)
       else if (game.type === "speed") {
         const totalSecs = game.seconds || 10;
         let timeLeft = totalSecs;
+        let started = false;
+
         body.innerHTML = `
           <div class="card-prompt">${formatPromptHtml(entry.item)}</div>
-          <div class="speed-timer-wrap">
+          <div class="speed-timer-wrap" id="speedControlArea">
+            <button type="button" id="btnStartSpeedTimer" class="btn btn-cyan" style="min-width:170px; font-size:1.05rem;">
+              ▶️ Iniciar
+            </button>
+          </div>
+        `;
+        subnote.textContent = "Pulsa Iniciar cuando estés listo para responder.";
+
+        document.getElementById("btnStartSpeedTimer").addEventListener("click", () => {
+          if (started) return;
+          started = true;
+          SoundFX.tick(false);
+          subnote.textContent = "¡Responde antes de que llegue a 0!";
+
+          const area = document.getElementById("speedControlArea");
+          area.innerHTML = `
             <div class="timer-display" id="speedCounter">${timeLeft}s</div>
             <div class="speed-bar-track">
               <div class="speed-bar-fill" id="speedBarFill"></div>
             </div>
-          </div>
-        `;
-        subnote.textContent = "¡Responde antes de que llegue a 0!";
-        requestAnimationFrame(() => {
-          const bar = document.getElementById("speedBarFill");
-          if (bar) bar.style.width = `${((timeLeft - 1) / totalSecs) * 100}%`;
-        });
+          `;
 
-        state.speedTimerId = setInterval(() => {
-          timeLeft--;
-          const el = document.getElementById("speedCounter");
-          const bar = document.getElementById("speedBarFill");
-          if (timeLeft > 0) {
-            SoundFX.tick(timeLeft <= 3);
-            if (el) {
-              el.textContent = `${timeLeft}s`;
-              if (timeLeft <= 3) el.classList.add("urgent");
+          requestAnimationFrame(() => {
+            const bar = document.getElementById("speedBarFill");
+            if (bar) bar.style.width = `${((timeLeft - 1) / totalSecs) * 100}%`;
+          });
+
+          state.speedTimerId = setInterval(() => {
+            timeLeft--;
+            const el = document.getElementById("speedCounter");
+            const bar = document.getElementById("speedBarFill");
+            if (timeLeft > 0) {
+              SoundFX.tick(timeLeft <= 3);
+              if (el) {
+                el.textContent = `${timeLeft}s`;
+                if (timeLeft <= 3) el.classList.add("urgent");
+              }
+              if (bar) bar.style.width = `${Math.max(0, ((timeLeft - 1) / totalSecs) * 100)}%`;
+            } else {
+              clearInterval(state.speedTimerId);
+              state.speedTimerId = null;
+              SoundFX.boom();
+              if (el) {
+                el.textContent = "⏰ ¡TIEMPO!";
+                el.classList.add("urgent");
+              }
+              if (bar) bar.style.width = "0%";
+              if (navigator.vibrate) navigator.vibrate([250, 100, 250]);
             }
-            if (bar) bar.style.width = `${Math.max(0, ((timeLeft - 1) / totalSecs) * 100)}%`;
-          } else {
-            clearInterval(state.speedTimerId);
-            state.speedTimerId = null;
-            SoundFX.boom();
-            if (el) {
-              el.textContent = "💥 ¡TIEMPO!";
-              el.classList.add("urgent");
-            }
-            if (bar) bar.style.width = "0%";
-            if (navigator.vibrate) navigator.vibrate([250, 100, 250]);
-            showToast(`⏰ ¡Tiempo agotado para ${p1}!`);
-          }
-        }, 1000);
+          }, 1000);
+        });
       }
-      // 4. ¿QUÉ PREFIERES? (DISEÑO DUELO VS MEJORADO)
+      // 4. ¿QUÉ PREFIERES?
       else if (game.type === "dilemma") {
         const optA = formatPromptHtml(entry.item.a);
         const optB = formatPromptHtml(entry.item.b);
         body.innerHTML = `
           <div class="dilemma-arena">
-            <div class="dilemma-vs-badge-top">⚖️ ¿Qué prefieres? Voten a la cuenta de 3</div>
+            <div class="dilemma-vs-badge-top">⚖️ Voten a la cuenta de 3</div>
             <div class="dilemma-cards-stage">
               <button type="button" class="dilemma-card opt-a" data-opt="A">
                 <div>
@@ -3859,8 +3865,7 @@ function doPost(e) {
                   <div class="dilemma-card-text" style="margin-top:10px;">${optA}</div>
                 </div>
                 <div class="dilemma-card-footer">
-                  <span>👈 Izquierda</span>
-                  <span>Tocar si ganó A</span>
+                  <span>✋ Levanten la mano derecha</span>
                 </div>
               </button>
 
@@ -3875,15 +3880,12 @@ function doPost(e) {
                   <div class="dilemma-card-text" style="margin-top:10px;">${optB}</div>
                 </div>
                 <div class="dilemma-card-footer">
-                  <span>👉 Derecha</span>
-                  <span>Tocar si ganó B</span>
+                  <span>🙅‍♂️ No levanten la mano</span>
                 </div>
               </button>
             </div>
 
-            <div id="dilemmaVoteMsg" class="dilemma-result-banner">
-              A la cuenta de 3 todos apuntan a su elección. Toca la tarjeta que tuvo <strong>más votos</strong>.
-            </div>
+            <div id="dilemmaVoteMsg" class="dilemma-result-banner hidden"></div>
           </div>
         `;
         subnote.textContent = "La minoría toma 2 sorbos • Si hay empate, toman todos.";
@@ -3897,6 +3899,7 @@ function doPost(e) {
               b.classList.toggle("dimmed", !isSelected);
             });
             const banner = document.getElementById("dilemmaVoteMsg");
+            banner.classList.remove("hidden");
             banner.className = `dilemma-result-banner ${chosen === "A" ? "winner-a" : "winner-b"}`;
             banner.innerHTML = chosen === "A"
               ? `🏆 Ganó la <strong>Opción A</strong> — ¡Los que eligieron la <strong>B</strong> toman 2 sorbos!`
@@ -3904,7 +3907,7 @@ function doPost(e) {
           });
         });
       }
-      // 5. JUEGO DEL REY (NAIPE REALISTA)
+      // 5. JUEGO DEL REY (NAIPE MÁS GRANDE Y MAYOR SEPARACIÓN)
       else if (game.type === "king") {
         const cardData = entry.item;
         body.innerHTML = `
@@ -3913,34 +3916,47 @@ function doPost(e) {
             <div class="king-center-suit">${cardData.suit}</div>
             <div class="king-corner-bot">${cardData.rank}${cardData.suit}</div>
           </div>
-          <div class="card-prompt" style="font-size:clamp(1.12rem, 3.2vw, 1.42rem);">${formatPromptHtml(cardData.text)}</div>
+          <div class="card-prompt" style="font-size:clamp(1.12rem, 3.2vw, 1.42rem); margin-top:6px;">${formatPromptHtml(cardData.text)}</div>
         `;
-        subnote.textContent = `Carta sacada por ${p1}`;
+        subnote.textContent = "Cumple la regla real o gira la Ruleta de Castigo.";
       }
-      // 6. LA BOMBA
+      // 6. LA BOMBA (TIC-TAC ACELERADO + AVISO INTEGRADO EN EXPLOSIÓN)
       else if (game.type === "bomb") {
-        let hiddenSeconds = Math.floor(Math.random() * 17) + 12;
+        const totalDurationMs = (Math.floor(Math.random() * 17) + 12) * 1000;
+        const startTime = Date.now();
+        let isTac = false;
+
         body.innerHTML = `
           <div class="bomb-icon" id="bombVisual">💣</div>
-          <div class="card-prompt" style="margin-bottom:8px;">${escapeHtml(entry.item)}</div>
+          <div class="card-prompt" style="margin:12px 0;">${escapeHtml(entry.item)}</div>
           <div id="bombStatusText" style="color:var(--accent-gold); font-weight:800; font-size:0.95rem;">
             ¡Di una respuesta y pasa el celular rápido al siguiente!
           </div>
         `;
         subnote.textContent = "Mecha encendida... nadie sabe cuándo explota.";
-        state.bombTimerId = setInterval(() => {
-          hiddenSeconds--;
-          SoundFX.tick(hiddenSeconds <= 4);
-          if (hiddenSeconds <= 0) {
-            clearInterval(state.bombTimerId);
+
+        function scheduleNextTicTac() {
+          if (state.activeGameId !== "cultura_bombazo") return;
+          const elapsed = Date.now() - startTime;
+          const remaining = totalDurationMs - elapsed;
+
+          if (remaining <= 0) {
             state.bombTimerId = null;
             SoundFX.boom();
             const bombEl = document.getElementById("bombVisual");
             const statusEl = document.getElementById("bombStatusText");
-            if (bombEl) { bombEl.textContent = "💥"; bombEl.classList.add("bomb-exploded"); }
+            if (bombEl) {
+              bombEl.textContent = "💥";
+              bombEl.classList.add("bomb-exploded");
+            }
             if (statusEl) {
               statusEl.innerHTML = `
-                <div style="color:#ff5577; font-size:1.25rem; margin-bottom:10px;">¡BOOM! Explotó en tus manos.</div>
+                <div style="color:#ff5577; font-size:1.25rem; font-weight:900; margin-bottom:6px;">
+                  ¡BOOM! Explotó en tus manos.
+                </div>
+                <div style="color:#fda4af; font-size:0.9rem; font-weight:700; margin-bottom:12px;">
+                  Quien tenga el celular gira la Ruleta Express.
+                </div>
                 <button type="button" id="btnBombOpenRoulette" class="btn btn-danger btn-sm">🎡 Girar mi Castigo</button>
               `;
               const openBtn = document.getElementById("btnBombOpenRoulette");
@@ -3951,9 +3967,19 @@ function doPost(e) {
               }
             }
             if (navigator.vibrate) navigator.vibrate([450, 150, 450]);
-            showToast("💥 ¡BOOM! Quien tenga el celular gira la Ruleta Express.");
+            return;
           }
-        }, 1000);
+
+          const progress = Math.min(1, Math.max(0, elapsed / totalDurationMs));
+          SoundFX.ticTac(isTac, progress);
+          isTac = !isTac;
+
+          // El intervalo del Tic-Tac se acelera de 850ms al inicio hasta 180ms al final
+          const nextDelay = Math.max(180, Math.round(850 - progress * 670));
+          state.bombTimerId = setTimeout(scheduleNextTicTac, Math.min(nextDelay, remaining));
+        }
+
+        scheduleNextTicTac();
       }
     }
 
