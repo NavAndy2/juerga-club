@@ -10,8 +10,8 @@
   <link id="appFavicon" rel="icon" type="image/png" />
   <link id="appTouchIcon" rel="apple-touch-icon" />
   <link id="appManifest" rel="manifest" />
-  
   <title>BORAXO — Party Edition</title>
+  
   <meta name="description" content="BORAXO Party Edition: Juegos de fiesta, previas, verdad o reto, la bomba y ruleta de castigos." />
   <style>
     :root {
@@ -1397,7 +1397,17 @@
   <!-- BARRA SUPERIOR COMPACTA: ICONO Y NOMBRE LADO A LADO + ICONOS EN CELULAR -->
   <header class="topbar">
     <div class="brand">
-      <span class="brand-icon">🍻</span>
+      <svg class="brand-icon" width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="bxGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ff2e93"/>
+            <stop offset="100%" stop-color="#00f0ff"/>
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="52" height="52" rx="14" fill="#130f24" stroke="url(#bxGrad)" stroke-width="4"/>
+        <path d="M22 20L26 14L32 19L38 14L42 20H22Z" fill="#ffd166"/>
+        <text x="32" y="47" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="28">B</text>
+      </svg>
       <span class="brand-text">BORAXO</span>
     </div>
     <div class="topbar-actions">
@@ -1778,59 +1788,70 @@
 
   <script>
     // =========================================================================
-    // GENERADOR DE ÍCONO OFICIAL PARA ACCESO DIRECTO (ANDROID / IOS / CHROME)
+    // 0. GENERADOR DE ÍCONO OFICIAL BORAXO (ACCESO DIRECTO ANDROID / IOS / WEB)
     // =========================================================================
-    (function setupAppShortcutIcon() {
+    (function setupBoraxoAppIcon() {
       try {
         const canvas = document.createElement("canvas");
         canvas.width = 512;
         canvas.height = 512;
         const ctx = canvas.getContext("2d");
 
-        // Fondo oscuro estilo BORAXO
+        // Fondo oscuro profundo
         ctx.fillStyle = "#090712";
         ctx.fillRect(0, 0, 512, 512);
 
-        // Resplandor radial central
-        const glow = ctx.createRadialGradient(256, 230, 30, 256, 256, 250);
-        glow.addColorStop(0, "rgba(255, 46, 147, 0.38)");
-        glow.addColorStop(0.6, "rgba(0, 240, 255, 0.14)");
+        // Resplandor neón central
+        const glow = ctx.createRadialGradient(256, 240, 25, 256, 256, 245);
+        glow.addColorStop(0, "rgba(255, 46, 147, 0.36)");
+        glow.addColorStop(0.55, "rgba(0, 240, 255, 0.16)");
         glow.addColorStop(1, "rgba(9, 7, 18, 0)");
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, 512, 512);
 
-        // Marco neón degradado
-        const borderGrad = ctx.createLinearGradient(0, 0, 512, 512);
-        borderGrad.addColorStop(0, "#ff2e93");
-        borderGrad.addColorStop(1, "#00f0ff");
-        ctx.strokeStyle = borderGrad;
-        ctx.lineWidth = 22;
-        ctx.strokeRect(24, 24, 464, 464);
+        // Marco redondeado neón degradado
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, "#ff2e93");
+        grad.addColorStop(1, "#00f0ff");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 20;
+        ctx.beginPath();
+        ctx.roundRect(32, 32, 448, 448, 92);
+        ctx.stroke();
 
-        // Emoji principal centrado
-        ctx.font = "210px sans-serif";
+        // Corona dorada superior
+        ctx.fillStyle = "#ffd166";
+        ctx.beginPath();
+        ctx.moveTo(186, 138);
+        ctx.lineTo(208, 92);
+        ctx.lineTo(256, 126);
+        ctx.lineTo(304, 92);
+        ctx.lineTo(326, 138);
+        ctx.closePath();
+        ctx.fill();
+
+        // Letra "B" central con sombra neón
+        ctx.shadowColor = "#ff2e93";
+        ctx.shadowBlur = 24;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 225px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("🍻", 256, 225);
+        ctx.fillText("B", 256, 272);
+        ctx.shadowBlur = 0;
 
-        // Texto BORAXO debajo
-        const textGrad = ctx.createLinearGradient(110, 0, 402, 0);
-        textGrad.addColorStop(0, "#ff2e93");
-        textGrad.addColorStop(1, "#00f0ff");
-        ctx.fillStyle = textGrad;
-        ctx.font = "900 66px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-        ctx.fillText("BORAXO", 256, 405);
+        // Etiqueta BORAXO inferior
+        ctx.fillStyle = grad;
+        ctx.font = "900 52px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        ctx.fillText("BORAXO", 256, 415);
 
-        const iconDataUrl = canvas.toDataURL("image/png");
+        const iconUrl = canvas.toDataURL("image/png");
+        const fav = document.getElementById("appFavicon");
+        const touch = document.getElementById("appTouchIcon");
+        if (fav) fav.href = iconUrl;
+        if (touch) touch.href = iconUrl;
 
-        // Asignar como Favicon y Apple Touch Icon (iPhone / iPad)
-        const favicon = document.getElementById("appFavicon");
-        const touchIcon = document.getElementById("appTouchIcon");
-        if (favicon) favicon.href = iconDataUrl;
-        if (touchIcon) touchIcon.href = iconDataUrl;
-
-        // Generar Web App Manifest dinámico para Android / Chrome
-        const manifestObj = {
+        const manifest = {
           name: "BORAXO — Party Edition",
           short_name: "BORAXO",
           start_url: window.location.href,
@@ -1838,13 +1859,13 @@
           background_color: "#090712",
           theme_color: "#090712",
           icons: [
-            { src: iconDataUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
-            { src: iconDataUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+            { src: iconUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
           ]
         };
-        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-        const manifestEl = document.getElementById("appManifest");
-        if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manEl = document.getElementById("appManifest");
+        if (manEl) manEl.href = URL.createObjectURL(blob);
       } catch (e) {}
     })();
     
