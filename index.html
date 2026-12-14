@@ -1397,19 +1397,29 @@
   <!-- BARRA SUPERIOR COMPACTA: ICONO Y NOMBRE LADO A LADO + ICONOS EN CELULAR -->
   <header class="topbar">
     <div class="brand">
-      <svg class="brand-icon" width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg class="brand-icon" width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <linearGradient id="bxGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <linearGradient id="flameGradTop" x1="32" y1="18" x2="32" y2="46" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#ff2e93"/>
-            <stop offset="100%" stop-color="#00f0ff"/>
+            <stop offset="100%" stop-color="#ffd166"/>
           </linearGradient>
         </defs>
-        <rect x="6" y="6" width="52" height="52" rx="14" fill="#130f24" stroke="url(#bxGrad)" stroke-width="4"/>
-        <path d="M22 20L26 14L32 19L38 14L42 20H22Z" fill="#ffd166"/>
-        <text x="32" y="47" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="28">B</text>
+        <!-- Carta izquierda (Cian) -->
+        <g transform="rotate(-18 32 48)">
+          <rect x="19" y="12" width="26" height="38" rx="5" fill="#090712" stroke="#00f0ff" stroke-width="2.5"/>
+        </g>
+        <!-- Carta derecha (Rosa) -->
+        <g transform="rotate(18 32 48)">
+          <rect x="19" y="12" width="26" height="38" rx="5" fill="#090712" stroke="#ff2e93" stroke-width="2.5"/>
+        </g>
+        <!-- Carta central (Dorada + Cian) -->
+        <rect x="19" y="10" width="26" height="38" rx="5" fill="#130f24" stroke="#ffd166" stroke-width="2.6"/>
+        <!-- Llama neón central -->
+        <path d="M32 18C32 18 39 24.5 39 31.5C39 35.6 35.8 39 32 39C28.2 39 25 35.6 25 31.5C25 28.8 26.5 26.2 28 24.5C28 26.8 29.4 28 30.5 28C29.5 24.8 32 18 32 18Z" stroke="url(#flameGradTop)" stroke-width="2.4" stroke-linejoin="round" fill="rgba(255,46,147,0.2)"/>
       </svg>
       <span class="brand-text">BORAXO</span>
     </div>
+    
     <div class="topbar-actions">
       <span id="userBadge" class="user-badge"></span>
       <button type="button" id="btnSwitchViewQuick" class="pill-btn switch-view hidden">🎮</button>
@@ -1788,7 +1798,7 @@
 
   <script>
     // =========================================================================
-    // 0. GENERADOR DE ÍCONO OFICIAL BORAXO (ACCESO DIRECTO ANDROID / IOS / WEB)
+    // 0. GENERADOR DE ÍCONO OFICIAL BORAXO — OPCIÓN C (CARTAS NEÓN EN LLAMAS)
     // =========================================================================
     (function setupBoraxoAppIcon() {
       try {
@@ -1801,49 +1811,74 @@
         ctx.fillStyle = "#090712";
         ctx.fillRect(0, 0, 512, 512);
 
-        // Resplandor neón central
-        const glow = ctx.createRadialGradient(256, 240, 25, 256, 256, 245);
-        glow.addColorStop(0, "rgba(255, 46, 147, 0.36)");
-        glow.addColorStop(0.55, "rgba(0, 240, 255, 0.16)");
-        glow.addColorStop(1, "rgba(9, 7, 18, 0)");
-        ctx.fillStyle = glow;
+        // Resplandor ambiental
+        const bgGlow = ctx.createRadialGradient(256, 256, 30, 256, 256, 250);
+        bgGlow.addColorStop(0, "rgba(255, 46, 147, 0.24)");
+        bgGlow.addColorStop(0.55, "rgba(0, 240, 255, 0.12)");
+        bgGlow.addColorStop(1, "rgba(9, 7, 18, 0)");
+        ctx.fillStyle = bgGlow;
         ctx.fillRect(0, 0, 512, 512);
 
-        // Marco redondeado neón degradado
-        const grad = ctx.createLinearGradient(0, 0, 512, 512);
-        grad.addColorStop(0, "#ff2e93");
-        grad.addColorStop(1, "#00f0ff");
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 20;
-        ctx.beginPath();
-        ctx.roundRect(32, 32, 448, 448, 92);
-        ctx.stroke();
+        function drawNeonCard(angleDeg, strokeColor, fillColor, w, h, yOffset) {
+          ctx.save();
+          ctx.translate(256, 355);
+          ctx.rotate((angleDeg * Math.PI) / 180);
+          ctx.shadowColor = strokeColor;
+          ctx.shadowBlur = 22;
+          ctx.fillStyle = fillColor;
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.roundRect(-w / 2, -h + yOffset, w, h, 26);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
 
-        // Corona dorada superior
-        ctx.fillStyle = "#ffd166";
-        ctx.beginPath();
-        ctx.moveTo(186, 138);
-        ctx.lineTo(208, 92);
-        ctx.lineTo(256, 126);
-        ctx.lineTo(304, 92);
-        ctx.lineTo(326, 138);
-        ctx.closePath();
-        ctx.fill();
+        // 3 cartas en abanico (Izquierda Cian, Derecha Rosa, Centro Dorado/Cian)
+        drawNeonCard(-22, "#00f0ff", "#0c0a1a", 175, 255, 35);
+        drawNeonCard(22, "#ff2e93", "#0c0a1a", 175, 255, 35);
+        drawNeonCard(-11, "#ffd166", "#110d24", 182, 265, 28);
+        drawNeonCard(11, "#ffd166", "#110d24", 182, 265, 28);
+        drawNeonCard(0, "#00f0ff", "#130f26", 192, 278, 22);
 
-        // Letra "B" central con sombra neón
+        // Llama neón exterior (Rosa -> Dorado)
+        ctx.save();
+        const outerFlameGrad = ctx.createLinearGradient(256, 155, 256, 325);
+        outerFlameGrad.addColorStop(0, "#ff2e93");
+        outerFlameGrad.addColorStop(1, "#ffd166");
         ctx.shadowColor = "#ff2e93";
         ctx.shadowBlur = 24;
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "900 225px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("B", 256, 272);
-        ctx.shadowBlur = 0;
+        ctx.strokeStyle = outerFlameGrad;
+        ctx.lineWidth = 10;
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(256, 155);
+        ctx.bezierCurveTo(295, 198, 322, 232, 322, 270);
+        ctx.bezierCurveTo(322, 306, 293, 328, 256, 328);
+        ctx.bezierCurveTo(219, 328, 190, 306, 190, 270);
+        ctx.bezierCurveTo(190, 245, 204, 222, 218, 206);
+        ctx.bezierCurveTo(216, 228, 228, 238, 238, 238);
+        ctx.bezierCurveTo(228, 210, 244, 178, 256, 155);
+        ctx.closePath();
+        ctx.stroke();
 
-        // Etiqueta BORAXO inferior
-        ctx.fillStyle = grad;
-        ctx.font = "900 52px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-        ctx.fillText("BORAXO", 256, 415);
+        // Llama neón interior (Dorado brillante)
+        ctx.shadowColor = "#ffd166";
+        ctx.shadowBlur = 16;
+        ctx.strokeStyle = "#ffd166";
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(256, 224);
+        ctx.bezierCurveTo(276, 248, 288, 266, 288, 286);
+        ctx.bezierCurveTo(288, 305, 274, 318, 256, 318);
+        ctx.bezierCurveTo(238, 318, 224, 305, 224, 286);
+        ctx.bezierCurveTo(224, 272, 232, 258, 240, 248);
+        ctx.bezierCurveTo(239, 260, 245, 266, 250, 266);
+        ctx.bezierCurveTo(245, 252, 251, 236, 256, 224);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
 
         const iconUrl = canvas.toDataURL("image/png");
         const fav = document.getElementById("appFavicon");
